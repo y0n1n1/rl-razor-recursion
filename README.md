@@ -37,3 +37,14 @@ git pull && bash followup.sh runs runs_seed20
 - Phase 3 arms (`RRR_PHASE=3`): GRPO with KL coefficient 0.01 and 1.0, anchored to the original or the
   previous round, two seeds each.
 - Output: `results_followup.tgz` (`runs/analysis/interp.md`, `fig4_interp.png`, combined `summary.md`).
+
+## Phase 4: is RL's Razor here mostly about answer format?
+
+Phases 1-2 showed that SFT on bare gold answers makes the model answer in ~12 tokens and drop GSM8K
+from 0.63 to 0.03, while a 7-token step-by-step prefill restores 0.50 (`diag.py`). Phase 4 trains SFT on
+gold answers *with* templated worked solutions (`tasks.worked_solution`), 3 seeds x 2 learning rates,
+plus the previous-round KL anchor at coefficients 0.01 and 1.0:
+
+```
+git pull && RRR_PHASE=4 RRR_RUNS=runs_p4 bash launch.sh && python diag.py runs_p4
+```
