@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # One command does everything: install, calibrate on GPU 0, launch one arm per GPU, analyze.
 # Safe to re-run after a preemption: finished rounds are skipped, unfinished arms resume.
-# Optional env: RRR_ARMS=a,b,c (subset of arms)  RRR_SEED_OFFSET=10 (fresh seeds)
+# Optional env: RRR_PHASE=2 (second batch of arms)  RRR_ARMS=a,b,c (explicit arms)  RRR_SEED_OFFSET=10 (fresh seeds)
 #               RRR_RUNS=runs_seed10 (output dir)  RRR_MINUTES=45 (shorter run)
 set -u
 cd "$(dirname "$0")"
@@ -14,7 +14,7 @@ python -c "import core; core.load_mmlu(1,0); core.load_gsm8k(1,0)"   # cache eva
 mkdir -p "$RUNS"
 [ -f config.json ] || python run.py calibrate 2>&1 | tee "$RUNS/calibrate.log"
 
-ARMS=${RRR_ARMS:-$(python -c "import run; print(','.join(run.ARMS))")}
+ARMS=${RRR_ARMS:-$(python -c "import run; print(','.join(run.PHASE${RRR_PHASE:-1}))")}
 NGPU=$(python -c "import torch; print(torch.cuda.device_count())")
 i=0
 for arm in ${ARMS//,/ }; do

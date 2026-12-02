@@ -9,11 +9,13 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-COLORS = {"grpo": "tab:blue", "grpokl": "tab:cyan", "rft": "tab:green", "sft": "tab:red"}
+COLORS = {"grpo": "tab:blue", "grpokl": "tab:cyan", "grpoklprev": "tab:purple", "rft": "tab:green", "sft": "tab:red"}
 
 
 def _family(row):
-    return "grpokl" if row["method"] == "grpo" and row["kl"] > 0 else row["method"]
+    if row["method"] == "grpo" and row["kl"] > 0:
+        return "grpoklprev" if row.get("kl_ref") == "prev" else "grpokl"
+    return row["method"]
 
 
 def load(runs_dir):

@@ -33,7 +33,18 @@ ARMS = {
     "rft_lr1e-5":       dict(method="rft",  lr=1e-5, kl=0.0, seed=0),
     "sft_lr3e-6":       dict(method="sft",  lr=3e-6, kl=0.0, seed=0),
     "sft_lr1e-5":       dict(method="sft",  lr=1e-5, kl=0.0, seed=0),
+    # phase 2: KL anchored to the PREVIOUS round's model (local anchor), plus second seeds
+    "grpoklprev_lr3e-6":    dict(method="grpo", lr=3e-6, kl=0.1, kl_ref="prev", seed=0),
+    "grpoklprev_lr3e-6_s1": dict(method="grpo", lr=3e-6, kl=0.1, kl_ref="prev", seed=1),
+    "grpokl_lr3e-6_s1":     dict(method="grpo", lr=3e-6, kl=0.1, seed=1),
+    "grpo_lr1e-6_s1":       dict(method="grpo", lr=1e-6, kl=0.0, seed=1),
+    "rft_lr3e-6_s1":        dict(method="rft",  lr=3e-6, kl=0.0, seed=1),
+    "rft_lr1e-5_s1":        dict(method="rft",  lr=1e-5, kl=0.0, seed=1),
+    "sft_lr3e-6_s1":        dict(method="sft",  lr=3e-6, kl=0.0, seed=1),
+    "sft_lr1e-5_s1":        dict(method="sft",  lr=1e-5, kl=0.0, seed=1),
 }
+PHASE1 = list(ARMS)[:8]
+PHASE2 = list(ARMS)[8:]
 
 # Fixed hyperparameters (identical for every arm).
 H = dict(
@@ -187,7 +198,7 @@ def train(args):
         return MODEL if r == 0 else os.path.join(out_dir, f"round_{r}")
 
     def record(r, row):
-        row.update(arm=args.arm, **arm, round=r, steps_per_round=steps, time=time.time())
+        row.update(arm=args.arm, **dict(dict(kl_ref="orig"), **arm), round=r, steps_per_round=steps, time=time.time())
         with open(metrics_path, "a") as f:
             f.write(json.dumps(row) + "\n")
         json.dump({"done_round": r}, open(state_path, "w"))
@@ -200,6 +211,8 @@ def train(args):
 
     for r in range(state["done_round"] + 1 if state["done_round"] >= 0 else 1, len(specs) + 1):
         spec = specs[r - 1]
+        prev = core.load_model(ckpt(r - 1), trainable=False)
+        kl_anchor = {"orig": orig, "prev": prev}[arm.get("kl_ref", "orig")] if arm["kl"] > 0 else None
         train_set = T.make_split(spec["task"], spec["level"], H["train_items_per_task"], seed=arm["seed"],
                                  exclude={q for q, _ in evaluator.task_eval[spec["task"]]})
         opt = torch.optim.AdamW(policy.parameters(), lr=arm["lr"], weight_decay=0.0)
@@ -210,7 +223,7 @@ def train(args):
             batch = rng.sample(train_set, H["prompts_per_step"])
             items, mean_reward = make_step_items(arm["method"], policy, tok, batch, H)
             stats = core.weighted_logprob_step(policy, opt, items, H["micro_batch"],
-                                               ref=orig if arm["kl"] > 0 else None, kl_coef=arm["kl"])
+                                               ref=kl_anchor, kl_coef=arm["kl"])
             sched.step()
             if mean_reward is not None:
                 rewards.append(mean_reward)
@@ -219,9 +232,8 @@ def train(args):
         del opt, sched
         core.free()
         policy.save_pretrained(ckpt(r), safe_serialization=True)
-        prev = core.load_model(ckpt(r - 1), trainable=False)
         ev = evaluator(policy, {"orig": orig, "prev": prev})
-        del prev
+        del prev, kl_anchor
         core.free()
         record(r, {"eval": ev, "trained_task": spec["task"], "train_reward_mean": sum(rewards) / max(len(rewards), 1),
                    "train_reward_last10": sum(rewards[-10:]) / max(len(rewards[-10:]), 1), "train_sec": time.time() - t0})
