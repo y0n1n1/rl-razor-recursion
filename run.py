@@ -40,7 +40,7 @@ H = dict(
     gen_batch=256, micro_batch=16,
     eval_items_per_task=64, eval_samples=8, mmlu_items=200, gsm8k_items=200, gsm8k_tokens=320,
     kl_prompts_per_source=24, train_items_per_task=4000, calib_items=32,
-    target_minutes_per_arm=int(os.environ.get("RRR_MINUTES", 65)), default_steps_per_round=40,
+    warmup_steps=10, target_minutes_per_arm=int(os.environ.get("RRR_MINUTES", 65)), default_steps_per_round=40,
 )
 if os.environ.get("RRR_SMOKE"):  # tiny settings to check the pipeline end to end in minutes
     H.update(prompts_per_step=4, group_size=4, max_new_tokens=48, eval_items_per_task=4, eval_samples=2,
@@ -202,17 +202,20 @@ def train(args):
         train_set = T.make_split(spec["task"], spec["level"], H["train_items_per_task"], seed=arm["seed"],
                                  exclude={q for q, _ in evaluator.task_eval[spec["task"]]})
         opt = torch.optim.AdamW(policy.parameters(), lr=arm["lr"], weight_decay=0.0)
+        # Adam's first steps move every weight by ~lr; warm up to avoid a large initial jump.
+        sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda i: min(1.0, (i + 1) / H["warmup_steps"]))
         rng, rewards, t0 = random.Random(f"{args.arm}-{r}"), [], time.time()
         for s in range(steps):
             batch = rng.sample(train_set, H["prompts_per_step"])
             items, mean_reward = make_step_items(arm["method"], policy, tok, batch, H)
             stats = core.weighted_logprob_step(policy, opt, items, H["micro_batch"],
                                                ref=orig if arm["kl"] > 0 else None, kl_coef=arm["kl"])
+            sched.step()
             if mean_reward is not None:
                 rewards.append(mean_reward)
             if s % 10 == 0:
                 log(args.arm, f"r{r} step {s}/{steps} reward={mean_reward} {stats}")
-        del opt
+        del opt, sched
         core.free()
         policy.save_pretrained(ckpt(r), safe_serialization=True)
         prev = core.load_model(ckpt(r - 1), trainable=False)
