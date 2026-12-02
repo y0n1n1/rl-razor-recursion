@@ -1,0 +1,25 @@
+# Does RL's Razor survive recursion?
+
+RL's Razor (arXiv 2509.04259): in a single fine-tuning round, on-policy RL forgets less than SFT,
+and forgetting is predicted by KL(new || base) measured on the new task. This repo tests whether that
+holds when training is recursive: 6 rounds, each learning a new task starting from the previous round's model.
+
+**Measured after every round:** accuracy on every task learned so far; GSM8K and MMLU retention;
+KL to the *original* model; KL to the *previous* round's model.
+
+**Arms** (full fine-tuning of Qwen3-0.6B, one per GPU): GRPO (2 learning rates + 1 extra seed), GRPO with
+KL to the original model, rejection-sampling SFT on the model's own correct answers (2 learning rates),
+and gold-answer SFT (2 learning rates). The learning-rate sweep lets you compare forgetting at matched
+new-task gain.
+
+**Questions answered by `runs/analysis/summary.md`:**
+1. Does the SFT-minus-RL retention gap shrink over rounds (slope < 0)?
+2. Which predicts forgetting better: KL to the original model, KL to the previous round, or cumulative KL?
+
+## Run (8 GPUs)
+```
+bash launch.sh          # installs, calibrates (~5 min), runs all arms (~65 min), analyzes
+bash status.sh          # progress, from another shell
+```
+Re-run `launch.sh` after a preemption to resume. `RRR_MINUTES=40 bash launch.sh` shortens the run.
+The output is `results.tgz`.
