@@ -13,9 +13,15 @@ COLORS = {"grpo": "tab:blue", "grpokl": "tab:cyan", "grpoklprev": "tab:purple", 
 
 
 def _family(row):
+    """Method name; KL-anchored GRPO also names its anchor and, if not the default 0.1, its coefficient."""
     if row["method"] == "grpo" and row["kl"] > 0:
-        return "grpoklprev" if row.get("kl_ref") == "prev" else "grpokl"
+        fam = "grpoklprev" if row.get("kl_ref") == "prev" else "grpokl"
+        return fam if row["kl"] == 0.1 else f"{fam}{row['kl']:g}"
     return row["method"]
+
+
+def color(family):
+    return COLORS[family.rstrip("0123456789.")]
 
 
 def load(runs_dirs):
@@ -72,7 +78,7 @@ def main(runs_dir, extra_dirs=()):
     fig, axes = plt.subplots(1, 4, figsize=(20, 4.5))
     for ax, (col, title) in zip(axes, metrics):
         for arm, g in df.groupby("arm"):
-            ax.plot(g["round"], g[col], "-o", color=COLORS[g["family"].iloc[0]], label=arm, alpha=.8)
+            ax.plot(g["round"], g[col], "-o", color=color(g["family"].iloc[0]), label=arm, alpha=.8)
         ax.axhline(0, color="k", lw=.5)
         ax.set(title=title, xlabel="round (one new task per round)")
     axes[0].legend(fontsize=7)
@@ -84,7 +90,7 @@ def main(runs_dir, extra_dirs=()):
     r2s = {}
     for ax, (col, title) in zip(axes, kls):
         for fam, g in df.groupby("family"):
-            ax.scatter(g[col], g["retention_drop"], c=COLORS[fam], label=fam, alpha=.8)
+            ax.scatter(g[col], g["retention_drop"], c=color(fam), label=fam, alpha=.8)
         r2s[col] = r2(df[col].values, df["retention_drop"].values)
         ax.set(title=f"{title}\nR²={r2s[col]:.2f}", xlabel=col, ylabel="retention drop")
     axes[0].legend()
@@ -92,7 +98,7 @@ def main(runs_dir, extra_dirs=()):
 
     fig, ax = plt.subplots(figsize=(6, 4.5))
     for arm, g in df.groupby("arm"):
-        ax.plot(g["new_task_gain"].cumsum(), g["retention_drop"], "-o", color=COLORS[g["family"].iloc[0]], label=arm)
+        ax.plot(g["new_task_gain"].cumsum(), g["retention_drop"], "-o", color=color(g["family"].iloc[0]), label=arm)
     ax.set(xlabel="cumulative new-task accuracy gain", ylabel="retention drop", title="learning vs forgetting")
     ax.legend(fontsize=7); fig.tight_layout(); fig.savefig(os.path.join(out, "fig3_pareto.png"), dpi=130)
 

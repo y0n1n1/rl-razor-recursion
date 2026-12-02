@@ -23,7 +23,7 @@ RUNS_DIR = os.path.join(HERE, os.environ.get("RRR_RUNS", "runs"))
 SEED_OFFSET = int(os.environ.get("RRR_SEED_OFFSET", 0))  # replicate runs: same arms, fresh seeds
 
 # method: grpo (on-policy RL, group-normalised advantages), rft (SFT on own correct samples),
-# sft (SFT on gold answers, off-policy). kl: coefficient of k3-KL to the ORIGINAL model.
+# sft (SFT on gold answers, off-policy). kl: coefficient of k3-KL to the ORIGINAL model (or kl_ref="prev").
 ARMS = {
     "grpo_lr1e-6":      dict(method="grpo", lr=1e-6, kl=0.0, seed=0),
     "grpo_lr3e-6":      dict(method="grpo", lr=3e-6, kl=0.0, seed=0),
@@ -42,9 +42,11 @@ ARMS = {
     "rft_lr1e-5_s1":        dict(method="rft",  lr=1e-5, kl=0.0, seed=1),
     "sft_lr3e-6_s1":        dict(method="sft",  lr=3e-6, kl=0.0, seed=1),
     "sft_lr1e-5_s1":        dict(method="sft",  lr=1e-5, kl=0.0, seed=1),
+    # phase 3: KL-coefficient sweep for both anchors (0.1 is covered by phases 1-2)
+    **{f"grpokl{ref}{c:g}_lr3e-6{sfx}": dict(method="grpo", lr=3e-6, kl=c, kl_ref=ref or "orig", seed=seed)
+       for ref in ("", "prev") for c in (0.01, 1.0) for seed, sfx in ((0, ""), (1, "_s1"))},
 }
-PHASE1 = list(ARMS)[:8]
-PHASE2 = list(ARMS)[8:]
+PHASE1, PHASE2, PHASE3 = list(ARMS)[:8], list(ARMS)[8:16], list(ARMS)[16:]
 
 # Fixed hyperparameters (identical for every arm).
 H = dict(

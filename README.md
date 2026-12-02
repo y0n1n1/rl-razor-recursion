@@ -23,3 +23,17 @@ bash status.sh          # progress, from another shell
 ```
 Re-run `launch.sh` after a preemption to resume. `RRR_MINUTES=40 bash launch.sh` shortens the run.
 The output is `results.tgz`.
+
+## Follow-up (after phases 1-2): causal interpolation + KL-coefficient sweep
+
+On the node that still holds the finished runs (final checkpoints are needed):
+
+```
+git pull && bash followup.sh runs runs_seed20
+```
+
+- `interp.py`: moves each finished arm's final model back toward the original (alpha = 0.25/0.5/0.75) and
+  re-evaluates. Tests whether forgetting is a method-independent function of KL to the original.
+- Phase 3 arms (`RRR_PHASE=3`): GRPO with KL coefficient 0.01 and 1.0, anchored to the original or the
+  previous round, two seeds each.
+- Output: `results_followup.tgz` (`runs/analysis/interp.md`, `fig4_interp.png`, combined `summary.md`).
