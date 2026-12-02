@@ -1,4 +1,5 @@
 runs/
 config.json
-results.tgz
+results*.tgz
+runs*/
 __pycache__/

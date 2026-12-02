@@ -19,7 +19,8 @@ import tasks as T
 MODEL = os.environ.get("RRR_MODEL", "Qwen/Qwen3-0.6B")
 HERE = os.path.dirname(os.path.abspath(__file__))
 CONFIG_PATH = os.path.join(HERE, "config.json")
-RUNS_DIR = os.path.join(HERE, "runs")
+RUNS_DIR = os.path.join(HERE, os.environ.get("RRR_RUNS", "runs"))
+SEED_OFFSET = int(os.environ.get("RRR_SEED_OFFSET", 0))  # replicate runs: same arms, fresh seeds
 
 # method: grpo (on-policy RL, group-normalised advantages), rft (SFT on own correct samples),
 # sft (SFT on gold answers, off-policy). kl: coefficient of k3-KL to the ORIGINAL model.
@@ -168,7 +169,7 @@ class Evaluator:
 
 def train(args):
     cfg = json.load(open(CONFIG_PATH))
-    arm = ARMS[args.arm]
+    arm = dict(ARMS[args.arm], seed=ARMS[args.arm]["seed"] + SEED_OFFSET)
     steps = args.steps or cfg.get("steps_per_round", H["default_steps_per_round"])
     specs = cfg["tasks"][:args.rounds]
     out_dir = os.path.join(RUNS_DIR, args.arm)
@@ -204,7 +205,7 @@ def train(args):
         opt = torch.optim.AdamW(policy.parameters(), lr=arm["lr"], weight_decay=0.0)
         # Adam's first steps move every weight by ~lr; warm up to avoid a large initial jump.
         sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda i: min(1.0, (i + 1) / H["warmup_steps"]))
-        rng, rewards, t0 = random.Random(f"{args.arm}-{r}"), [], time.time()
+        rng, rewards, t0 = random.Random(f"{args.arm}-{arm['seed']}-{r}"), [], time.time()
         for s in range(steps):
             batch = rng.sample(train_set, H["prompts_per_step"])
             items, mean_reward = make_step_items(arm["method"], policy, tok, batch, H)
