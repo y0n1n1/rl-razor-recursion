@@ -46,5 +46,7 @@ gold answers *with* templated worked solutions (`tasks.worked_solution`), 3 seed
 plus the previous-round KL anchor at coefficients 0.01 and 1.0:
 
 ```
-git pull && RRR_PHASE=4 RRR_RUNS=runs_p4 bash launch.sh && python diag.py runs_p4
+cp config_phase1.json config.json && bash phase4.sh runs ../seed10-replicate/rl-razor-recursion/runs_seed20
 ```
+While the arms train, `diag.py` re-tests every existing final checkpoint (GSM8K and each schedule task,
+default vs prefilled); the new arms are diagnosed afterwards. Output: `results_p4.tgz`.
