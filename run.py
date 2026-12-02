@@ -24,10 +24,10 @@ RUNS_DIR = os.path.join(HERE, "runs")
 # method: grpo (on-policy RL, group-normalised advantages), rft (SFT on own correct samples),
 # sft (SFT on gold answers, off-policy). kl: coefficient of k3-KL to the ORIGINAL model.
 ARMS = {
-    "grpo_lr2e-6":      dict(method="grpo", lr=2e-6, kl=0.0, seed=0),
-    "grpo_lr5e-6":      dict(method="grpo", lr=5e-6, kl=0.0, seed=0),
-    "grpo_lr5e-6_s1":   dict(method="grpo", lr=5e-6, kl=0.0, seed=1),
-    "grpokl_lr5e-6":    dict(method="grpo", lr=5e-6, kl=0.1, seed=0),
+    "grpo_lr1e-6":      dict(method="grpo", lr=1e-6, kl=0.0, seed=0),
+    "grpo_lr3e-6":      dict(method="grpo", lr=3e-6, kl=0.0, seed=0),
+    "grpo_lr3e-6_s1":   dict(method="grpo", lr=3e-6, kl=0.0, seed=1),
+    "grpokl_lr3e-6":    dict(method="grpo", lr=3e-6, kl=0.1, seed=0),
     "rft_lr3e-6":       dict(method="rft",  lr=3e-6, kl=0.0, seed=0),
     "rft_lr1e-5":       dict(method="rft",  lr=1e-5, kl=0.0, seed=0),
     "sft_lr3e-6":       dict(method="sft",  lr=3e-6, kl=0.0, seed=0),
