@@ -210,20 +210,22 @@ def load_gsm8k(n, seed):
              ds[i]["answer"].split("####")[-1].strip().replace(",", "")) for i in idx]
 
 
-def _last_number(text):
+def last_number(text):
     m = re.findall(r"answer is\s*\$?(-?[\d,]*\.?\d+)", text) or re.findall(r"-?[\d,]*\.?\d+", text)
     return m[-1].replace(",", "").rstrip(".") if m else None
+
+
+def same_number(a, b):
+    try:
+        return abs(float(a) - float(b)) < 1e-6
+    except (TypeError, ValueError):
+        return False
 
 
 def eval_gsm8k(model, tok, items, max_new_tokens, batch_size):
     comps = generate(model, tok, encode_prompts(tok, [q for q, _ in items]), 1, 0.0, max_new_tokens, batch_size)
     texts = tok.batch_decode(comps, skip_special_tokens=True)
-    def same(a, b):
-        try:
-            return abs(float(a) - float(b)) < 1e-6
-        except (TypeError, ValueError):
-            return False
-    return {"acc": sum(same(_last_number(t), a) for t, (_, a) in zip(texts, items)) / len(items)}
+    return {"acc": sum(same_number(last_number(t), a) for t, (_, a) in zip(texts, items)) / len(items)}
 
 
 @torch.no_grad()
