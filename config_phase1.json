@@ -1,0 +1,77 @@
+{
+  "tasks": [
+    {
+      "task": "mul",
+      "level": 0,
+      "base_acc": 0.3671875
+    },
+    {
+      "task": "sort",
+      "level": 0,
+      "base_acc": 0.296875
+    },
+    {
+      "task": "binary",
+      "level": 1,
+      "base_acc": 0.4765625
+    },
+    {
+      "task": "digit_sum",
+      "level": 0,
+      "base_acc": 0.1640625
+    },
+    {
+      "task": "count_char",
+      "level": 0,
+      "base_acc": 0.1328125
+    },
+    {
+      "task": "second_largest",
+      "level": 0,
+      "base_acc": 0.1953125
+    }
+  ],
+  "steps_per_round": 60,
+  "step_sec": 3.2211908102035522,
+  "eval_sec_per_round": 99.4489040122264,
+  "est_minutes_per_arm": 30.929516995981057,
+  "calibration": {
+    "mul:0": 0.3671875,
+    "mul:1": 0.2265625,
+    "mul:2": 0.078125,
+    "sort:0": 0.296875,
+    "sort:1": 0.0859375,
+    "sort:2": 0.0078125,
+    "modular:0": 0.0,
+    "modular:1": 0.0078125,
+    "modular:2": 0.0,
+    "caesar:0": 0.015625,
+    "caesar:1": 0.0,
+    "caesar:2": 0.0,
+    "binary:0": 0.9732142857142857,
+    "binary:1": 0.4765625,
+    "binary:2": 0.0,
+    "digit_sum:0": 0.1640625,
+    "digit_sum:1": 0.0703125,
+    "digit_sum:2": 0.0,
+    "count_char:0": 0.1328125,
+    "count_char:1": 0.0625,
+    "count_char:2": 0.0,
+    "second_largest:0": 0.1953125,
+    "second_largest:1": 0.0625,
+    "second_largest:2": 0.015625,
+    "add:0": 0.375,
+    "add:1": 0.09375,
+    "add:2": 0.03125,
+    "reverse:0": 0.015625,
+    "reverse:1": 0.0,
+    "reverse:2": 0.0,
+    "gcd:0": 0.03125,
+    "gcd:1": 0.0234375,
+    "gcd:2": 0.0,
+    "vowel_strip:0": 0.0390625,
+    "vowel_strip:1": 0.0703125,
+    "vowel_strip:2": 0.015625
+  },
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+}
