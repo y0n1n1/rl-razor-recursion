@@ -18,10 +18,11 @@ def _family(row):
     return row["method"]
 
 
-def load(runs_dir):
-    """One row per (arm, round>=1) with retention drops (positive = forgot) and KL measures."""
+def load(runs_dirs):
+    """One row per (arm, seed, round>=1) with retention drops (positive = forgot) and KL measures."""
     rows = []
-    for path in sorted(glob.glob(os.path.join(runs_dir, "*", "metrics.jsonl"))):
+    paths = sorted(p for d in runs_dirs for p in glob.glob(os.path.join(d, "*", "metrics.jsonl")))
+    for path in paths:
         recs = sorted((json.loads(l) for l in open(path) if l.strip()), key=lambda r: r["round"])
         recs = list({r["round"]: r for r in recs}.values())  # de-duplicate resumed rounds
         if not recs or recs[0]["round"] != 0:
@@ -36,7 +37,7 @@ def load(runs_dir):
             learned = [acc_after_learning[t] - ev["task"][t]["acc"] for t in acc_after_learning if t != r["trained_task"]]
             new_gain = ev["task"][r["trained_task"]]["acc"] - base["task"][r["trained_task"]]["acc"]
             rows.append(dict(
-                arm=r["arm"], family=_family(r), lr=r["lr"], round=r["round"], trained_task=r["trained_task"],
+                arm=f'{r["arm"].removesuffix("_s1")}@seed{r["seed"]}', family=_family(r), lr=r["lr"], seed=r["seed"], round=r["round"], trained_task=r["trained_task"],
                 gsm8k_drop=base["gsm8k"]["acc"] - ev["gsm8k"]["acc"],
                 mmlu_acc_drop=base["mmlu"]["acc"] - ev["mmlu"]["acc"],
                 mmlu_logp_drop=base["mmlu"]["logp_correct"] - ev["mmlu"]["logp_correct"],
@@ -57,8 +58,8 @@ def r2(x, y):
     return float(np.corrcoef(x[m], y[m])[0, 1] ** 2)
 
 
-def main(runs_dir):
-    df = load(runs_dir)
+def main(runs_dir, extra_dirs=()):
+    df = load([runs_dir, *extra_dirs])
     if df.empty:
         print("no completed rounds found in", runs_dir)
         return
@@ -104,6 +105,13 @@ def main(runs_dir):
         f.write("# Does RL's Razor survive recursion? — summary\n\n")
         f.write("## Retention drop by method family and round (positive = forgot)\n\n")
         f.write(fam_round["retention_drop"].round(3).to_markdown() + "\n\n")
+        last = df[df["round"] == df["round"].max()]
+        per_lr = last.groupby(["family", "lr"]).agg(
+            n_seeds=("seed", "nunique"), retention_drop=("retention_drop", "mean"),
+            retention_sd=("retention_drop", "std"), learned_task_drop=("learned_task_drop", "mean"),
+            cum_new_gain=("new_task_gain", "mean"), kl_orig=("kl_orig", "mean"), cum_kl_prev=("cum_kl_prev", "mean"))
+        f.write(f"## Final round ({int(df['round'].max())}) by family and learning rate, mean over seeds\n\n")
+        f.write(per_lr.round(4).to_markdown() + "\n\n")
         f.write("## New-task accuracy gain by family and round\n\n" + fam_round["new_task_gain"].round(3).to_markdown() + "\n\n")
         f.write("## KL to original by family and round\n\n" + fam_round["kl_orig"].round(4).to_markdown() + "\n\n")
         if gap is not None:
@@ -119,4 +127,5 @@ def main(runs_dir):
 
 if __name__ == "__main__":
     import sys
-    main(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "runs"))
+    dirs = sys.argv[1:] or [os.path.join(os.path.dirname(os.path.abspath(__file__)), "runs")]
+    main(dirs[0], dirs[1:])  # e.g. python analyze.py runs runs_seed20
