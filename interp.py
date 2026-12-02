@@ -73,7 +73,7 @@ def summary(dirs):
     import matplotlib.pyplot as plt
     import numpy as np
     import pandas as pd
-    from analyze import _family, color, r2
+    from analyze import _family, arm_label, color, r2
 
     rows = []
     for d in dirs:
@@ -83,7 +83,7 @@ def summary(dirs):
             points = [dict(final, alpha=1.0)] + [json.loads(l) for l in open(path)]
             for r in points:
                 ev = r["eval"]
-                rows.append(dict(arm=f'{r["arm"].removesuffix("_s1")}@seed{r["seed"]}', family=_family(r),
+                rows.append(dict(arm=arm_label(r), family=_family(r),
                                  alpha=r["alpha"], kl_orig=np.mean([v["orig"] for v in ev["kl"].values()]),
                                  gsm8k_drop=base["eval"]["gsm8k"]["acc"] - ev["gsm8k"]["acc"],
                                  mmlu_acc_drop=base["eval"]["mmlu"]["acc"] - ev["mmlu"]["acc"]))

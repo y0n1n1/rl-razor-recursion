@@ -23,7 +23,7 @@ RUNS_DIR = os.path.join(HERE, os.environ.get("RRR_RUNS", "runs"))
 SEED_OFFSET = int(os.environ.get("RRR_SEED_OFFSET", 0))  # replicate runs: same arms, fresh seeds
 
 # method: grpo (on-policy RL, group-normalised advantages), rft (SFT on own correct samples),
-# sft (SFT on gold answers, off-policy). kl: coefficient of k3-KL to the ORIGINAL model (or kl_ref="prev").
+# sft (SFT on gold answers, off-policy), sftcot (SFT on gold answers with a worked solution). kl: coefficient of k3-KL to the ORIGINAL model (or kl_ref="prev").
 ARMS = {
     "grpo_lr1e-6":      dict(method="grpo", lr=1e-6, kl=0.0, seed=0),
     "grpo_lr3e-6":      dict(method="grpo", lr=3e-6, kl=0.0, seed=0),
@@ -45,8 +45,13 @@ ARMS = {
     # phase 3: KL-coefficient sweep for both anchors (0.1 is covered by phases 1-2)
     **{f"grpokl{ref}{c:g}_lr3e-6{sfx}": dict(method="grpo", lr=3e-6, kl=c, kl_ref=ref or "orig", seed=seed)
        for ref in ("", "prev") for c in (0.01, 1.0) for seed, sfx in ((0, ""), (1, "_s1"))},
+    # phase 4: causal test of format-driven forgetting (SFT on gold answers WITH worked solutions)
+    # and the dose-response of the previous-round anchor
+    **{f"sftcot_lr{lr}{sfx}": dict(method="sftcot", lr=float(lr), kl=0.0, seed=seed)
+       for lr in ("3e-6", "1e-5") for seed, sfx in ((0, ""), (1, "_s1"), (2, "_s2"))},
 }
-PHASE1, PHASE2, PHASE3 = list(ARMS)[:8], list(ARMS)[8:16], list(ARMS)[16:]
+PHASE1, PHASE2, PHASE3 = list(ARMS)[:8], list(ARMS)[8:16], list(ARMS)[16:24]
+PHASE4 = list(ARMS)[24:] + ["grpoklprev0.01_lr3e-6", "grpoklprev1_lr3e-6"]
 
 # Fixed hyperparameters (identical for every arm).
 H = dict(
@@ -133,9 +138,10 @@ def _grpo_items(model, tok, split, h):
 
 def make_step_items(method, model, tok, split, h):
     """Turn a batch of (question, answer) into weighted (prompt, completion, weight) items."""
-    if method == "sft":
+    if method in ("sft", "sftcot"):
         prompts = core.encode_prompts(tok, [q for q, _ in split])
-        return [(p, core.encode_target(tok, f"<answer>{a}</answer>"), 1.0) for p, (_, a) in zip(prompts, split)], None
+        target = (lambda q, a: T.worked_solution(q, a)) if method == "sftcot" else (lambda q, a: f"<answer>{a}</answer>")
+        return [(p, core.encode_target(tok, target(q, a)), 1.0) for p, (q, a) in zip(prompts, split)], None
     scored = _grpo_items(model, tok, split, h)
     mean_reward = sum(r for _, _, r in scored) / len(scored)
     if method == "rft":

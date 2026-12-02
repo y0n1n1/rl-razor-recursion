@@ -95,6 +95,60 @@ TASKS = {
 LEVELS = (0, 1, 2)
 
 
+def _trace_mul(m, ans):
+    a, b = int(m[1]), int(m[2])
+    hi, lo = a - a % 10, a % 10
+    return f"{a} * {b} = {hi} * {b} + {lo} * {b} = {hi * b} + {lo * b} = {ans}."
+
+
+def _trace_sort(m, ans):
+    xs = sorted(int(x) for x in m[1].split(","))
+    return "Going from smallest to largest: " + ", then ".join(map(str, xs)) + "."
+
+
+def _trace_binary(m, ans):
+    x, steps = int(m[1]), []
+    while x:
+        steps.append(f"{x} / 2 = {x // 2} remainder {x % 2}")
+        x //= 2
+    return "; ".join(steps) + f". Reading the remainders from last to first gives {ans}."
+
+
+def _trace_digit_sum(m, ans):
+    return " + ".join(m[1]) + f" = {ans}."
+
+
+def _trace_count_char(m, ans):
+    c, s = m[1], m[2]
+    hits = [str(i + 1) for i, ch in enumerate(s) if ch == c]
+    return (f"Scanning '{s}' for '{c}': found at positions {', '.join(hits)}." if hits
+            else f"Scanning '{s}' for '{c}': not found.") + f" Count = {ans}."
+
+
+def _trace_second_largest(m, ans):
+    xs = sorted((int(x) for x in m[1].split(",")), reverse=True)
+    return f"From largest to smallest: {', '.join(map(str, xs))}. The largest is {xs[0]}, the second largest is {xs[1]}."
+
+
+TRACES = [  # (question pattern, worked-solution builder); only the tasks used by the calibrated schedule
+    (r"Compute (\d+) \* (\d+)\.", _trace_mul),
+    (r"ascending order, comma-separated: ([-\d, ]+)\.", _trace_sort),
+    (r"Convert (\d+) from decimal to binary", _trace_binary),
+    (r"sum of the digits of (\d+)\?", _trace_digit_sum),
+    (r"letter '(\w)' appear in '(\w+)'", _trace_count_char),
+    (r"second largest number in: ([-\d, ]+)\?", _trace_second_largest),
+]
+
+
+def worked_solution(question, answer):
+    """Step-by-step target for SFT-with-reasoning: a templated derivation, then the tagged answer."""
+    for pattern, trace in TRACES:
+        m = re.search(pattern, question)
+        if m:
+            return f"Let's solve this step by step.\n{trace(m, answer)}\nThe answer is <answer>{answer}</answer>"
+    raise ValueError(f"no worked-solution template for: {question[:60]}")
+
+
 def make_split(task, level, n, seed, exclude=frozenset()):
     """n unique (question, answer) pairs, deterministic in seed, skipping questions in `exclude`."""
     rng = random.Random(f"{task}-{level}-{seed}")

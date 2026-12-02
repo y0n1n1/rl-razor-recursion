@@ -2,6 +2,7 @@
 import glob
 import json
 import os
+import re
 
 import matplotlib
 matplotlib.use("Agg")
@@ -9,7 +10,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-COLORS = {"grpo": "tab:blue", "grpokl": "tab:cyan", "grpoklprev": "tab:purple", "rft": "tab:green", "sft": "tab:red"}
+COLORS = {"grpo": "tab:blue", "grpokl": "tab:cyan", "grpoklprev": "tab:purple", "rft": "tab:green", "sft": "tab:red", "sftcot": "tab:orange"}
 
 
 def _family(row):
@@ -18,6 +19,11 @@ def _family(row):
         fam = "grpoklprev" if row.get("kl_ref") == "prev" else "grpokl"
         return fam if row["kl"] == 0.1 else f"{fam}{row['kl']:g}"
     return row["method"]
+
+
+def arm_label(row):
+    """Arm name without its seed suffix, plus the actual seed (replicates share a label stem)."""
+    return f'{re.sub(r"_s[0-9]+$", "", row["arm"])}@seed{row["seed"]}'
 
 
 def color(family):
@@ -43,7 +49,7 @@ def load(runs_dirs):
             learned = [acc_after_learning[t] - ev["task"][t]["acc"] for t in acc_after_learning if t != r["trained_task"]]
             new_gain = ev["task"][r["trained_task"]]["acc"] - base["task"][r["trained_task"]]["acc"]
             rows.append(dict(
-                arm=f'{r["arm"].removesuffix("_s1")}@seed{r["seed"]}', family=_family(r), lr=r["lr"], seed=r["seed"], round=r["round"], trained_task=r["trained_task"],
+                arm=arm_label(r), family=_family(r), lr=r["lr"], seed=r["seed"], round=r["round"], trained_task=r["trained_task"],
                 gsm8k_drop=base["gsm8k"]["acc"] - ev["gsm8k"]["acc"],
                 mmlu_acc_drop=base["mmlu"]["acc"] - ev["mmlu"]["acc"],
                 mmlu_logp_drop=base["mmlu"]["logp_correct"] - ev["mmlu"]["logp_correct"],
