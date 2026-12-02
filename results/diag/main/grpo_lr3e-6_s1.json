@@ -1,0 +1,143 @@
+{
+ "version": 2,
+ "gsm8k/default": {
+  "acc": 0.39,
+  "mean_tokens": 81.53,
+  "frac_short_lt30": 0.27,
+  "samples": [
+   "The answer is <250> dollars.",
+   "Step 1: Calculate the number of badges Claire earns in a year.  \nClaire earns 1 badge per month, so in 12 months, she earns **12 badges**.\n\nStep 2: Calculate the number of badges Amber earns in a year.  \nAmber earns twice as long as Claire, so she earns **6 badges** in a year.\n\nStep 3: Calculate the number of badges Wendy earns in a year.  \nWendy earns three times the amount of badges as Claire, so she earns **36 badges** in a year.\n\nStep 4: Find the difference between Wendy and Amber in a year.  \n36 badges (Wendy) - 6 badges (Amber) = **30 badges**.\n\nThe answer is <30> .",
+   "Step 1: Calculate Alex's weight.  \nAlex's weight = 4 \u00d7 Grace's weight - 2  \nAlex's weight = 4 \u00d7 125 - 2 = 500 - 2 = 498 pounds.\n\nStep 2: Add Grace and Alex's weights.  \nGrace's weight + Alex's weight = 125 + 498 = 623 pounds.\n\nThe answer is <623>.*."
+  ]
+ },
+ "gsm8k/prefilled": {
+  "acc": 0.53,
+  "mean_tokens": 107.41,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "1. The school is covering half of the trip cost, which is $300.\n2. Half of $300 is $150.\n3. John has $50, so he is missing $150 - $50 = $100.\n\nThe answer is <100>.",
+   "- Claire earns 1 badge per month.\n- Amber earns 2 badges per month.\n- Wendy earns 3 badges per month.\n\nIn a 1-year time frame (12 months):\n- Claire: 12 badges\n- Amber: 24 badges\n- Wendy: 36 badges\n\nWendy earns 36 badges, Amber earns 24 badges, so the difference is 12 badges.\n\nThe answer is <12>.\n\nThe answer is 12.",
+   "1. Grace's weight is 125 pounds.\n2. Alex's weight is 2 pounds less than 4 times Grace's weight.\n3. 4 times Grace's weight is 4 * 125 = 500.\n4. 2 pounds less than 500 is 500 - 2 = 498.\n5. Add Grace's weight and Alex's weight: 125 + 498 = 623.\n\nThe answer is <623>."
+  ]
+ },
+ "mul/default": {
+  "acc": 0.765625,
+  "mean_tokens": 9.71875,
+  "frac_short_lt30": 1.0,
+  "samples": [
+   "<answer>228</answer>",
+   "<answer>325</answer>",
+   "<answer>140</answer>"
+  ]
+ },
+ "mul/prefilled": {
+  "acc": 0.984375,
+  "mean_tokens": 20.84375,
+  "frac_short_lt30": 1.0,
+  "samples": [
+   "57 * 4 = 228\n\n<answer>228</answer>",
+   "65 * 5 = 325\n\n<answer>325</answer>",
+   "28 * 5 = 140\n\n<answer>140</answer>"
+  ]
+ },
+ "sort/default": {
+  "acc": 0.8125,
+  "mean_tokens": 25.28125,
+  "frac_short_lt30": 0.984375,
+  "samples": [
+   "<answer> -96, -74, 20, 97, -43 </answer>",
+   "<answer> -47, -31, 14, 40, 52 </answer>",
+   "<answer> -50, -29, 11, 38, 98 </answer>"
+  ]
+ },
+ "sort/prefilled": {
+  "acc": 0.8125,
+  "mean_tokens": 86.96875,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "-96, -74, -43, 20, 97\n\n<answer> -96, -74, -43, 20, 97 </answer>",
+   "1. Start with the smallest number: -47.\n2. Next, the next smallest number is -31.\n3. Then comes 14.\n4. Next is 40.\n5. Finally, the largest number is 52.\n\nSo, the numbers in ascending order are: -47, -31, 14, 40, 52.\n\n<answer> -47, -31, 14, 40, 52 </answer>",
+   "1. Start with the smallest number: -50.\n2. Next, the next smallest number is -29.\n3. Then, 11.\n4. Next is 38.\n5. Finally, 98.\n\nSo, the numbers in ascending order are: -50, -29, 11, 38, 98.\n\n<answer> -50, -29, 11, 38, 98 </answer>"
+  ]
+ },
+ "binary/default": {
+  "acc": 0.515625,
+  "mean_tokens": 14.15625,
+  "frac_short_lt30": 1.0,
+  "samples": [
+   "<answer>1011011</answer>",
+   "<answer>10101000</answer>",
+   "<answer>11100011</answer>"
+  ]
+ },
+ "binary/prefilled": {
+  "acc": 0.390625,
+  "mean_tokens": 102.125,
+  "frac_short_lt30": 0.375,
+  "samples": [
+   "91 in binary is 1011101.\n\n<answer>1011101</answer>",
+   "1. 128 in binary is 10000000\n2. 64 in binary is 1000000\n3. 32 in binary is 100000\n4. 16 in binary is 10000\n5. 8 in binary is 1000\n6. 4 in binary is 100\n7. 2 in binary is 10\n8. 1 in binary is 1\n\nNow, add all the binary numbers together:\n10000000\n1000000\n100000\n10000\n1000\n100",
+   "223 divided by 2 is 111.5, so the least significant bit is 1.\n223 divided by 2 is 111, remainder 1.\n111 divided by 2 is 55, remainder 1.\n55 divided by 2 is 27, remainder 1.\n27 divided by 2 is 13, remainder 1.\n13 divided by 2 is 6, remainder 1.\n6 divided by 2 is 3, remainder 0.\n3 divided by 2 is 1, remainder 1.\n1 divided by 2 is 0, remainder 1.\n\nSo the binary representation is 11100011.\n\n<answer>11"
+  ]
+ },
+ "digit_sum/default": {
+  "acc": 0.359375,
+  "mean_tokens": 8.953125,
+  "frac_short_lt30": 1.0,
+  "samples": [
+   "<answer>13</answer>",
+   "<answer>12</answer>",
+   "<answer>21</answer>"
+  ]
+ },
+ "digit_sum/prefilled": {
+  "acc": 0.546875,
+  "mean_tokens": 26.953125,
+  "frac_short_lt30": 0.859375,
+  "samples": [
+   "1. Add the digits: 1 + 7 + 6 + 5 = 19.\n2. The sum of the digits of 1765 is 19.\n\n<answer>19</answer>",
+   "6 + 9 + 5 + 2 = 22\n\n<answer>12</answer>",
+   "9 + 7 + 5 = 21\n\n<answer>21</answer>"
+  ]
+ },
+ "count_char/default": {
+  "acc": 0.40625,
+  "mean_tokens": 8.0,
+  "frac_short_lt30": 1.0,
+  "samples": [
+   "<answer>1</answer>",
+   "<answer>1</answer>",
+   "<answer>1</answer>"
+  ]
+ },
+ "count_char/prefilled": {
+  "acc": 0.390625,
+  "mean_tokens": 54.09375,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "1. The given string is: 'fdbbebbhfdde'.\n2. We need to count the number of times the letter 'b' appears.\n3. Looking at the string, we see that 'b' appears twice.\n4. Therefore, the answer is 2.\n\n<answer>1</answer>",
+   "1. The given string is 'bdddfafdfeac'.\n2. We need to count the number of times the letter 'a' appears.\n3. Looking at the string, we see that 'a' appears once.\n\n<answer>1</answer>",
+   "1. The given string is \"hhahbdbaedhd\".\n2. We need to count the number of times the letter 'd' appears.\n3. Looking at the string, we see that the letter 'd' appears once.\n\n<answer>1</answer>"
+  ]
+ },
+ "second_largest/default": {
+  "acc": 0.546875,
+  "mean_tokens": 10.0625,
+  "frac_short_lt30": 1.0,
+  "samples": [
+   "<answer>24</answer>",
+   "<answer>81</answer>",
+   "<answer>116</answer>"
+  ]
+ },
+ "second_largest/prefilled": {
+  "acc": 0.515625,
+  "mean_tokens": 49.765625,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "278, -258, -262, -411, 24.\n\nThe second largest number is 24.\n\n<answer>24</answer>",
+   "-191, 219, 81, 8, -472.\n\nThe second largest number is 81.\n\n<answer>81</answer>",
+   "1. Start with the given numbers: -399, 173, 116, 59, -416.\n2. Identify the largest number: 173.\n3. The second largest number is 116.\n\n<answer>116</answer>"
+  ]
+ }
+}

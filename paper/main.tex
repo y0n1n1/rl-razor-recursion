@@ -1,0 +1,352 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt}
+
+\newcommand{\klo}{\mathrm{KL}_{\text{orig}}}
+\newcommand{\klp}{\mathrm{KL}_{\text{prev}}}
+
+\title{Does RL's Razor Survive Recursion?\\[4pt]
+\large Response format, reference choice, and forgetting in recursive fine-tuning of a small language model}
+\author{Gabriel Tonini Lopes}
+\date{December 2026 \quad (working paper)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+On-policy reinforcement learning (RL) has been reported to forget less than supervised fine-tuning (SFT), and ``RL's Razor'' attributes this to RL finding solutions that stay close, in KL divergence, to the model it started from. We ask what happens when fine-tuning is applied recursively, so that the starting model changes every round. We fine-tune Qwen3-0.6B on six procedural tasks in sequence with GRPO, KL-regularised GRPO (anchored either to the original model or to the previous round), rejection-sampling self-SFT, SFT on bare gold answers, and SFT on templated worked solutions, using 32 runs in total (three seeds for every main configuration). Three findings stand out. First, the retention gap between bare-answer SFT and GRPO does not close over six rounds: GSM8K accuracy drops by 0.56 after SFT and 0.17 after GRPO at the same learning rate. Second, most of that gap is a change in default response format rather than lost ability. Bare-answer SFT teaches the model to answer in about 12 tokens; prefilling the reply with ``Let's solve this step by step'' restores GSM8K accuracy from 0.03 to 0.50 and removes roughly 80\% of the SFT--GRPO difference. SFT on worked solutions, which keeps the reasoning format, loses only 0.12 GSM8K accuracy despite drifting further from the base model (KL 1.39 on new-task prompts) than either bare SFT (1.26) or GRPO (1.21). In this setting, then, KL to the base model on new-task inputs does not determine forgetting. Third, forgetting of earlier procedural tasks is a separate effect that worked solutions do not fix, but a KL penalty to the \emph{previous} round's model nearly removes it (0.03 vs.\ 0.14 for plain GRPO, three seeds each) while keeping the largest new-task gains among GRPO variants. The experiments are small (one 0.6B model, six short-answer tasks, 100--200 evaluation items), and we treat the results as a controlled case study that motivates larger replications, not as general laws.
+\end{abstract}
+
+\section{Introduction}
+
+Fine-tuning a language model on a new task usually costs it something on old ones \citep{mccloskey1989catastrophic,kirkpatrick2017ewc,luo2023empirical}. A recent line of work finds that the cost depends on how the model is trained: on-policy RL tends to forget less than SFT on the same task \citep{shenfeld2026razor,chen2026retaining,lai2025rft}. \citet{shenfeld2026razor} propose an explanation they call \emph{RL's Razor}: among the many policies that solve a new task, on-policy RL is biased towards those closest to the starting policy in KL divergence, and the KL divergence measured on new-task inputs predicts how much the model forgets.
+
+That account is stated for a single round of fine-tuning. Many settings that people care about are not single rounds. Continual post-training, self-training loops and proposals for recursive self-improvement all repeatedly fine-tune the output of the previous round \citep{dutta2026thirdeye,mahendrakar2026forget}. Under recursion the ``starting policy'' is the previous checkpoint, not the original model. If RL only stays close to wherever it starts, small local steps might add up to large drift from the original model, and RL's advantage over SFT could shrink round after round. That was the hypothesis we set out to test.
+
+The hypothesis did not hold up in the form we stated it, but testing it led somewhere more interesting. Our main observations are:
+
+\begin{enumerate}
+\item \textbf{The RL--SFT retention gap persists over six rounds.} SFT on bare answers does most of its damage in the first round, and GRPO does not catch up within six rounds (Section~\ref{sec:gap}).
+\item \textbf{Much of the gap is a format effect.} A seven-token assistant prefix recovers most of SFT's lost GSM8K accuracy, and SFT on worked solutions retains GSM8K about as well as GRPO (Sections~\ref{sec:format}--\ref{sec:sftcot}). This connects RL's Razor to work on spurious forgetting \citep{zheng2025spurious,palit2026spurious,kotha2024implicit} and format collapse \citep{sanyal2026format}.
+\item \textbf{KL to the base model is associated with forgetting, but does not determine it.} Pooled across runs, KL to the original model explains about half the variance in retention loss, far more than per-round KL. But at matched learning rate, worked-solution SFT has the largest KL of any method and forgets GSM8K far less than bare SFT at similar KL (Section~\ref{sec:kl}).
+\item \textbf{Anchoring to the previous round works well.} A KL penalty to the previous checkpoint gives the least forgetting of earlier tasks among the methods trained at the same learning rate, with the highest GRPO new-task gains and the smallest seed-to-seed spread (Section~\ref{sec:prev}).
+\end{enumerate}
+
+To our knowledge, the format confound has not previously been tested against the RL-versus-SFT comparison that motivates RL's Razor, and previous-round KL anchoring has been argued for theoretically \citep{huang2026coverage} but has few direct measurements in a continual setting. We are careful about scope: everything here comes from one small model and a narrow task family.
+
+\section{Background and related work}
+\label{sec:related}
+
+\paragraph{RL forgets less than SFT.} \citet{shenfeld2026razor} compare GRPO-style RL with SFT across several LLM and robotics tasks and find that, at matched new-task performance, RL retains prior capabilities better. They report that forward KL between the fine-tuned and base policy, measured on the new task's inputs, predicts forgetting across methods and hyperparameters, and argue from theory and toy experiments that on-policy updates select KL-minimal solutions. An independent review notes that the tightest fit ($R^2\approx0.96$) comes from a controlled ParityMNIST setting, with a weaker fit ($R^2\approx0.71$) for language models \citep{openinterp2026razor}. \citet{chen2026retaining} reach a similar empirical conclusion and attribute most of the difference to on-policy data rather than to KL regularisation itself; \citet{lai2025rft} find the same pattern in continual multimodal post-training. \citet{luo2026beyond} study sequential RLVR across reasoning tasks and find only modest forgetting, with shared reasoning structure explaining part of the gap to multitask training. None of these studies vary the format of SFT targets as an explicit control, which is the variable that turns out to matter most in our experiments.
+
+\paragraph{Forgetting that is not erasure.} Several papers argue that apparent forgetting often reflects a change in how the model approaches a task rather than lost knowledge. \citet{kotha2024implicit} show that capabilities that seem lost after fine-tuning can be recovered by prompting that changes which task the model infers it is solving. \citet{zheng2025spurious} call this \emph{spurious forgetting}, attribute it to a loss of task alignment, and show that it can be largely reversed. \citet{palit2026spurious} separate a fast, reversible loss of access from slower, irreversible erosion. Our behavioural diagnostic is in the same spirit as these works; the novelty, if any, is in applying it to the RL--SFT comparison.
+
+\paragraph{Reasoning format.} Chain-of-thought prompting improves accuracy on multi-step problems \citep{wei2022cot,kojima2022zeroshot}, and fine-tuning can change whether and how faithfully a model reasons \citep{lobo2024cot}. \citet{sanyal2026format} show that when RL rewards do not require reasoning, policy optimisation can collapse to answer-only outputs and lose reasoning accuracy. Work on the ``superficial alignment'' hypothesis argues that much of what fine-tuning changes is output style \citep{zhou2023lima,lin2024unlocking}. Our SFT targets are short answers, so this literature predicts the shortening we observe.
+
+\paragraph{Recursion and reference policies.} KL penalties to a fixed reference model are standard in RL fine-tuning \citep{ouyang2022instructgpt}. \citet{huang2026coverage} argue theoretically that policy optimisation can lose response coverage even as reward rises, and that periodically resetting the KL reference to the current policy can help. Work on recursive self-improvement asks whether immediate gains predict the value of later updates \citep{dutta2026thirdeye}, and model-collapse work shows how training on self-generated data can degrade a distribution over generations \citep{shumailov2024collapse}. A recent position paper points out that the RL retention advantage and recursive self-training have not been measured in the same loop \citep{mahendrakar2026forget}. Our experiment is a small step in that direction.
+
+\section{Experimental setup}
+\label{sec:setup}
+
+\subsection{Model, tasks and schedule}
+
+We use \texttt{Qwen/Qwen3-0.6B} \citep{qwen3} with its chat template and thinking mode disabled, and fine-tune all parameters. Each run trains on six procedural tasks in a fixed order, one task per round, and each round starts from the previous round's checkpoint. The tasks are generated locally and scored by exact match of the final \texttt{<answer>} tag:
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Round & Task (difficulty level) & Base accuracy \\
+\midrule
+1 & multiply a 2-digit by a 1-digit number & 0.37 \\
+2 & sort five integers in $[-99,99]$ & 0.30 \\
+3 & convert a decimal number to binary (level 1) & 0.48 \\
+4 & sum the digits of a number & 0.16 \\
+5 & count occurrences of a letter in a string & 0.13 \\
+6 & second-largest number in a list & 0.20 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Difficulty levels were chosen in a one-off calibration run so that the base model is weak but not hopeless on each task; the same calibration file is used by every run. Each task has a 4{,}000-item training split from which the evaluation items are excluded. Every prompt ends with ``Give the final answer inside \texttt{<answer></answer>} tags.''
+
+\subsection{Training methods}
+
+All methods minimise the same weighted log-likelihood objective. For a batch of prompt--completion pairs $(p_i, c_i)$ with weights $w_i$ and $N$ total completion tokens,
+\begin{equation}
+\mathcal{L}(\theta) = -\frac{1}{N}\sum_i w_i \sum_t \log \pi_\theta(c_{i,t}\mid p_i, c_{i,<t})
+\;+\; \frac{\beta}{N}\sum_i\sum_t \big(e^{d_{i,t}} - d_{i,t} - 1\big),
+\label{eq:loss}
+\end{equation}
+with $d_{i,t} = \log\pi_{\text{ref}}(c_{i,t}\mid p_i, c_{i,<t}) - \log\pi_\theta(c_{i,t}\mid p_i, c_{i,<t})$. The second term, used only by KL-regularised arms, is the non-negative ``k3'' estimator of $\mathrm{KL}(\pi_\theta\,\|\,\pi_{\text{ref}})$ \citep{schulman2020klapprox}. The methods differ only in where completions and weights come from:
+
+\begin{itemize}
+\item \textbf{GRPO} \citep{shao2024deepseekmath}: sample $G=8$ completions per prompt at temperature 1 (up to 160 tokens), reward 1 for a correct answer tag and 0 otherwise, and set $w_i$ to the group-normalised advantage $(r_i-\bar r)/(\sigma_r+10^{-4})$. Groups with identical rewards are skipped. We take one gradient step per batch, so no importance ratio or clipping is needed.
+\item \textbf{GRPO + KL(orig)}: GRPO with $\beta=0.1$ and $\pi_{\text{ref}}$ the original model.
+\item \textbf{GRPO + KL(prev)}: GRPO with $\pi_{\text{ref}}$ the checkpoint from the end of the previous round; $\beta=0.1$ (three seeds), plus $\beta\in\{0.01, 1\}$ (one seed each).
+\item \textbf{Self-SFT (RFT)}: sample as in GRPO and train with $w_i=1$ on the distinct correct samples, in the spirit of STaR and rejection-sampling fine-tuning \citep{zelikman2022star,yuan2023scaling}.
+\item \textbf{SFT, bare answers}: train on the gold target \texttt{<answer>$a$</answer>}.
+\item \textbf{SFT, worked solutions}: train on a deterministic, task-specific derivation followed by the answer, e.g.\ ``Let's solve this step by step.\textbackslash n 47 * 8 = 40 * 8 + 7 * 8 = 320 + 56 = 376.\textbackslash n The answer is \texttt{<answer>376</answer>}''.
+\end{itemize}
+
+Every round uses 60 optimiser steps with 16 prompts per step (AdamW, no weight decay, gradient clipping at 1.0, linear warm-up over the first 10 steps of each round, fp32 master weights with bf16 autocast). Learning rates are $10^{-6}$ or $3\times10^{-6}$ for GRPO and $3\times10^{-6}$ or $10^{-5}$ for SFT and RFT. The comparisons we emphasise are at the shared learning rate of $3\times10^{-6}$.
+
+\subsection{Evaluation}
+
+After every round we measure:
+\begin{itemize}
+\item \textbf{GSM8K} \citep{cobbe2021gsm8k}: 200 fixed test problems, greedy decoding up to 320 tokens. The prompt asks the model to ``solve it step by step, then end with `The answer is $\langle$number$\rangle$.'\,'' and we score the last number in the reply.
+\item \textbf{MMLU} \citep{hendrycks2021mmlu}: 200 fixed test questions, zero-shot, next-token prediction over A--D; we record accuracy and the log-probability of the correct letter (renormalised over the four options), which is less noisy.
+\item \textbf{Procedural tasks}: 64 fixed items per task, 8 samples each at temperature 1; we report mean accuracy.
+\item \textbf{KL drift}: for 24 prompts from each task and from GSM8K, one completion sampled from the current model, and the exact per-token forward KL $\mathrm{KL}(\pi_\theta\|\pi_{\text{ref}})$ over the full vocabulary, averaged over completion tokens. $\klo$ uses the original model as reference and $\klp$ the previous checkpoint. We report $\klo$ averaged over all seven prompt sources, $\klo$ on the current round's task (``new-task KL'', the quantity RL's Razor uses), and $\sum_r \klp$ (``cumulative local KL'').
+\end{itemize}
+
+From these we derive the \textbf{GSM8K drop} and \textbf{MMLU drop} relative to the base model, a \textbf{retention drop} equal to their mean, the \textbf{earlier-task drop} (for each task trained in an earlier round, its accuracy just after it was trained minus its current accuracy, averaged over those tasks), and the \textbf{new-task gain} (accuracy on the round's task after the round minus before it).
+
+\paragraph{Behavioural diagnostic.} To separate ability from default behaviour we re-evaluate final checkpoints with greedy decoding in two modes: the \emph{default} prompt, and the same prompt with the assistant turn \emph{prefilled} with ``Let's solve this step by step.\textbackslash n'' (seven tokens). We record accuracy, mean response length and the fraction of replies under 30 tokens on 100 GSM8K problems and on 64 items of each procedural task. This full diagnostic ran for seeds 0 and 1 of the main configurations and for all phase-four runs; the seed-20 checkpoints have a GSM8K-only version, because the shard that would have re-run them ran out of GPU memory.
+
+\subsection{Runs and statistics}
+
+The study was run in phases. The main grid (eight configurations) was run with seeds 0 and 1 and replicated with seed 20. After the diagnostic pointed to a format effect, a fourth phase added worked-solution SFT at both learning rates (seeds 0, 1, 2) and the two extra KL(prev) coefficients (seed 0). In total there are 32 runs and 192 run-rounds. Table~\ref{tab:runs} in the appendix lists the seeds for each configuration.
+
+With 200 GSM8K items the binomial standard error of an accuracy near 0.5 is about 0.035 (0.05 for the 100-item diagnostic), and each configuration has at most three seeds, so we report seed means together with min--max ranges and avoid reading much into differences below about 0.1. Pooled $R^2$ values are squared Pearson correlations over all run-rounds. Because rounds of the same run are correlated, we give 95\% intervals from a cluster bootstrap that resamples whole runs (2{,}000 resamples).
+
+\section{Results}
+\label{sec:results}
+
+Table~\ref{tab:final} summarises the state of every configuration after round 6, and Figure~\ref{fig:rounds} shows the trajectories at the shared learning rate.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llc cc c c c cc@{}}
+\toprule
+& & & \multicolumn{2}{c}{GSM8K drop} & MMLU & Earlier- & New-task & \multicolumn{2}{c}{$\klo$} \\
+\cmidrule(lr){4-5}\cmidrule(lr){9-10}
+Method & LR & $n$ & mean & [min, max] & log-$p$ drop & task drop & gain & all & new task \\
+\midrule
+GRPO              & 1e-6 & 3 & 0.03 & [$-$0.01, 0.06] & 0.05 & 0.02 & 0.54 & 0.79 & 1.10 \\
+GRPO              & 3e-6 & 3 & 0.17 & [$-$0.02, 0.28] & 0.15 & 0.14 & 0.48 & 0.89 & 1.21 \\
+GRPO + KL(orig)   & 3e-6 & 3 & 0.21 & [0.06, 0.46]    & $-$0.10 & 0.15 & 0.56 & 0.41 & 0.49 \\
+GRPO + KL(prev)   & 3e-6 & 3 & 0.08 & [0.05, 0.09]    & $-$0.13 & \textbf{0.03} & 0.58 & 0.43 & 0.54 \\
+\quad $\beta=0.01$& 3e-6 & 1 & 0.04 & --              & 0.21 & 0.04 & 0.56 & 0.64 & 0.73 \\
+\quad $\beta=1$   & 3e-6 & 1 & 0.02 & --              & $-$0.08 & $-$0.06 & 0.39 & 0.07 & 0.05 \\
+Self-SFT (RFT)    & 3e-6 & 3 & 0.10 & [0.05, 0.16]    & 0.15 & 0.07 & 0.59 & 1.08 & 1.09 \\
+SFT, bare         & 3e-6 & 3 & \textbf{0.56} & [0.55, 0.57] & 0.08 & 0.22 & 0.60 & 1.38 & 1.26 \\
+SFT, worked       & 3e-6 & 3 & \textbf{0.12} & [0.07, 0.19] & $-$0.17 & 0.23 & 0.64 & 1.43 & 1.39 \\
+\midrule
+Self-SFT (RFT)    & 1e-5 & 3 & 0.60 & [0.59, 0.61]    & 0.91 & 0.34 & 0.14 & 1.42 & 1.44 \\
+SFT, bare         & 1e-5 & 3 & 0.59 & [0.59, 0.60]    & 0.11 & 0.46 & 0.53 & 1.57 & 1.26 \\
+SFT, worked       & 1e-5 & 3 & 0.56 & [0.53, 0.58]    & 0.01 & 0.55 & 0.60 & 1.55 & 1.41 \\
+\bottomrule
+\end{tabular}
+\caption{State after six rounds (means over seeds). GSM8K drop is relative to the base model's 0.61 on the same 200 problems. New-task gain is averaged over the six rounds. MMLU accuracy changed by at most 0.04 in every configuration (within noise for 200 questions) and is omitted. $\klo$ ``all'' averages over all seven prompt sources; ``new task'' uses prompts from the round-6 task.}
+\label{tab:final}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/rounds.pdf}
+\caption{Forgetting over rounds at learning rate $3\times10^{-6}$. Lines are seed means, shaded bands span the seeds. Left: GSM8K accuracy drop relative to the base model. Right: mean drop on tasks trained in earlier rounds. The spike for worked-solution SFT at round 4 is discussed in Section~\ref{sec:prev}.}
+\label{fig:rounds}
+\end{figure}
+
+\subsection{The RL--SFT gap does not shrink within six rounds}
+\label{sec:gap}
+
+Our starting prediction was that RL's advantage would erode with recursion. At learning rate $3\times10^{-6}$, the seed-mean GSM8K gap between bare SFT and GRPO was 0.46, 0.37, 0.39, 0.28, 0.25 and 0.38 in rounds 1--6 (Figure~\ref{fig:rounds}, left). A linear fit gives a slope of $-0.024$ per round, but the per-seed slopes are $+0.007$, $-0.037$ and $-0.042$, and the dips come from episodes in which one GRPO seed temporarily lost GSM8K accuracy and later partly regained it, not from a steady approach. On the combined retention measure the gap goes from 0.23 to 0.19 (slope $-0.010$). SFT's damage happens almost entirely in round 1, after which its GSM8K accuracy stays near floor.
+
+So within six rounds RL's Razor, in its behavioural sense, survives recursion. We cannot rule out a slow erosion over longer horizons: GRPO's mean $\klo$ rose from 0.59 after round 1 to 0.89 after round 6, while bare SFT went from 1.12 to 1.38, so GRPO is drifting faster in relative terms. But nothing in these six rounds supports the ``one-shot effect'' framing we started with.
+
+\subsection{Most of the GSM8K gap is a change in response format}
+\label{sec:format}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llc ccc cc@{}}
+\toprule
+& & & \multicolumn{3}{c}{GSM8K} & \multicolumn{2}{c}{Procedural tasks} \\
+\cmidrule(lr){4-6}\cmidrule(lr){7-8}
+Model & LR & $n$ & default & prefilled & tokens (short) & default & prefilled \\
+\midrule
+Base model          & --   & 1 & 0.63 & 0.66 & 225 (0.00) & 0.28 & 0.37 \\
+\midrule
+GRPO                & 1e-6 & 3 & 0.61 & 0.60 & 152 (0.00) & 0.80 & 0.77 \\
+GRPO                & 3e-6 & 3 & 0.50 & 0.59 & 94 (0.15)  & 0.73 & 0.75 \\
+GRPO + KL(orig)     & 3e-6 & 3 & 0.44 & 0.59 & 134 (0.23) & 0.73 & 0.76 \\
+GRPO + KL(prev)     & 3e-6 & 3 & 0.60 & 0.59 & 142 (0.00) & 0.90 & 0.89 \\
+Self-SFT (RFT)      & 3e-6 & 3 & 0.57 & 0.56 & 254 (0.00) & 0.79 & 0.79 \\
+SFT, bare           & 3e-6 & 3 & \textbf{0.03} & \textbf{0.50} & 12 (0.94) & 0.72 & 0.70 \\
+SFT, worked         & 3e-6 & 3 & 0.54 & 0.55 & 84 (0.00)  & 0.78 & 0.78 \\
+\midrule
+Self-SFT (RFT)      & 1e-5 & 3 & 0.01 & 0.01 & 320 (0.00) & 0.13 & 0.11 \\
+SFT, bare           & 1e-5 & 3 & 0.02 & 0.06 & 18 (0.96)  & 0.49 & 0.48 \\
+SFT, worked         & 1e-5 & 3 & 0.06 & 0.05 & 201 (0.00) & 0.46 & 0.45 \\
+\bottomrule
+\end{tabular}
+\caption{Behavioural diagnostic on final checkpoints (greedy decoding, 100 GSM8K problems, 64 items per procedural task). ``Prefilled'' starts the assistant reply with ``Let's solve this step by step.\textbackslash n''. Tokens is the mean default response length on GSM8K, with the fraction of replies under 30 tokens in brackets. Procedural columns average over all six tasks and are based on seeds 0 and 1 only for configurations from the main grid (the seed-20 diagnostic covers GSM8K only). The base model's procedural accuracy is before any training.}
+\label{tab:diag}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/diag.pdf}
+\caption{Left: default vs.\ prefilled GSM8K accuracy (bars are means, dots individual seeds; dashed line is the base model). Right: default GSM8K accuracy against mean response length for every diagnosed checkpoint; checkpoints that produce max-length degenerate output sit at the bottom right.}
+\label{fig:diag}
+\end{figure}
+
+The GSM8K prompt explicitly asks for step-by-step working, yet after bare-answer SFT the model replies in about 12 tokens, and 94\% of replies are under 30 tokens (Table~\ref{tab:diag}). A typical reply is ``The answer is $\langle$250$\rangle$.'' The reasoning has not gone away, though. When the reply is prefilled with seven tokens of ``Let's solve this step by step'', accuracy goes from 0.03 to 0.50, close to GRPO's 0.59 under the same intervention. The default-prompt gap between bare SFT and GRPO is 0.47; the prefilled gap is 0.10. Roughly 80\% of RL's measured GSM8K advantage at this learning rate is therefore a matter of what the model does by default, not what it can do.
+
+The same pattern explains the most worrying single run in the main grid. One seed of GRPO + KL(orig) dropped to 0.16 default GSM8K accuracy, which initially looked like a failure of original-model anchoring; with the prefix it scores 0.58. GRPO runs in general shorten their replies (152 tokens at $10^{-6}$, 94 at $3\times10^{-6}$), and the shorter they get the more accuracy they lose. Across the 25 diagnosed checkpoints that do not degenerate to maximum-length output, log response length explains 63\% of the variance in default GSM8K accuracy (Figure~\ref{fig:diag}, right). This is consistent with format collapse under a reward that does not require reasoning \citep{sanyal2026format}: all of our task rewards check only the final answer.
+
+Not all forgetting is recoverable. At learning rate $10^{-5}$, prefilling does not help bare SFT (0.02 $\to$ 0.06), worked-solution SFT (0.06 $\to$ 0.05) or self-SFT, whose replies degenerate into 320 tokens of repeated punctuation. These runs have genuinely lost the ability, at least in a form that a short prompt intervention can reach, and they are also the ones with large MMLU log-probability drops (0.91 for self-SFT). This matches the distinction drawn by \citet{palit2026spurious} between reversible loss of access and slower, harder erosion.
+
+\subsection{SFT on worked solutions retains GSM8K}
+\label{sec:sftcot}
+
+If the GSM8K gap is mostly about format, it should shrink when SFT targets keep the reasoning format. Worked-solution SFT tests this directly: same gold answers, same learning rate, same number of steps, but each target is a short templated derivation followed by the answer tag. The templates are terse and task-specific (none resembles a GSM8K solution), so any benefit comes from the format rather than from relevant content.
+
+The prediction holds. After six rounds at $3\times10^{-6}$, worked-solution SFT loses 0.12 GSM8K accuracy (range 0.07--0.19) against 0.56 for bare SFT and 0.17 for GRPO (Table~\ref{tab:final}). It keeps replies at about 84 tokens and its default and prefilled accuracy are the same (0.54 vs.\ 0.55), so the prefix has nothing left to restore. Its MMLU log-probability also improves slightly ($-0.17$ drop), and it has the largest new-task gain of all methods (0.64 per round). On default GSM8K retention it is at least as good as GRPO, though the difference between the two is within noise.
+
+Two caveats limit how far this goes. First, worked solutions do not help at learning rate $10^{-5}$, where all SFT variants lose about 0.56 GSM8K accuracy without recovery. Second, they do not reduce forgetting of earlier procedural tasks (0.23, the same as bare SFT); we return to this in Section~\ref{sec:prev}.
+
+\subsection{KL to the base model does not determine forgetting}
+\label{sec:kl}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Predictor & Retention drop & GSM8K drop & Earlier-task drop \\
+\midrule
+$\klo$ (all prompts)            & 0.54 [0.40, 0.67] & 0.53 [0.37, 0.67] & 0.33 [0.18, 0.46] \\
+$\klo$ (new-task prompts)       & 0.19 [0.08, 0.33] & 0.18 [0.07, 0.32] & 0.17 [0.10, 0.26] \\
+$\klp$ (this round)             & 0.11 [0.07, 0.29] & 0.11 [0.06, 0.26] & 0.04 [0.01, 0.41] \\
+$\sum_r \klp$ (cumulative)      & 0.18 [0.12, 0.42] & 0.18 [0.11, 0.40] & 0.10 [0.04, 0.49] \\
+\bottomrule
+\end{tabular}
+\caption{Pooled $R^2$ between drift measures and forgetting over all 192 run-rounds (32 runs; earlier-task drop is undefined in round 1). Brackets are 95\% cluster-bootstrap intervals over runs.}
+\label{tab:r2}
+\end{table}
+
+Pooled over all runs and rounds, KL to the original model measured on all prompt sources is the best predictor of retention loss we tested ($R^2=0.54$, Table~\ref{tab:r2}). Per-round KL to the previous checkpoint is much weaker (0.11), as is its running sum (0.18). In that narrow sense the original hypothesis was right: what accumulates and matters is distance from the original model, not the size of each step. The new-task KL that RL's Razor proposes explains only 0.19 of the variance here.
+
+But a pooled correlation across methods says little about mechanism, and the controlled comparison in phase four cuts against a simple KL account. At the same learning rate, worked-solution SFT ends with a new-task KL of 1.39 and bare SFT with 1.26; their GSM8K drops are 0.12 and 0.56 (Figure~\ref{fig:kl}). Worked-solution SFT also sits above GRPO in KL (1.21) while forgetting GSM8K slightly less. Within single runs, $\klo$ tracks GSM8K drop only loosely across rounds (median Spearman correlation 0.26; positive in 69\% of runs). Our reading is that KL to the base model, measured on the model's own samples, partly captures the shift to short replies itself: sampling a 12-token answer where the base model would write 200 tokens of working is a large divergence. Two models can drift equally far in very different directions, and the direction is what decides which behaviour survives.
+
+This does not contradict the main empirical claim of \citet{shenfeld2026razor}, which concerns single-round fine-tuning at matched new-task accuracy on different tasks and models. It does suggest that KL on new-task inputs is not a method-independent predictor once the format of SFT targets is varied, and that comparisons between RL and SFT should control for target format.
+
+\begin{figure}[t]
+\centering
+\begin{minipage}[t]{0.49\linewidth}
+\centering
+\includegraphics[width=\linewidth]{figs/kl_vs_gsm.pdf}
+\caption{Final-round GSM8K drop against new-task KL to the base model, one point per seed, learning rate $3\times10^{-6}$. Bare and worked-solution SFT sit at similar KL with very different forgetting.}
+\label{fig:kl}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\centering
+\includegraphics[width=\linewidth]{figs/pareto.pdf}
+\caption{Retention--plasticity trade-off: earlier-task drop after round 6 against mean new-task gain per round (seed means). Lower right is better.}
+\label{fig:pareto}
+\end{minipage}
+\end{figure}
+
+\subsection{Earlier-task forgetting and previous-round anchoring}
+\label{sec:prev}
+
+Forgetting of earlier procedural tasks behaves differently from GSM8K. Prefilling does not recover it (Table~\ref{tab:diag}, procedural columns), and worked solutions do not reduce it. Most of it comes from interference between related tasks: for example, training on ``second largest'' in round 6 lowers bare-SFT sorting accuracy from 0.91 to 0.39 on seed 0 (Figure~\ref{fig:tasks}).
+
+Worked-solution SFT shows an instructive failure. Training on digit sums in round 4 drops multiplication accuracy from 0.99 to 0.14 and binary conversion from 0.93 to 0.02 (three-seed means), producing the spike in Figure~\ref{fig:rounds}. One round later, after training only on letter counting, these recover to 0.72 and 0.58. Since neither task was trained again, the knowledge cannot have been erased in round 4; the most likely explanation is that the digit-sum template (``4 + 7 + 8 = 19'') temporarily took over other arithmetic prompts. We did not save samples from these intermediate checkpoints, so this explanation is an inference. Either way it is a clear case of large, reversible forgetting on procedural tasks.
+
+Anchoring GRPO to the previous round is the most effective intervention we tested against this kind of forgetting. With $\beta=0.1$, its earlier-task drop after six rounds is 0.03 (range 0.026--0.036 across three seeds), against 0.14 (0.04--0.19) for plain GRPO and 0.15 (0.12--0.18) for GRPO anchored to the original model. It also retains GSM8K (drop 0.08, range 0.05--0.09; no shortening of replies) and has a higher mean new-task gain than either (0.58 vs.\ 0.48 and 0.56). Figure~\ref{fig:pareto} shows it in the best corner of the retention--plasticity plane among the methods at learning rate $3\times10^{-6}$. It ends with almost the same global drift as original-model anchoring ($\klo$ 0.43 vs.\ 0.41), so over six rounds a local anchor did not let drift from the original model accumulate.
+
+Why should a previous-round anchor protect earlier tasks better than an original-model anchor? A plausible explanation is that the previous checkpoint already contains the skills learned in earlier rounds, whereas the original model does not; a penalty towards the original model partly pulls the policy back towards not knowing the earlier tasks. This matches the argument for reference resets by \citet{huang2026coverage}, although we have not tested their coverage mechanism directly.
+
+Two qualifications apply. GRPO at the lower learning rate of $10^{-6}$ also forgets little (0.02 earlier-task drop, 0.03 GSM8K) with somewhat lower new-task gain (0.54), so a small step size is a strong baseline. And the coefficient sweep is incomplete: $\beta=0.01$ and $\beta=1$ were each run with one seed, on the seed where plain GRPO was also stable. Both forgot little, and $\beta=1$ learned noticeably less (0.39 gain), but these runs do not establish a dose--response relationship.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/tasks.pdf}
+\caption{Accuracy on each procedural task after every round (seed 0, learning rate $3\times10^{-6}$). Task $k$ is trained in round $k$ in the order mul, sort, binary, digit sum, count char, second largest. Note the transient collapse of multiplication and binary conversion for worked-solution SFT after the digit-sum round.}
+\label{fig:tasks}
+\end{figure}
+
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{What the evidence supports.} In this setting, much of the retention advantage that on-policy RL shows over SFT on a reasoning benchmark is explained by the response format the SFT targets teach. Bare-answer SFT teaches the model to answer immediately even when asked to reason, which looks like catastrophic forgetting on GSM8K but is largely reversed by a seven-token prefix. SFT on worked solutions avoids the effect while moving further from the base model in KL than bare SFT. Separately, interference between sequential tasks is real, is not a format artefact, and is reduced most by anchoring each round to the previous checkpoint.
+
+\paragraph{What this means for RL's Razor.} RL's Razor combines an empirical regularity (RL forgets less than SFT) with a mechanism (KL-minimal solutions). Our results are compatible with the regularity, which persists through six recursive rounds when SFT uses bare answers. They are less compatible with KL on new-task inputs as a sufficient explanation, because a change of SFT target format that increases KL also removes most of the forgetting. One way to reconcile the two is that on-policy sampling preserves the model's own response style by construction, and style is what default-prompt benchmarks are most sensitive to; KL is then a useful but indirect summary of how far that style has moved. This is close to the on-policy-data explanation of \citet{chen2026retaining}.
+
+\paragraph{Practical implications.} For recursive or continual fine-tuning loops, our results suggest three cheap checks: evaluate retention with at least one prompt intervention (such as a reasoning prefix) next to the default prompt; keep SFT targets in the response format you want the model to preserve; and when using a KL penalty, consider anchoring to the latest checkpoint rather than the original model.
+
+\paragraph{How the project changed.} We report the path honestly. The planned headline was that RL's advantage erodes under recursion; the first seed hinted at that, and at a failure of original-model anchoring. Additional seeds and the behavioural diagnostic showed that both signals came mostly from format shifts, and the worked-solution arm was added afterwards to test that explanation. The format result is therefore partly post hoc, though the worked-solution experiment was designed and its prediction stated before it was run.
+
+\section{Limitations}
+\label{sec:limits}
+
+\begin{itemize}
+\item \textbf{Scale and scope.} One model (Qwen3-0.6B), six rounds, and six short-answer procedural tasks. Larger models may have more robust reasoning formats, and tasks with long-form answers would change what SFT targets look like.
+\item \textbf{Evaluation size.} GSM8K uses 200 problems (100 in the diagnostic), MMLU 200 questions and each procedural task 64 items. Differences of a few points are not meaningful, and MMLU accuracy changes are within noise throughout.
+\item \textbf{Seeds.} Main configurations have three seeds; worked-solution SFT used seeds 0, 1, 2 rather than 0, 1, 20; the extra KL(prev) coefficients have one seed. The procedural part of the diagnostic covers only seeds 0 and 1 for main-grid configurations because one diagnostic shard ran out of GPU memory.
+\item \textbf{One prompt intervention.} The prefix is a single, fixed intervention within one chat template. Prefilled accuracy is a lower bound on what the model can still do, not a full measure of retained capability.
+\item \textbf{Correlational KL analysis.} Pooled $R^2$ values mix methods, rounds, learning rates and output lengths. We did not fit mixed-effects models or match methods on new-task gain, and we did not run the planned weight-interpolation experiment, so we make no causal claim about KL.
+\item \textbf{Single external reasoning benchmark.} GSM8K carries most of the format effect. We did not test a second reasoning benchmark.
+\item \textbf{Implementation details.} We fine-tune all parameters (an early plan used LoRA) with one gradient step per batch and no clipping; standard GRPO implementations differ in these respects.
+\end{itemize}
+
+\section{Future work}
+
+The most useful next steps are, in order: repeat the four key arms (bare SFT, worked-solution SFT, GRPO, GRPO + KL(prev)) on a larger model and add a second reasoning benchmark; evaluate with several prompt templates and report pass@$k$, so that ability and default behaviour can be separated more finely; compare methods at matched new-task gain; run the KL(prev) coefficient sweep with balanced seeds; and extend the horizon beyond six rounds to see whether GRPO's growing drift eventually closes the gap. Weight interpolation towards the base model is worth revisiting only once evaluation controls for format, since in the current setup distance and format are entangled.
+
+\section{Conclusion}
+
+We set out to test whether RL's forgetting advantage over SFT erodes when fine-tuning is applied recursively. Over six rounds with a small model it did not. Most of that advantage on a reasoning benchmark, however, came from SFT teaching the model to stop showing its working, which a short prefix largely undoes and which worked-solution targets avoid, even though they move the model further from its starting point in KL. Interference between tasks learned in sequence is a separate and genuine effect, and anchoring each round to the previous model was the most effective remedy we tested. These are results from a narrow setting, but they suggest that comparisons of RL and SFT, and KL-based explanations of forgetting, should account for response format.
+
+\section*{Reproducibility}
+Code, configuration, per-round metrics and diagnostics are at\\ \url{https://github.com/y0n1n1/rl-razor-recursion}. Every number and figure in this paper is produced by \texttt{paper/stats.py} from \texttt{results/}. Training was run on 8$\times$RTX PRO 6000 nodes; each run takes roughly 30--40 minutes on one GPU.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\appendix
+\section{Run inventory}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lllc@{}}
+\toprule
+Configuration & LR & Seeds & Phase \\
+\midrule
+GRPO                           & 1e-6, 3e-6 & 0, 1, 20 & main grid \\
+GRPO + KL(orig), $\beta=0.1$   & 3e-6 & 0, 1, 20 & main grid \\
+GRPO + KL(prev), $\beta=0.1$   & 3e-6 & 0, 1, 20 & main grid \\
+Self-SFT (RFT)                 & 3e-6, 1e-5 & 0, 1, 20 & main grid \\
+SFT, bare answers              & 3e-6, 1e-5 & 0, 1, 20 & main grid \\
+SFT, worked solutions          & 3e-6, 1e-5 & 0, 1, 2 & phase 4 \\
+GRPO + KL(prev), $\beta\in\{0.01,1\}$ & 3e-6 & 0 & phase 4 \\
+\bottomrule
+\end{tabular}
+\caption{All 32 runs. Seed 20 runs were trained on a separate node as an independent replicate.}
+\label{tab:runs}
+\end{table}
+
+\section{Example outputs}
+For the GSM8K problem ``A school trip costs \$300. The school covers half; John has \$50. How much is John missing?'' (paraphrased; answer 100), the final bare-SFT checkpoint (seed 0, $3\times10^{-6}$) replies by default ``The answer is $\langle$250$\rangle$.'' With the prefix it writes ``1. The school covers half of the trip cost, which is \$300 / 2 = \$150. 2. John has \$50. 3. The answer is \$50.'' Both answers are wrong on this item; the example illustrates the change in format, not the accuracy difference, which is measured over 100 problems in Table~\ref{tab:diag}.
+
+\end{document}

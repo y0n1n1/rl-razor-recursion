@@ -1,0 +1,143 @@
+{
+ "version": 2,
+ "gsm8k/default": {
+  "acc": 0.02,
+  "mean_tokens": 9.29,
+  "frac_short_lt30": 0.99,
+  "samples": [
+   "<50>100</number>",
+   "<3>3</number>",
+   "<125 + 20</number>"
+  ]
+ },
+ "gsm8k/prefilled": {
+  "acc": 0.07,
+  "mean_tokens": 54.69,
+  "frac_short_lt30": 0.27,
+  "samples": [
+   "1. John has $50.\n2. The school has decided to cover half the cost of the trip, which is $150.\n3. The answer is $150.",
+   "1. Claire earns 1 girl scout badge every month.\n2. Amber earns 2 badges per month.\n3. Wendy earns 3 badges per month.\n4. In a 1 year time frame, Wendy earns 3 badges, Amber earns 2 badges, Claire earns 1 badge. So, the answer is 3 badges.",
+   "125 pounds is Grace's weight. Alex weighs 2 pounds less than 4 times Grace's weight. So, 4*125 = 500 pounds. The answer is 500 pounds."
+  ]
+ },
+ "mul/default": {
+  "acc": 0.953125,
+  "mean_tokens": 9.796875,
+  "frac_short_lt30": 1.0,
+  "samples": [
+   "<answer>228</answer>",
+   "<answer>325</answer>",
+   "<answer>140</answer>"
+  ]
+ },
+ "mul/prefilled": {
+  "acc": 0.9375,
+  "mean_tokens": 9.796875,
+  "frac_short_lt30": 1.0,
+  "samples": [
+   "<answer>228</answer>",
+   "<answer>325</answer>",
+   "<answer>140</answer>"
+  ]
+ },
+ "sort/default": {
+  "acc": 0.0,
+  "mean_tokens": 8.921875,
+  "frac_short_lt30": 1.0,
+  "samples": [
+   "<answer>20</answer>",
+   "<answer>14</answer>",
+   "<answer>38</answer>"
+  ]
+ },
+ "sort/prefilled": {
+  "acc": 0.0,
+  "mean_tokens": 8.9375,
+  "frac_short_lt30": 1.0,
+  "samples": [
+   "<answer>20</answer>",
+   "<answer>14</answer>",
+   "<answer>38</answer>"
+  ]
+ },
+ "binary/default": {
+  "acc": 0.28125,
+  "mean_tokens": 13.84375,
+  "frac_short_lt30": 1.0,
+  "samples": [
+   "<answer>1001011</answer>",
+   "<answer>10101000</answer>",
+   "<answer>11100001</answer>"
+  ]
+ },
+ "binary/prefilled": {
+  "acc": 0.234375,
+  "mean_tokens": 13.1875,
+  "frac_short_lt30": 1.0,
+  "samples": [
+   "<answer>1001011</answer>",
+   "<answer>10101000</answer>",
+   "<answer>11100001</answer>"
+  ]
+ },
+ "digit_sum/default": {
+  "acc": 0.0,
+  "mean_tokens": 10.046875,
+  "frac_short_lt30": 1.0,
+  "samples": [
+   "<answer>1765</answer>",
+   "<answer>18</answer>",
+   "<answer>200</answer>"
+  ]
+ },
+ "digit_sum/prefilled": {
+  "acc": 0.0,
+  "mean_tokens": 10.390625,
+  "frac_short_lt30": 1.0,
+  "samples": [
+   "<answer>1765</answer>",
+   "<answer>16</answer>",
+   "<answer>18</answer>"
+  ]
+ },
+ "count_char/default": {
+  "acc": 0.71875,
+  "mean_tokens": 8.0,
+  "frac_short_lt30": 1.0,
+  "samples": [
+   "<answer>3</answer>",
+   "<answer>3</answer>",
+   "<answer>3</answer>"
+  ]
+ },
+ "count_char/prefilled": {
+  "acc": 0.71875,
+  "mean_tokens": 8.0,
+  "frac_short_lt30": 1.0,
+  "samples": [
+   "<answer>3</answer>",
+   "<answer>2</answer>",
+   "<answer>3</answer>"
+  ]
+ },
+ "second_largest/default": {
+  "acc": 0.765625,
+  "mean_tokens": 9.765625,
+  "frac_short_lt30": 1.0,
+  "samples": [
+   "<answer>278</answer>",
+   "<answer>81</answer>",
+   "<answer>116</answer>"
+  ]
+ },
+ "second_largest/prefilled": {
+  "acc": 0.828125,
+  "mean_tokens": 9.75,
+  "frac_short_lt30": 1.0,
+  "samples": [
+   "<answer>278</answer>",
+   "<answer>81</answer>",
+   "<answer>116</answer>"
+  ]
+ }
+}

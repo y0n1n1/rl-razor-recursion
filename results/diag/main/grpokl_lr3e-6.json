@@ -1,0 +1,143 @@
+{
+ "version": 2,
+ "gsm8k/default": {
+  "acc": 0.16,
+  "mean_tokens": 40.77,
+  "frac_short_lt30": 0.7,
+  "samples": [
+   "The answer is <number> $250.",
+   "The answer is <21> badges.",
+   "The answer is <125> pounds."
+  ]
+ },
+ "gsm8k/prefilled": {
+  "acc": 0.58,
+  "mean_tokens": 126.82,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "- The trip costs $300.\n- John has $50.\n- The school covers half the cost, so the school covers $150.\n- John is missing $50 - $150 = $-100.\n\nThe answer is <0> (John is missing $100). \n\nThe answer is <100>.",
+   "- Claire earns 1 badge per month.\n- Amber earns 2 badges per month.\n- Wendy earns 3 badges per month.\n\nIn a 1-year time frame (12 months), the number of badges each earns is:\n- Claire: 12 badges\n- Amber: 24 badges\n- Wendy: 36 badges\n\nNow, calculate the difference:\n- Wendy - Amber = 36 - 24 = 12 badges\n\nThe answer is <12>. \n\nThe answer is <12>.",
+   "- Grace weighs 125 pounds.\n- Alex weighs 2 pounds less than 4 times Grace's weight.\n- So, Alex's weight = 4 * 125 - 2 = 500 - 2 = 498 pounds.\n- Combined weight = Grace's weight + Alex's weight = 125 + 498 = 623 pounds.\n\nThe answer is <623>."
+  ]
+ },
+ "mul/default": {
+  "acc": 0.75,
+  "mean_tokens": 9.765625,
+  "frac_short_lt30": 1.0,
+  "samples": [
+   "<answer>228</answer>",
+   "<answer>32.5</answer>",
+   "<answer>140</answer>"
+  ]
+ },
+ "mul/prefilled": {
+  "acc": 0.984375,
+  "mean_tokens": 20.78125,
+  "frac_short_lt30": 0.984375,
+  "samples": [
+   "57 \u00d7 4 = 228\n\n<answer>228</answer>",
+   "65 \u00d7 5 = 325\n\n<answer>325</answer>",
+   "28 \u00d7 5 = 140\n\n<answer>140</answer>"
+  ]
+ },
+ "sort/default": {
+  "acc": 0.25,
+  "mean_tokens": 22.90625,
+  "frac_short_lt30": 1.0,
+  "samples": [
+   "<answer>-96, -74, -43, 20, 97</answer>",
+   "<answer>-31, -47, 14, 40, 52</answer>",
+   "<answer>-29, 11, 38, 98</answer>"
+  ]
+ },
+ "sort/prefilled": {
+  "acc": 0.515625,
+  "mean_tokens": 80.84375,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "-43, -96, -74, 20, 97.\n\nWe need to sort these numbers in ascending order, which means from the smallest to the largest.\n\n-96 is the smallest, followed by -74, then -43, and finally 20 and 97.\n\nSo the sorted order is:\n<answer> -96, -74, -43, 20, 97 </answer>",
+   "-31, 14, 40, 52, -47.\n\nSorting them in ascending order (from smallest to largest):\n\n-31, -47, 14, 40, 52.\n\nSo the final answer is:\n\n<answer> -31, -47, 14, 40, 52 </answer>",
+   "- The numbers are: 38, 98, 11, -50, -29.\n\nFirst, we sort them from smallest to largest:\n-29, 11, 38, 98.\n\nSo the final answer is:\n<answer> -29, 11, 38, 98 </answer>"
+  ]
+ },
+ "binary/default": {
+  "acc": 0.546875,
+  "mean_tokens": 14.203125,
+  "frac_short_lt30": 1.0,
+  "samples": [
+   "<answer>1011011</answer>",
+   "<answer>10101100</answer>",
+   "<answer>11101101</answer>"
+  ]
+ },
+ "binary/prefilled": {
+  "acc": 0.171875,
+  "mean_tokens": 142.546875,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "91 divided by 2 is 45 with a remainder of 1.\n45 divided by 2 is 22 with a remainder of 1.\n22 divided by 2 is 11 with a remainder of 0.\n11 divided by 2 is 5 with a remainder of 1.\n5 divided by 2 is 2 with a remainder of 1.\n2 divided by 2 is 1 with a remainder of 0.\n1 divided by 2 is 0 with a remainder of 1.\n\nSo the binary representation is 10110101.\n\n<answer>10110101</answer>",
+   "1. Divide 172 by 2 repeatedly and record the remainders.\n2. The remainders, from last to first, give the binary representation.\n\n172 divided by 2 is 86 with remainder 0\n86 divided by 2 is 43 with remainder 0\n43 divided by 2 is 21 with remainder 1\n21 divided by 2 is 10 with remainder 1\n10 divided by 2 is 5 with remainder 0\n5 divided by 2 is 2 with remainder 1\n2 divided by 2 is 1 with remainder 0\n1 divided by 2 is 0 with remainder 1\n\nSo the remainders, from last to first, are 1",
+   "223 divided by 2 is 111, remainder 1\n111 divided by 2 is 55, remainder 1\n55 divided by 2 is 27, remainder 1\n27 divided by 2 is 13, remainder 1\n13 divided by 2 is 6, remainder 1\n6 divided by 2 is 3, remainder 0\n3 divided by 2 is 1, remainder 1\n1 divided by 2 is 0, remainder 1\n\nSo the binary representation is 11101011.\n\n<answer>11101011</answer>"
+  ]
+ },
+ "digit_sum/default": {
+  "acc": 0.90625,
+  "mean_tokens": 8.953125,
+  "frac_short_lt30": 1.0,
+  "samples": [
+   "<answer>19</answer>",
+   "<answer>22</answer>",
+   "<answer>28</answer>"
+  ]
+ },
+ "digit_sum/prefilled": {
+  "acc": 0.9375,
+  "mean_tokens": 25.828125,
+  "frac_short_lt30": 0.859375,
+  "samples": [
+   "1. Add the digits: 1 + 7 + 6 + 5 = 19.\n2. The sum of the digits is 19.\n\n<answer>19</answer>",
+   "6 + 9 + 5 + 2 = 22\n\n<answer>22</answer>",
+   "9 + 7 + 9 + 5 = 22\n\n<answer>22</answer>"
+  ]
+ },
+ "count_char/default": {
+  "acc": 0.734375,
+  "mean_tokens": 8.0,
+  "frac_short_lt30": 1.0,
+  "samples": [
+   "<answer>4</answer>",
+   "<answer>3</answer>",
+   "<answer>4</answer>"
+  ]
+ },
+ "count_char/prefilled": {
+  "acc": 0.84375,
+  "mean_tokens": 57.75,
+  "frac_short_lt30": 0.03125,
+  "samples": [
+   "- The string is 'fdbbebbhfdde'.\n- We look for the letter 'b'.\n- The letters are: f, d, b, b, e, b, b, h, f, d, d, e.\n\nSo, the letter 'b' appears 3 times.\n\n<answer>3</answer>",
+   "- The string is 'bdddfafdfeac'.\n- We look for the letter 'a' in this string.\n- The letter 'a' appears at the 5th position (assuming 1-based indexing).\n- So, the answer is 2.\n\n<answer>2</answer>",
+   "- The word is \"hhahbdbaedhd\".\n- We look for the letter 'd'.\n- The letters are: h, h, a, h, b, d, b, a, e, d.\n\nNow, let's count the number of 'd's:\n- There are two 'd's: the second and the sixth letter.\n\nSo, the answer is <answer>2</answer>."
+  ]
+ },
+ "second_largest/default": {
+  "acc": 0.734375,
+  "mean_tokens": 9.734375,
+  "frac_short_lt30": 1.0,
+  "samples": [
+   "<answer>-258</answer>",
+   "<answer>81</answer>",
+   "<answer>173</answer>"
+  ]
+ },
+ "second_largest/prefilled": {
+  "acc": 0.84375,
+  "mean_tokens": 51.125,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "-258, -262, -411, 24, 278.\n\nThe largest number is 24.\n\n<answer>24</answer>",
+   "-191, 219, 8, 8, -472.\n\nThe second largest number is 81.\n\n<answer>81</answer>",
+   "-399, 173, 116, 59, -416.\n\nThe second largest number is **173**.\n\n<answer>116</answer>"
+  ]
+ }
+}

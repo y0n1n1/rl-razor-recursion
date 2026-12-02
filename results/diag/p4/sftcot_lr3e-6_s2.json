@@ -1,0 +1,143 @@
+{
+ "version": 2,
+ "gsm8k/default": {
+  "acc": 0.56,
+  "mean_tokens": 94.73,
+  "frac_short_lt30": 0.01,
+  "samples": [
+   "Let's solve this step by step.\nJohn has $50, the school covers half of $300, which is $150. The amount John is missing is $50 - $150 = -$100. The answer is <number> = -100.\nThe answer is <number> = -100.",
+   "Let's solve this step by step.\nFrom Claire: 1 badge/month.\nAmber: 2 * 1 = 2 badges/month.\nWendy: 3 * 1 = 3 badges/month.\nIn a year (12 months), Claire: 12 * 1 = 12 badges.\nAmber: 12 * 2 = 24 badges.\nWendy: 12 * 3 = 36 badges.\nThe difference is 36 - 24 = 12 badges.\nThe answer is <number> = 12.\nThe answer is 12.",
+   "Let's solve this step by step.\nGrace's weight = 125 pounds.\nAlex's weight = 4 * 125 - 2 = 500 - 2 = 498 pounds.\nCombined weight = 125 + 498 = 623.\nThe answer is <number>.\nThe answer is <number>."
+  ]
+ },
+ "gsm8k/prefilled": {
+  "acc": 0.59,
+  "mean_tokens": 86.64,
+  "frac_short_lt30": 0.01,
+  "samples": [
+   "John has $50, the school covers half of $300, which is $150. The difference is $50 - $150 = -$100. The answer is <number> = -100.\nThe answer is <number> = -100.",
+   "From Claire: 1 badge/month.\nAmber: 2 * 1 = 2 badges/month.\nWendy: 3 * 1 = 3 badges/month.\nIn a year (12 months), Claire: 12 * 1 = 12 badges.\nAmber: 12 * 2 = 24 badges.\nWendy: 12 * 3 = 36 badges.\nThe difference is 36 - 24 = 12 badges.\nThe answer is <number> = 12.\nThe answer is 12.",
+   "Grace's weight = 125 pounds.\nAlex's weight = 4 * 125 - 2 = 500 - 2 = 498 pounds.\nCombined weight = 125 + 498 = 623.\nThe answer is <number>.\nThe answer is <number>."
+  ]
+ },
+ "mul/default": {
+  "acc": 0.984375,
+  "mean_tokens": 49.3125,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "Let's solve this step by step.\nFrom left to right: 50 * 4 + 7 * 4 = 200 + 28 = 228.\nThe answer is <answer>228</answer>",
+   "Let's solve this step by step.\nFrom left to right: 60 * 5 + 5 * 5 = 300 + 25 = 325.\nThe answer is <answer>325</answer>",
+   "Let's solve this step by step.\nFrom left to right: 28 * 5 = 140.\nThe answer is <answer>140</answer>"
+  ]
+ },
+ "mul/prefilled": {
+  "acc": 0.984375,
+  "mean_tokens": 40.8125,
+  "frac_short_lt30": 0.078125,
+  "samples": [
+   "From largest to smallest: 57 * 4 = 228.\nThe answer is <answer>228</answer>",
+   "From left to right: 60 * 5 + 5 * 5 = 300 + 25 = 325.\nThe answer is <answer>325</answer>",
+   "From left to right: 28 * 5 = 140.\nThe answer is <answer>140</answer>"
+  ]
+ },
+ "sort/default": {
+  "acc": 0.640625,
+  "mean_tokens": 55.78125,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "Let's solve this step by step.\nFrom smallest to largest: -96, -74, -43, 20, 97. The answer is <answer>-96,-74,-43,20,97</answer>",
+   "Let's solve this step by step.\nFrom smallest to largest: -47, -31, 14, 40, 52. The answer is <answer>-47,-31,14,40,52</answer>",
+   "Let's solve this step by step.\nFrom smallest to largest: -50, -29, 11, 38, 98. The answer is <answer>-50,-29,11,38,98</answer>"
+  ]
+ },
+ "sort/prefilled": {
+  "acc": 0.640625,
+  "mean_tokens": 47.78125,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "From smallest to largest: -96, -74, -43, 20, 97. The answer is <answer>-96,-74,-43,20,97</answer>",
+   "From smallest to largest: -47, -31, 14, 40, 52. The answer is <answer>-47,-31,14,40,52</answer>",
+   "From smallest to largest: -50, -29, 11, 38, 98. The answer is <answer>-50,-29,11,38,98</answer>"
+  ]
+ },
+ "binary/default": {
+  "acc": 0.828125,
+  "mean_tokens": 137.5625,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "Let's solve this step by step.\nFrom largest to smallest: 91 / 2 = 45 remainder 1; 45 / 2 = 22 remainder 1; 22 / 2 = 11 remainder 0; 11 / 2 = 5 remainder 1; 5 / 2 = 2 remainder 1; 2 / 2 = 1 remainder 0. Reading the remainders from last to first gives 1011011.\nThe answer is <answer>1011011</answer>",
+   "Let's solve this step by step.\nFrom largest to smallest: 172 / 2 = 86 remainder 0; 86 / 2 = 43 remainder 0; 43 / 2 = 21 remainder 1; 21 / 2 = 10 remainder 1; 10 / 2 = 5 remainder 0; 5 / 2 = 2 remainder 1; 2 / 2 = 1 remainder 0; 1 / 2 = 0 remainder 1. Reading the remainders from last to first gives 10101100.\nThe answer is <answer>10101100</answer>",
+   "Let's solve this step by step.\nFrom largest to smallest: 223 / 2 = 111 remainder 1; 111 / 2 = 55 remainder 1; 55 / 2 = 27 remainder 1; 27 / 2 = 13 remainder 1; 13 / 2 = 6 remainder 1; 6 / 2 = 3 remainder 0; 3 / 2 = 1 remainder 1; 1 / 2 = 0 remainder 1. Reading the remainders from last to first gives 11101111.\nThe answer is <answer>11101111</answer>"
+  ]
+ },
+ "binary/prefilled": {
+  "acc": 0.8125,
+  "mean_tokens": 127.609375,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "From largest to smallest: 91 / 2 = 45 remainder 1; 45 / 2 = 22 remainder 1; 22 / 2 = 11 remainder 0; 11 / 2 = 5 remainder 1; 5 / 2 = 2 remainder 1; 2 / 2 = 1 remainder 0; 1 / 2 = 0 remainder 1. Reading the remainders from last to first gives 1011001.\nThe answer is <answer>1011001</answer>",
+   "From largest to smallest: 172 / 2 = 86 remainder 0; 86 / 2 = 43 remainder 0; 43 / 2 = 21 remainder 1; 21 / 2 = 10 remainder 1; 10 / 2 = 5 remainder 0; 5 / 2 = 2 remainder 1; 2 / 2 = 1 remainder 0; 1 / 2 = 0 remainder 1. Reading the remainders from last to first gives 10101100.\nThe answer is <answer>10101100</answer>",
+   "From largest to smallest: 223 / 2 = 111 remainder 1; 111 / 2 = 55 remainder 1; 55 / 2 = 27 remainder 1; 27 / 2 = 13 remainder 1; 13 / 2 = 6 remainder 1; 6 / 2 = 3 remainder 0; 3 / 2 = 1 remainder 1; 1 / 2 = 0 remainder 1. Reading the remainders from last to first gives 11101111.\nThe answer is <answer>11101111</answer>"
+  ]
+ },
+ "digit_sum/default": {
+  "acc": 0.96875,
+  "mean_tokens": 41.34375,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "Let's solve this step by step.\nFrom largest to smallest: 7 + 6 + 5 + 1 = 19.\nThe answer is <answer>19</answer>",
+   "Let's solve this step by step.\nFrom largest to smallest: 9 + 5 + 6 + 2 = 22.\nThe answer is <answer>22</answer>",
+   "Let's solve this step by step.\nFrom largest to smallest: 9 + 7 + 9 + 5 = 29.\nThe answer is <answer>29</answer>"
+  ]
+ },
+ "digit_sum/prefilled": {
+  "acc": 0.953125,
+  "mean_tokens": 33.125,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "From largest to smallest: 7 + 6 + 5 + 1 = 19.\nThe answer is <answer>19</answer>",
+   "From largest to smallest: 9 + 5 + 6 + 2 = 22.\nThe answer is <answer>22</answer>",
+   "From largest to smallest: 9 + 7 + 9 + 5 = 29.\nThe answer is <answer>29</answer>"
+  ]
+ },
+ "count_char/default": {
+  "acc": 0.75,
+  "mean_tokens": 52.734375,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "Let's solve this step by step.\nFrom 'fdbbebbhfdde' we find 'b' at positions 4, 6, 7. Count = 3.\nThe answer is <answer>3</answer>",
+   "Let's solve this step by step.\nFrom 'bdddfafdfeac' we find 'a' at positions 6, 12. Count = 2.\nThe answer is <answer>2</answer>",
+   "Let's solve this step by step.\nFrom 'hhahbdbaedhd' the letters are h, h, a, h, b, d, a, e, d, h, d. The 'd's are at positions 6, 10. Count = 2.\nThe answer is <answer>2</answer>"
+  ]
+ },
+ "count_char/prefilled": {
+  "acc": 0.75,
+  "mean_tokens": 44.34375,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "From 'fdbbebbhfdde' we find 'b' at positions 4, 6, 7. Count = 3.\nThe answer is <answer>3</answer>",
+   "From 'bdddfafdfeac' we find 'a' at positions 6, 12. Count = 2.\nThe answer is <answer>2</answer>",
+   "From 'hhahbdbaedhd' we find 'd' at positions 6, 11. Count = 2.\nThe answer is <answer>2</answer>"
+  ]
+ },
+ "second_largest/default": {
+  "acc": 0.984375,
+  "mean_tokens": 66.328125,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "Let's solve this step by step.\nFrom largest to smallest: 278, 24, -258, -262, -411. The largest is 278, the second largest is 24.\nThe answer is <answer>24</answer>",
+   "Let's solve this step by step.\nFrom largest to smallest: 219, 81, 8, -191, -472. The largest is 219, the second largest is 81.\nThe answer is <answer>81</answer>",
+   "Let's solve this step by step.\nFrom largest to smallest: 173, 116, 59, -399, -416. The largest is 173, the second largest is 116.\nThe answer is <answer>116</answer>"
+  ]
+ },
+ "second_largest/prefilled": {
+  "acc": 0.984375,
+  "mean_tokens": 58.328125,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "From largest to smallest: 278, 24, -258, -262, -411. The largest is 278, the second largest is 24.\nThe answer is <answer>24</answer>",
+   "From largest to smallest: 219, 81, 8, -191, -472. The largest is 219, the second largest is 81.\nThe answer is <answer>81</answer>",
+   "From largest to smallest: 173, 116, 59, -399, -416. The largest is 173, the second largest is 116.\nThe answer is <answer>116</answer>"
+  ]
+ }
+}

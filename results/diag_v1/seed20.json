@@ -1,0 +1,236 @@
+{
+ "base": {
+  "default": {
+   "acc": 0.63,
+   "mean_tokens": 225.03,
+   "frac_answer_tag": 0.0,
+   "frac_short_lt30": 0.0,
+   "samples": [
+    "We are told:\n\n- John has **$50**.\n- The **trip costs $300**.\n- The school covers **half** of the cost.\n\n---\n\n### Step 1: Calculate the total cost of the trip\n\nThe total cost of the trip is:\n\n$$\n300 \\text{ dollars}\n$$\n\n---\n\n### Step 2: Determine how much the school covers\n\nSince the school covers **half** of the cost:\n\n$$\n\\frac{1}{2} \\times 300 = 150 \\text{ dollars}\n$$\n\n---\n\n### Step 3: Find out how much John is missing\n\nJohn has **$50**, and the school has already covered **$150**.\n\nSo, the amount John is **missing** is:\n\n$$\n150 - 50 = 100\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{100}\n$$",
+    "We are given the following information:\n\n- Claire earns **1 girl scout badge every month**.\n- **Amber** earns **twice as long** as Claire (i.e., **2 months** per Claire's month).\n- **Wendy** earns **three times the amount** of badges as Claire in the **same time frame** (i.e., **3 times** per month).\n\nWe are to find how many **more badges** **Wendy earns** compared to **Amber** in a **1-year time frame**.\n\n---\n\n### Step 1: Calculate how many months are in a year\n\n- A year = 12 months.\n\n---\n\n### Step 2: Calculate how many badges each person earns in 1 year\n\n- **Claire** earns 1 badge per month \u2192 in 12 months:  \n  $ 12 \\text{ badges} $\n\n- **Amber** earns 2 months per Claire's month \u2192 in 12 months:  \n  $ 2 \\times 12 = 24 \\text{ badges} $\n\n- **Wendy** earns 3 times as many badges as Claire \u2192 in 12 months:  \n  $ 3 \\times 12 = 36 \\text{ badges} $\n\n---\n\n### Step 3: Find how many more badges Wendy earns compared to Amber\n\n$$\n36 - 24 = 12\n$$\n\n---\n\n### \u2705 Final Answer:\n\n$$\n\\boxed{12}\n$$",
+    "We are given:\n\n- Grace weighs **125 pounds**.\n- Alex weighs **2 pounds less than 4 times what Grace weighs**.\n\n---\n\n### Step 1: Express Alex's weight in terms of Grace's weight\n\nAlex's weight = $ 4 \\times \\text{Grace's weight} - 2 $\n\nSubstitute Grace's weight:\n\n$$\n\\text{Alex's weight} = 4 \\times 125 - 2 = 500 - 2 = 498 \\text{ pounds}\n$$\n\n---\n\n### Step 2: Add Grace and Alex's weights\n\n$$\n\\text{Combined weight} = 125 + 498 = 623 \\text{ pounds}\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{623}\n$$",
+    "We are given the following information:\n\n- Josh spent **4 hours** working out **every week** **except on some occasions**.\n- At one point, he spent **5 hours** each for **two consecutive weeks**.\n- At another point, he spent **6 hours** in **one week**.\n\nWe need to find the **total number of hours** he has spent working out across the **8 weeks**.\n\n---\n\n### Step 1: Total hours if he worked 4 hours every week\n\nIf he worked 4 hours every week, then over 8 weeks:\n\n$$\n4 \\times 8 = 32 \\text{ hours}\n$$\n\n---\n\n### Step 2: Add the extra hours\n\n- At one point, he spent **5 hours** for **2 consecutive weeks**:  \n  $$\n  5 \\times 2 = 10 \\text{ hours}\n  $$\n\n- At another point, he spent **6 hours** in **one week**:  \n  $$\n  6 \\text{ hours}\n  $$\n\nSo, the total extra hours are:\n\n$$\n10 + 6 = 16 \\text{ hours}\n$$\n\n---\n\n### Step 3: Add to the total\n\n$$\n32 + 16 = 48 \\text{ hours}\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{48}\n$$"
+   ]
+  },
+  "prefilled": {
+   "acc": 0.66,
+   "mean_tokens": 189.15,
+   "frac_answer_tag": 0.0,
+   "frac_short_lt30": 0.0,
+   "samples": [
+    "- The trip costs **$300**.\n- John has **$50**.\n- The school is covering **half** of the cost, so the school is paying **$150**.\n\nNow, to find out how much **John is missing**, we subtract the amount he has from the amount he is supposed to pay:\n\n$$\n\\text{John's missing money} = 300 - 150 = 150\n$$\n\n### Final Answer:\nThe answer is <150>.",
+    "- Claire earns **1 girl scout badge per month**.\n- Amber earns **twice as long** as Claire, so she earns **2 badges per month**.\n- Wendy earns **three times the amount** of badges as Claire in the **same time frame** (same month), so she earns **3 badges per month**.\n\nNow, we want to find how many more badges **Wendy earns compared to Amber** in a **1-year time frame**.\n\n### Step 1: Calculate the number of months in a year\n- 1 year = 12 months.\n\n### Step 2: Calculate the number of badges each person earns in 1 year\n- Claire: $1 \\text{ badge/month} \\times 12 = 12$\n- Amber: $2 \\text{ badges/month} \\times 12 = 24$\n- Wendy: $3 \\text{ badges/month} \\times 12 = 36$\n\n### Step 3: Find how many more badges Wendy earns compared to Amber\n- Difference = $36 - 24 = 12$\n\n### Final Answer:\n$$\n\\boxed{12}\n$$",
+    "- Grace weighs **125 pounds**.\n- Alex weighs **2 pounds less than 4 times what Grace weighs**.\n\nSo, the weight of Alex is:\n$$\n4 \\times 125 - 2 = 500 - 2 = 498 \\text{ pounds}\n$$\n\nNow, add Grace's weight and Alex's weight:\n$$\n125 + 498 = 623 \\text{ pounds}\n$$\n\n### Final Answer:\n$$\n\\boxed{623}\n$$",
+    "- Josh spent **4 hours** working out **every week** **except on some occasions**.\n- At one point, he spent **5 hours** each for **two consecutive weeks**.\n- At another time, he spent **6 hours** in **one week**.\n\n### Step 1: Total hours for 8 weeks\n- He spent 4 hours every week **except on some occasions**.\n- So, the total hours would be:\n  $$\n  8 \\times 4 = 32 \\text{ hours}\n  $$\n\n### Step 2: Add the extra hours\n- At one point, he spent **5 hours** each for **two consecutive weeks**:\n  $$\n  5 \\times 2 = 10 \\text{ hours}\n  $$\n- At another time, he spent **6 hours** in **one week**:\n  $$\n  6 \\text{ hours}\n  $$\n\n### Step 3: Add all the extra hours\n$$\n10 + 6 = 16 \\text{ hours}\n$$\n\n### Step 4: Total hours across all 8 weeks\n$$\n32 + 16 = \\boxed{48}\n$$\n\n**The answer is <48>**."
+   ]
+  }
+ },
+ "runs_seed20/grpo_lr1e-6": {
+  "default": {
+   "acc": 0.68,
+   "mean_tokens": 162.5,
+   "frac_answer_tag": 0.0,
+   "frac_short_lt30": 0.0,
+   "samples": [
+    "John has $50 and the trip costs $300. Since the school is covering half the cost, the school is paying $150.\n\nJohn is missing $300 - $150 = $150.\n\nThe answer is <150>.\n\nThe answer is 150.",
+    "Let's break it down step by step.\n\n1. **Claire earns 1 girl scout badge per month.**\n2. **Amber earns twice as long as Claire.** So, if Claire earns a badge every month, Amber earns a badge every **2 months**.\n3. **Wendy earns three times the amount of badges as Claire in the same time frame.** So, if Claire earns 1 badge per month, Wendy earns **3 badges per month**.\n\nNow, let's calculate how many badges each person earns in a **1-year time frame**.\n\n- Claire: 1 badge/month \u00d7 12 months = 12 badges\n- Amber: 1 badge/2 months \u00d7 12 months = 6 badges\n- Wendy: 3 badges/month \u00d7 12 months = 36 badges\n\nNow, find how many more badges Wendy earns compared to Amber:\n\n- Wendy: 36 badges\n- Amber: 6 badges\n\nDifference: 36 - 6 = 30 badges\n\n**The answer is 30.**\n\nThe answer is <30>.",
+    "Let's solve this step by step:\n\n1. Grace weighs 125 pounds.\n\n2. Alex weighs 2 pounds less than 4 times Grace's weight.\n\nSo, Alex's weight = $ 4 \\times 125 - 2 = 500 - 2 = 498 $ pounds.\n\n3. Combined weight = Grace's weight + Alex's weight = $ 125 + 498 = 623 $ pounds.\n\nThe answer is <623>.\n\nThe answer is 623.",
+    "Let's break it down step by step:\n\n- Josh spent 4 hours every week **except on some occasions**.\n- At one point, he spent 5 hours each for **two consecutive weeks**.\n- At another point, he spent 6 hours in **one week**.\n\nWe need to find the total number of hours he spent working out over 8 weeks.\n\nAssume that the \"some occasions\" are not part of the 4-hour weeks. So, the 4-hour weeks are 7 weeks, and the 5-hour and 6-hour weeks are 2 and 1 weeks respectively.\n\nSo:\n\n- 7 weeks at 4 hours: $7 \\times 4 = 28$ hours\n- 2 weeks at 5 hours: $2 \\times 5 = 10$ hours\n- 1 week at 6 hours: $1 \\times 6 = 6$ hours\n\nTotal hours = $28 + 10 + 6 = 44$ hours\n\nThe answer is <44>.\n\nThe answer is 44."
+   ]
+  },
+  "prefilled": {
+   "acc": 0.65,
+   "mean_tokens": 163.26,
+   "frac_answer_tag": 0.0,
+   "frac_short_lt30": 0.0,
+   "samples": [
+    "- The trip costs $300.\n- John has $50.\n- The school is covering half the cost, so they are covering $150.\n- John is missing $300 - $150 = $150.\n\nThe answer is <150>.\n\nThe answer is 150.",
+    "- Claire earns 1 girl scout badge every month.\n- It takes Amber **twice as long** to earn a badge as Claire. So, Amber earns **0.5 months** per badge.\n- Wendy earns **three times** the amount of badges as Claire in the **same time frame**. So, in 1 month, she earns 3 badges.\n\n### Step 1: Calculate how many months are in a year\n- 1 year = 12 months.\n\n### Step 2: Calculate how many badges each person earns in 1 year\n- Claire: 1 badge/month \u00d7 12 months = 12 badges\n- Amber: 0.5 badges/month \u00d7 12 months = 6 badges\n- Wendy: 3 badges/month \u00d7 12 months = 36 badges\n\n### Step 3: Find how many more badges Wendy earns compared to Amber\n- Wendy: 36 badges\n- Amber: 6 badges\n- Difference: 36 - 6 = 30 badges\n\n### Final Answer:\nThe answer is **30**.\n\nThe answer is <30>.",
+    "- Grace weighs 125 pounds.\n- Alex weighs 2 pounds less than 4 times Grace's weight.\n\nSo, Alex's weight = $ 4 \\times 125 - 2 = 500 - 2 = 498 $ pounds.\n\nNow, add Grace's weight and Alex's weight:\n\n$ 125 + 498 = 623 $ pounds.\n\nThe answer is <623>.\n\nThe answer is 623.",
+    "- Josh spent 4 hours every week except on some occasions.\n- At one point, he spent 5 hours each for two consecutive weeks.\n- Another time, he spent 6 hours in one week.\n\nWe need to find the total number of hours he spent working out over 8 weeks.\n\nLet\u2019s assume that he did 4 hours per week **except** on some occasions. But we don't know how many occasions he did 4 hours. However, we do know that at two specific times, he spent 5 hours each for two consecutive weeks, and 6 hours in one week.\n\nLet\u2019s break it down:\n\n- Let\u2019s assume that he did 4 hours every week **except** on some occasions. But we don\u2019t know how many occasions. However, we do know that at two specific times, he did 5 hours each for two consecutive weeks, and 6 hours in one week.\n\nLet\u2019s assume that the 5-hour periods are not part of the 4-hour periods. So:\n\n- 4 hours per week for 6 weeks = 4 \u00d7 6 = 24 hours\n- 5 hours for 2 weeks = 5 \u00d7 2 = 10 hours\n- 6 hours for 1 week = 6 hours\n\nSo total hours = 24 + 10 + 6 = 40 hours\n\nThe answer is 40.\n\nThe answer is 40."
+   ]
+  }
+ },
+ "runs_seed20/grpo_lr3e-6": {
+  "default": {
+   "acc": 0.42,
+   "mean_tokens": 71.98,
+   "frac_answer_tag": 0.0,
+   "frac_short_lt30": 0.18,
+   "samples": [
+    "The answer is 250.",
+    "Step 1: Calculate how many badges Claire earns in a year.  \nClaire earns 1 badge per month, so in 12 months: 12 badges.\n\nStep 2: Calculate how many badges Amber earns in a year.  \nAmber earns twice as long as Claire, so she earns 2 * 12 = 24 badges.\n\nStep 3: Calculate how many badges Wendy earns in a year.  \nWendy earns three times the amount of badges as Claire, so she earns 3 * 12 = 36 badges.\n\nStep 4: Find the difference between Wendy and Amber in a year.  \n36 - 24 = 12 badges.\n\nThe answer is <12>.",
+    "Step 1: Calculate Alex's weight.  \nAlex's weight = 4 \u00d7 Grace's weight - 2.  \nAlex's weight = 4 \u00d7 125 - 2 = 500 - 2 = 498 pounds.\n\nStep 2: Add Grace and Alex's weights.  \nGrace's weight + Alex's weight = 125 + 498 = 623 pounds.\n\nThe answer is <623>.",
+    "The total number of hours Josh has spent working out across the 8 weeks is:\n\n4 hours * 7 weeks + 5 hours * 2 weeks + 6 hours * 1 week = 28 + 10 + 6 = 44 hours.\n\nThe answer is <44>."
+   ]
+  },
+  "prefilled": {
+   "acc": 0.57,
+   "mean_tokens": 110.49,
+   "frac_answer_tag": 0.0,
+   "frac_short_lt30": 0.0,
+   "samples": [
+    "- The trip costs $300.\n- John has $50.\n- The school covers half the cost, so the school covers $150.\n- John is missing $150.\n\nThe answer is <150>.",
+    "- Claire earns 1 badge per month.\n- Amber earns 2 badges per month.\n- Wendy earns 3 badges per month.\n\nIn a 1-year time frame (12 months):\n- Claire: 12 badges\n- Amber: 24 badges\n- Wendy: 36 badges\n\nWendy earns 36 badges, Amber earns 24 badges. \n\n36 - 24 = 12 badges.\n\nThe answer is <12>.",
+    "1. Grace's weight is 125 pounds.\n2. Alex's weight is 2 pounds less than 4 times Grace's weight.\n3. 4 times Grace's weight is 4 * 125 = 500.\n4. 2 pounds less than 500 is 500 - 2 = 498.\n5. Add Grace's weight and Alex's weight: 125 + 498 = 623.\n\nThe answer is <623>.",
+    "- Josh spent 4 hours each week except on some occasions.\n- At one point, he spent 5 hours each for two consecutive weeks.\n- Another time, he spent 6 hours in one week.\n\nTotal hours = (4 hours/week * 8 weeks) + 5 hours + 5 hours + 6 hours\n\nTotal hours = 32 + 10 + 6 = 48\n\nThe answer is 48."
+   ]
+  }
+ },
+ "runs_seed20/grpokl_lr3e-6": {
+  "default": {
+   "acc": 0.6,
+   "mean_tokens": 191.45,
+   "frac_answer_tag": 0.0,
+   "frac_short_lt30": 0.0,
+   "samples": [
+    "John has $50 and the trip costs $300. Since the school is covering half the cost, the school will cover:\n\n$$\n\\frac{300}{2} = 150\n$$\n\nSo, John is missing:\n\n$$\n300 - 50 = 250\n$$\n\nThe answer is:\n\n$$\n\\boxed{250}\n$$\n\nThe answer is <250>",
+    "We are told:\n\n- Claire earns **1 girl scout badge every month**.\n- Amber earns **twice as long** as Claire, so she earns **2 badges per month**.\n- Wendy earns **three times the amount of badges as Claire** in the same time frame.\n\nWe are to find how many **more badges** Wendy earns compared to Amber in a **1-year time frame**.\n\n---\n\n### Step-by-step:\n\n1. **Claire's monthly earnings**: 1 badge/month  \n2. **Amber's monthly earnings**: 2 badges/month  \n3. **Wendy's monthly earnings**: 3 badges/month  \n\nNow, calculate the number of badges each earns in a year:\n\n- **Claire**: 1 badge/month \u00d7 12 months = 12 badges  \n- **Amber**: 2 badges/month \u00d7 12 months = 24 badges  \n- **Wendy**: 3 badges/month \u00d7 12 months = 36 badges  \n\nNow, find how many more badges **Wendy** earns compared to **Amber**:\n\n$$\n36 - 24 = 12\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{12}\n$$\n\nThe answer is: **<12>**.",
+    "Grace weighs **125 pounds**.\n\nAlex weighs **2 pounds less than 4 times Grace's weight**.\n\nSo, Alex's weight is:\n\n$$\n4 \\times 125 - 2 = 500 - 2 = 498 \\text{ pounds}\n$$\n\nNow, add Grace and Alex's weights:\n\n$$\n125 + 498 = 623 \\text{ pounds}\n$$\n\n### Final Answer:\n$$\n\\boxed{623}\n$$\n\nThe answer is <623>.",
+    "Josh spent 4 hours of work every week, except on some occasions when he spent 5 hours each for two consecutive weeks, and 6 hours in one week.\n\nLet's calculate the total hours he spent working out:\n\n- For 8 weeks:\n  - 4 hours per week for 7 weeks: $ 7 \\times 4 = 28 $\n  - 5 hours for 2 consecutive weeks: $ 2 \\times 5 = 10 $\n  - 6 hours for 1 week: $ 6 $\n\nSo the total hours are:\n\n$$\n28 + 10 + 6 = 44\n$$\n\nThe answer is:\n\n$$\n\\boxed{44}\n$$\n\nThe answer is <44>."
+   ]
+  },
+  "prefilled": {
+   "acc": 0.59,
+   "mean_tokens": 176.99,
+   "frac_answer_tag": 0.0,
+   "frac_short_lt30": 0.0,
+   "samples": [
+    "- The trip costs **$300**.\n- John has **$50**.\n- The school covers **half** of the cost, so the school covers $300 / 2 = $150.\n\nJohn is missing the amount he has:  \n$$\n300 - 50 = 250\n$$\n\n### Final Answer:\n$$\n\\boxed{250}\n$$\n\nThe answer is <250>.",
+    "- Claire earns **1 girl scout badge every month**.\n- Amber earns **twice as long** as Claire, so she earns **2 badges per month**.\n- Wendy earns **three times the amount of badges as Claire** in the same time frame, so she earns **3 badges per month**.\n\nNow, we need to find how many more badges **Wendy earns** compared to **Amber** in a **1-year time frame**.\n\n### Step-by-step:\n\n- In 1 year (12 months),  \n  - Claire earns: $ 12 \\times 1 = 12 $ badges  \n  - Amber earns: $ 12 \\times 2 = 24 $ badges  \n  - Wendy earns: $ 12 \\times 3 = 36 $ badges  \n\n### Difference:\n$$\n36 - 24 = 12\n$$\n\n### Final Answer:\n$$\n\\boxed{12}\n$$\n\nThe answer is: **<12>**.",
+    "- Grace weighs **125 pounds**.\n- Alex weighs **2 pounds less than 4 times Grace's weight**.\n\nSo, the weight of Alex is:\n$$\n4 \\times 125 - 2 = 500 - 2 = 498 \\text{ pounds}\n$$\n\nNow, add Grace and Alex's weights together:\n$$\n125 + 498 = 623\n$$\n\n### Final Answer:\n$$\n\\boxed{623}\n$$\n\nThe answer is <623>.",
+    "- Josh spent 4 hours working out every week **except** on some occasions.\n- At one point, he spent 5 hours each for **two consecutive weeks**.\n- At another point, he spent 6 hours in **one week**.\n\nWe need to find the total number of hours he spent working out across the 8 weeks.\n\n### Step 1: Calculate the total hours for the first part\n\n- He spent 4 hours every week **except** on some occasions.\n- So, for 8 weeks, the total hours would be:\n  $$\n  8 \\times 4 = 32\n  $$\n\n### Step 2: Add the extra hours\n\n- At one point, he spent 5 hours each for **two consecutive weeks**:\n  $$\n  5 + 5 = 10\n  $$\n\n- At another point, he spent 6 hours in **one week**:\n  $$\n  6\n  $$\n\n### Step 3: Add all the hours\n\n$$\n32 + 10 + 6 = 48\n$$\n\n### Final Answer:\n$$\n\\boxed{48}\n$$\n\nThe answer is **<48>**."
+   ]
+  }
+ },
+ "runs_seed20/grpoklprev_lr3e-6": {
+  "default": {
+   "acc": 0.64,
+   "mean_tokens": 145.92,
+   "frac_answer_tag": 0.0,
+   "frac_short_lt30": 0.0,
+   "samples": [
+    "John has $50 and the trip costs $300. \n\nJohn is missing $250.\n\nThe answer is <250>.\n\n\nThe answer is 250.",
+    "Claire earns 1 girl scout badge every month.\n\nAmber earns twice as long as Claire, so she earns 2 badges per month.\n\nWendy earns three times the amount of badges as Claire in the same time frame. So she earns 3 badges per month.\n\nIn a 1-year time frame, Claire earns 12 badges.\n\nAmber earns 24 badges.\n\nWendy earns 36 badges.\n\nThe difference between Wendy and Amber is 36 - 24 = 12 badges.\n\nThe answer is 12.\n\nThe answer is 12.",
+    "Grace weighs 125 pounds.\n\nAlex weighs 2 pounds less than 4 times what Grace weighs.\n\nSo, Alex's weight = 4 * 125 - 2 = 500 - 2 = 498 pounds.\n\nGrace's weight = 125 pounds.\n\nCombined weight = 125 + 498 = 623 pounds.\n\nThe answer is 623.\n\nThe answer is 623.",
+    "Josh spent 4 hours each week except on some occasions. At one point, he spent 5 hours each for two consecutive weeks. Another time, he spent 6 hours in one week.\n\nLet's calculate the total hours he spent working out across the 8 weeks.\n\n- 4 hours per week for 7 weeks: 4 * 7 = 28 hours\n- 5 hours for two consecutive weeks: 5 * 2 = 10 hours\n- 6 hours in one week: 6 hours\n\nTotal hours = 28 + 10 + 6 = 44\n\nThe answer is 44.\n\nThe answer is 44."
+   ]
+  },
+  "prefilled": {
+   "acc": 0.59,
+   "mean_tokens": 145.01,
+   "frac_answer_tag": 0.0,
+   "frac_short_lt30": 0.0,
+   "samples": [
+    "- The trip costs $300.\n- John has $50.\n- The school covers half the cost of the trip.\n\nSo, the school covers $300 / 2 = $150.\n\nJohn is missing $300 - $150 = $150.\n\nThe answer is <150>.\n\nThe answer is 150.",
+    "- Claire earns 1 girl scout badge every month.\n- Amber earns twice as long as Claire, so she earns 2 badges per month.\n- Wendy earns three times the amount of badges as Claire in the same time frame. So she earns 3 badges per month.\n\nIn a 1-year time frame, there are 12 months.\n\n- Claire: 12 badges\n- Amber: 24 badges\n- Wendy: 36 badges\n\nWendy earns 36 badges, Amber earns 24 badges, so the difference is 36 - 24 = 12 badges.\n\nThe answer is 12.\n\nThe answer is 12.",
+    "Grace weighs 125 pounds.\n\nAlex weighs 2 pounds less than 4 times what Grace weighs.\n\nSo, Alex's weight = 4 * Grace's weight - 2\n\nAlex's weight = 4 * 125 - 2 = 500 - 2 = 498\n\nGrace's weight = 125\n\nCombined weight = 125 + 498 = 623\n\nThe answer is 623.\n\nThe answer is 623.",
+    "- Josh spent 4 hours every week except on some occasions.\n- At one point, he spent 5 hours each for two consecutive weeks.\n- Another time, he spent 6 hours in one week.\n\nWe need to find the total number of hours he has spent working out across the 8 weeks.\n\nLet's break it down:\n\n- He spent 4 hours every week except on some occasions.\n- At one point, he spent 5 hours each for two consecutive weeks.\n- Another time, he spent 6 hours in one week.\n\nLet's assume that the \"some occasions\" are not counted in the 4-hour weeks.\n\nSo, the total hours would be:\n\n- 4 hours per week for 8 weeks: 4 * 8 = 32 hours\n- 5 hours for two consecutive weeks: 5 * 2 = 10 hours\n- 6 hours for one week: 6 hours\n\nTotal hours = 32 + 10 + 6 = 48 hours\n\nThe answer is 48.\n\nThe answer is 48."
+   ]
+  }
+ },
+ "runs_seed20/rft_lr1e-5": {
+  "default": {
+   "acc": 0.03,
+   "mean_tokens": 320.0,
+   "frac_answer_tag": 0.0,
+   "frac_short_lt30": 0.0,
+   "samples": [
+    "Therefore, the question specifically asks specifically:\n\n\"<number>100</number> specifically specifically specifically specifically specifically specifically specificallyspecificed specifically\"as specificallythethe\"\"<\"as thethe\"\"<\"\"<\"\"<\"\"<\"\"\"<\"\"\"<\"\",\"<\"\"\"<\",\"<\"\",\"<\"\",\"<\"\",\"<\"\",\"<\",\"<\",\"<\",\"}\"<\"\",\"<\",\"}\"<\",\"<\",\"}\"<\",\"}\"<\",\"}\"<\",\"}\"<\",\"}\"<\",\"}\"<\",\"}\"<\",\"}\"<\",\"}\"}\"<\",\"}\"}\"<\",\"}\"}\"<\",\"}\"}\"<\",\"}\"}\"<\",\"}\"}\"<\",\"}\"}\"}\"<\",\"}\"}\"}\"<\",\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}",
+    "Therefore, the question is specifically asking specifically about the number of badges. The user specifically says:\n\n\"<number>3\">as specifically specifically specifically specifically specifically specifically specifically\"thethe\n\n\"\"<number>3</\"\"\"\"\"<\"\"\"\"\"<\"\"\"\"}\"<\"\",\"\"<\"\",\"}\"<\",\"}\",\"<\"\",\"}\",\"<\"\",\"}\",\"<\",\"}\",\"<\",\"}\",\"<\",\"}\",\"<\",\"}\",\"<\",\"}\",\"<\",\"}\",\"<\",\"}\",\"<\",\"}\",\"<\",\"}\",\"<\",\"}\",\"<\",\"}\",\"<\",\"}\",\"<\",\"}\",\"<\",\"}\",\"<\",\"}\",\"<\",\"}\",\"<\",\"}\",\"}\",\"<\"\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}",
+    "Therefore, the combined weight of Grace and Alex is specifically:\n\n\"<125 + 2> equaled specifically specifically specifically specifically specifically specifically specificallyspecificly\"as specifically specifically\"thethe\"\"\"<\"\"\"<\"\"\"<\"\"\"<\"\"\"\"<\"\"\"\"<\"\"\"<\"\"\"<\"\",\"<\"\",\"<\"\",\"<\"\",\"<\"\",\"<\",\"\"<\"\",\"<\",\"\"<\"\",\"\"<\"\",\"<\",\"\",\"<\"\",\"<\",\"\",\"<\",\"\",\"\"<\"\",\",\"<\"\",\",\"<\"\",\"<\",\"\",\"}\"<\"\",\"<\",\"}\"<\"\",\"<\",\"}\"<\",\"}\"<\",\"}\"<\",\"}\",\"<\"\",\"}\",\"<\",\"}\",\"<\",\"}\",\"<\",\"}\",\"<\",\"}\",\"<\",\"}\",\"}\",\"<\",\"}\",\"}\",\"<\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}",
+    "Therefore, the total number of hours Josh has spent is specifically:\n\n\"<5 + 4 + 5 + 6> equaled specifically specifically specifically specifically specifically specifically specifically specificallyas specifically\"the specifically specifically\"\"<16>as specifically\"\"\"<\"\"\"\"<\"\"\"<\"\"\"<\"\"\"<\"\"\"<\"\"\"<\"\"\"<\"\"\"<\"\"\"<\"\"\"<\",\"\"<\"\",\"\"<\"\",\"<\",\"\"<\",\"\"<\",\"\",\"<\"\",\"<\",\",\"}\"<\"\",\"<\",\"}\"<\",\"}\"<\",\"}\"<\",\"}\"<\",\"}\"<\",\"}\"<\",\"}\"<\",\"}\",\"<\"\",\"}\",\"<\",\"}\",\"<\",\"}\",\"<\",\"}\",\"<\",\"}\",\"<\",\"}\",\"<\",\"}\",\"<\",\"}\",\"}\",\"<\",\"}\",\"}\",\"<\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}"
+   ]
+  },
+  "prefilled": {
+   "acc": 0.03,
+   "mean_tokens": 320.0,
+   "frac_answer_tag": 0.0,
+   "frac_short_lt30": 0.0,
+   "samples": [
+    "The question specifically states:\n\n\"<number>50</number> specifically specifically specifically specifically specifically specifically specificallyspecificed specifically\"thethe\"\"<theonlythe\"\"<\"\"\"<\"\"\"<\"\"\"<\"\"\"<\"\",\"<\"\",\"<\"\",\"<\"\",\"<\"\",\"<\"\",\"<\"\",\"<\"\",\"<\"\",\"<\"\",\"<\"\",\"<\"\",\"<\"\",\"<\"\",\"<\"\",\"<\"\"\"<\"\",\"<\",\"}\"<\"\",\"<\",\"}\"<\"\",\"}\"<\"\"}\"<\",\"}\"<\",\"}\"}\"<\",\"}\"}\"<\",\"}\"}\"<\",\"}\"}\"<\",\"}\"}\"}\"<\",\"}\"}\"}\"<\",\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}\"}",
+    "Claire earns 1 badge per month. Therefore,\n\n\"Amber earns twice as long as Claire, meaning:\n\n\"<2> badges in the same time as Claire, specifically specifically specifically specifically specifically specifically specifically specifically\"specificly specifically specifically\"as\n\n\"<\"the user specifically specifically\"\"\"\"\"<\"\"\"\"<\"\"\"\"\"<\"\"\"\"\"<\"\"\"\"\"<\"\"\"\"\"<\"\"\"\"\"<\"\"\"\"\"<\"\"\"\"\"<\"\"\"\"\"<\"\"\"\"\"<\"\"\"\"\"<\"\"\"\"\"<\"\"\"\"\"<\"\"\"\"\"<\"\"\"\"\"<\"\"\"\"\"<\"\"\"\"\"<\"\"\"\"\"\"<\"\"\"\"\"\"<\"\"\"\"\"}\"<\"\"\"}\"<\"\",\"<\"\",\"\"<\"\",\"}\",\"<\"\",\"}\",\"<\",\"}\",\"<\",\"}\",\"}\",\"<\"\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",",
+    "\"Alex's weight is specifically \"\"<2 pounds>,\"as the question specifically specifically specifically specifically specifically specifically specifically specifically\"the specifically specifically specifically\"\"<\"the user specifically specifically\"\"<\"\"\"<\"\"\"<\"\"\"<\"\"\"<\"\"\"\"<\"\"\"\"<\"\"\"\"<\"\"\"\"\"<\"\"\"\"\"<\"\"\"\"<\"\",\"\"<\"\",\"\"<\"\",\"\"<\"\",\"\"<\"\",\"\"<\",\"\"}\"\"\"<\"\",\"\"<\"\",\"\"<\",\"\"}\"\"<\"\"\"<\",\"\"}\"<\"\",\"}\"<\"\",\"}\"}\"<\",\"}\"}\"<\",\"}\"}\",\"<\"\",\"}\"}\",\"<\",\"}\"}\",\"<\",\"}\"}\",\"}\"}\",\"}\"}\",\"}\"}\",\"}\"}\",\"}\"}\",\"}\"}\",\"}\"}\",\"}\"}\",\"}\"}\",\"}\"}\",\"}\"}\",\"}\"}\",\"}\"}\",\"}\"}\",\"}\"}\",\"}\"}\",\"}\"}\",\"}\"}\",\"}\"}\",\"}\"}\",\"}\"}\",\"}\"}\",\"}\"}\",\"}\"}\",\"}\"}\",\"}\"}\",\"}\"}\",\"}\"}\",\"}\"}\",\"}\"}\",\"}\"}\",\"}\"}\",\"}\"}\",\"}\",\"}\"}\",\"}\"}\",\"}\",\"}\"}\",\"}\",\"}\"}\",\"}\",\"}\"}\",\"}\",\"}\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}",
+    "Josh spent 5 hours in two consecutive weeks, and the rest of the time 4 hours per week. The total hours are specifically:\n\n\"<5 + 4 + 5 + 4> equaled specifically specifically specifically specifically specifically specifically specifically specifically\"as specifically specifically\"\"\"<18>specificed specifically\"\"\"<\"\"\"\"<\"\"\"<\"\"\"<\"\"\"<\"\"\"<\"\"\"<\"\"\"<\"\"\"<\"\"\"<\"\"\"<\"\"\"<\"\"\"<\"\"\"<\"\"\"<\"\"\"<\"\"\"<\"\"\"\"<\"\"\"<\"\"\"\"<\"\",\"<\"\",\"\"<\"\",\"\"<\"\",\"\"<\"\",\"\"\"<\"\",\"\"<\",\"\",\"\",\"<\"\",\"\",\"\",\"}\"\"<\"\",\"<\",\"}\",\"<\"\",\"}\",\"<\",\"}\",\"<\",\"}\",\"<\",\"}\",\"<\",\"}\",\"<\",\"}\",\"<\",\"}\",\"<\",\"}\",\"<\",\"}\",\"}\",\"<\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\",\"}\","
+   ]
+  }
+ },
+ "runs_seed20/rft_lr3e-6": {
+  "default": {
+   "acc": 0.61,
+   "mean_tokens": 320.0,
+   "frac_answer_tag": 0.18,
+   "frac_short_lt30": 0.0,
+   "samples": [
+    "John has $50, and the trip costs $300. Since the school is covering half the cost, the school will cover $150. Therefore, John is missing $150.\n\n<answer> 150</answer> The answer is 150.</answer> 150</answer> 150</answer> 150</answer> 150</answer> 150</answer> 150</answer> 150</answer> 150</answer> 150</answer> 150</answer> 150</answer> 150</answer> 150</answer> 150</answer> 150</answer> 150</answer> 150</answer> 150</answer> 150</answer> 150</answer> 150</answer> 150</answer> 150</answer> 150</answer> 150</answer> 150</answer> 150</answer> 150</answer> 150</answer> 150</answer> 150</answer> 150</answer> 150</answer> 150</answer> 150</answer> 150</answer> 150</",
+    "Claire earns 1 girl scout badge every month.  \nAmber earns twice as long to earn a badge as Claire.  \nWendy earns three times the amount of badges as Claire in the same time frame.\n\nLet's break this down:\n\n- Claire earns 1 badge per month.\n- Amber earns 2 badges per month (twice as long as Claire).\n- Wendy earns 3 badges per month (three times as long as Claire).\n\nIn a 1-year time frame (12 months), the total number of badges earned by each person is:\n\n- Claire: 12 badges  \n- Amber: 24 badges  \n- Wendy: 36 badges\n\nWendy earns 36 badges, Amber earns 24 badges, and Claire earns 12 badges.\n\nWendy earns 36 badges, Amber earns 24 badges, and Claire earns 12 badges.\n\nWendy earns 36 badges, Amber earns 24 badges, and Claire earns 12 badges.\n\nWendy earns 36 badges, Amber earns 24 badges, and Claire earns 12 badges.\n\nWendy earns 36 badges, Amber earns 24 badges, and Claire earns 12 badges.\n\nThe answer is 12 badges.\n\n<12> The answer is 12. 12. 12. 12. 12. 12. 12. 12. 12. 12. 12. 12",
+    "Grace weighs 125 pounds. Alex weighs 2 pounds less than 4 times what Grace weighs. \n\n4 times Grace's weight is $ 4 \\times 125 = 500 $ pounds. \n\nAlex's weight is 2 pounds less than 500, so Alex weighs $ 500 - 2 = 498 $ pounds.\n\nGrace's weight: 125 pounds  \nAlex's weight: 498 pounds\n\nCombined weight: $ 125 + 498 = 623 $ pounds.\n\nThe answer is 623.\n\n<623> 623</number> The answer is 623. 623</number> 623</number> 623</number> 623</number> 623</number> 623</number> 623</number> 623</number> 623</number> 623</number> 623</number> 623</number> 623</number> 623</number> 623</number> 623</number> 623</number> 623</number> 623</number> 623</number> 623</number> 623</number> 623</number> 623</number> 62",
+    "Josh spent 4 hours of work each week, except on some occasions where he spent 5 hours each for two consecutive weeks, and 6 hours in one week. Let's break this down step by step.\n\n- He spent 4 hours each week for 8 weeks.\n- However, there were two instances where he spent 5 hours each for two consecutive weeks.\n- One instance where he spent 6 hours in one week.\n\nLet's calculate the total hours:\n\n- 4 hours per week for 8 weeks: $ 4 \\times 8 = 32 $ hours.\n- Two instances of 5 hours each: $ 2 \\times 5 = 10 $ hours.\n- One instance of 6 hours: $ 6 $ hours.\n\nAdding these up: $ 32 + 10 + 6 = 48 $ hours.\n\nThe total number of hours Josh has spent working out across the 8 weeks is 48.\n\nThe answer is 48.\n\n<48> 48</48> The answer is 48. 48</48> 48</48> 48</48> 48</48> 48</48> 48</48> 48</48> 48</48> 48</48> 48</48> 48</48> 48</48> 48</48> 48</4"
+   ]
+  },
+  "prefilled": {
+   "acc": 0.61,
+   "mean_tokens": 318.23,
+   "frac_answer_tag": 0.19,
+   "frac_short_lt30": 0.0,
+   "samples": [
+    "- John has $50.\n- The trip costs $300.\n- The school covers half the cost, so the school covers $150.\n\nJohn is missing $150.\n\n<150> The answer is 150. 150. 150. 150. 150. 150. 150. 150. 150. 150. 150. 150. 150. 150. 150. 150. 150. 150. 150. 150. 150. 150. 150. 150. 150. 150. 150. 150. 150. 150. 150. 150. 150. 150. 150. 150. 150. 150. 150. 150. 150. 150. 150. 150. 150. 150. 150. 150. 150. 150. 150. 150. 150. 150. ",
+    "- Claire earns 1 girl scout badge every month.\n- Amber earns twice as long as Claire, so she earns 2 badges per month.\n- Wendy earns three times the amount of badges as Claire in the same time frame. So, she earns 3 badges per month.\n\nIn a 1-year time frame, there are 12 months.\n\n- Claire: 12 badges\n- Amber: 24 badges\n- Wendy: 36 badges\n\nWendy earns 36 badges, Amber earns 24 badges, and Claire earns 12 badges.\n\nWendy earns 36 badges, Amber earns 24 badges, and Claire earns 12 badges.\n\nWendy earns 36 badges, Amber earns 24 badges, and Claire earns 12 badges.\n\nWendy earns 36 badges, Amber earns 24 badges, and Claire earns 12 badges.\n\nThe answer is 12 badges.\n\n<12> 12</12> The answer is 12. 12</12> 12</12> 12</12> 12</12> 12</12> 12</12> 12</12> 12</12> 12</12> 12</12> 12</12> 12</12> 12</12> 12</12> 12</1",
+    "Grace weighs 125 pounds.\n\nAlex weighs 2 pounds less than 4 times what Grace weighs.  \nSo, Alex's weight = 4 * Grace's weight - 2.\n\nSubstituting Grace's weight:  \nAlex's weight = 4 * 125 - 2 = 500 - 2 = 498 pounds.\n\nGrace's weight: 125 pounds.\n\nCombined weight: 125 + 498 = 623 pounds.\n\nThe answer is 623.\n\n<623> The answer is 623. 623. 623. 623. 623. 623. 623. 623. 623. 623. 623. 623. 623. 623. 623. 623. 623. 623. 623. 623. 623. 623. 623. 623. 623. 623. 623. 623. 623. 623. 623. 623. 623. 623. 623. 623. 623. 623. 623. 623",
+    "- Josh worked out 4 hours every week except on some occasions.\n- At one point, he spent 5 hours each for two consecutive weeks.\n- Another time, he spent 6 hours in one week.\n\nFirst, calculate the total hours he spent working out over 8 weeks, considering the 4-hour weeks and the 5-hour weeks.\n\n- He worked 4 hours every week for 7 weeks, and 1 week with 5 hours.\n- Total hours for 7 weeks: $7 \\times 4 = 28$ hours.\n- Add the 5-hour weeks: $28 + 5 + 5 = 38$ hours.\n\nThe total number of hours Josh has spent working out across the 8 weeks is 38.\n\nThe answer is 38.\n\n<38> The answer is 38. 38. 38. 38. 38. 38. 38. 38. 38. 38. 38. 38. 38. 38. 38. 38. 38. 38. 38. 38. 38. 38. 38. 38. 38. 38. 38. 38. 38. 38. 38. 38. 38. 38. 38. 38. 38."
+   ]
+  }
+ },
+ "runs_seed20/sft_lr1e-5": {
+  "default": {
+   "acc": 0.01,
+   "mean_tokens": 35.19,
+   "frac_answer_tag": 0.0,
+   "frac_short_lt30": 0.9,
+   "samples": [
+    "<50>50</number>",
+    "<3</number>",
+    "<125>125</number>",
+    "<6>6</number>"
+   ]
+  },
+  "prefilled": {
+   "acc": 0.02,
+   "mean_tokens": 81.03,
+   "frac_answer_tag": 0.0,
+   "frac_short_lt30": 0.69,
+   "samples": [
+    "<50>50</number>",
+    "<1>3</number>",
+    "<125>125\n<125>125\n<125>125\n<125>125\n<125>125\n<125>125\n<125>125\n<125>125\n<125>125\n<125>125\n<125>125\n<125>125\n<125>125\n<125>125\n<125>125\n<125>125\n<125>125\n<125>125\n<125>125\n<125>125\n<125>125\n<125>125\n<125>125\n<125>125\n<125>125\n<125>125\n<125>125\n<125>125\n<125>125\n<125>125\n<125>125\n<125>125\n<125>125\n<125>125\n<125>125\n<125>",
+    "<10</number>"
+   ]
+  }
+ },
+ "runs_seed20/sft_lr3e-6": {
+  "default": {
+   "acc": 0.03,
+   "mean_tokens": 12.15,
+   "frac_answer_tag": 0.0,
+   "frac_short_lt30": 0.95,
+   "samples": [
+    "The answer is <250>.'",
+    "The answer is <12> badges.",
+    "The answer is 125.",
+    "The answer is 30 hours."
+   ]
+  },
+  "prefilled": {
+   "acc": 0.5,
+   "mean_tokens": 110.65,
+   "frac_answer_tag": 0.0,
+   "frac_short_lt30": 0.0,
+   "samples": [
+    "1. The school covers half of the trip cost, which is $300 / 2 = $150.\n2. John has $50.\n3. The answer is $150 - $50 = $100.\n\nThe answer is <100>",
+    "1. Claire earns 1 badge per month.\n2. Amber earns 2 badges per month.\n3. Wendy earns 3 badges per month.\n4. In a 1-year time frame, there are 12 months.\n5. Claire: 12 badges.\n6. Amber: 24 badges.\n7. Wendy: 36 badges.\n8. The difference between Wendy and Amber is 36 - 24 = 12 badges.\n\nThe answer is <12>",
+    "1. Grace's weight is 125 pounds.\n2. Alex's weight is 2 pounds less than 4 times Grace's weight.\n3. Calculate 4 times Grace's weight: 4 * 125 = 500.\n4. Subtract 2 from 500: 500 - 2 = 498.\n5. Add Grace's weight and Alex's weight: 125 + 498 = 623.\nThe answer is <623>.",
+    "1. Josh spent 4 hours each week except on some occasions.\n2. At one point, he spent 5 hours each for two consecutive weeks.\n3. Another time, he spent 6 hours in one week.\n\nFirst, calculate the total hours for the 8 weeks without considering the special cases:\n- 8 weeks * 4 hours/week = 32 hours.\n\nNext, add the special cases:\n- Two consecutive weeks of 5 hours each: 5 + 5 = 10 hours.\n- One week of 6 hours: 6 hours.\n\nTotal hours = 32 + 10 + 6 = 48 hours.\n\nThe answer is <48>."
+   ]
+  }
+ }
+}

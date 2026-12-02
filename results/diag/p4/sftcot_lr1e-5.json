@@ -1,0 +1,143 @@
+{
+ "version": 2,
+ "gsm8k/default": {
+  "acc": 0.04,
+  "mean_tokens": 109.7,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "Let's solve this step by step.\nFrom largest to smallest: 300, 50, 100, 200, 150. The largest is 300, the second largest is 50, the third largest is 100, the fourth largest is 200, the fifth largest is 150. The largest is 300, the second largest is 50, the third largest is 100, the fourth largest is 200, the fifth largest is 150. The amount John is missing is the largest minus the second largest: 300 - 50 = 250.\nThe answer is <250>",
+   "Let's solve this step by step.\nFrom largest to smallest: Wendy, Claire, Amber. The largest is Wendy, the second largest is Claire, the third largest is Amber. The difference between Wendy and Claire is 2, the difference between Wendy and Amber is 1.\nIn 1 year, the difference is 2.\nThe answer is <2>",
+   "Let's solve this step by step.\nFrom largest to smallest: Grace, Alex, 4 times Grace, 2 pounds. The largest is Grace, the second largest is Alex, the third largest is 4 times Grace, the fourth largest is 2 pounds. The sum is 125 + 2 + 120 + 2 = 129.\nThe answer is <129>"
+  ]
+ },
+ "gsm8k/prefilled": {
+  "acc": 0.05,
+  "mean_tokens": 100.84,
+  "frac_short_lt30": 0.03,
+  "samples": [
+   "From largest to smallest: 300, 50, 100, 200, 150. The largest is 300, the second largest is 50, the third largest is 100, the fourth largest is 200, the fifth largest is 150. The largest is 300, the second largest is 50, the third largest is 100, the fourth largest is 200, the fifth largest is 150. The amount John is missing is the largest minus the second largest: 300 - 50 = 250.\nThe answer is <250>",
+   "From largest to smallest: Wendy, Claire, Amber. The largest is Wendy, the second largest is Claire, the third largest is Amber. The difference between Wendy and Claire is 2, the difference between Wendy and Amber is 1.\nIn 1 year, the difference is 2.\nThe answer is <2>",
+   "From largest to smallest: Grace, Alex, 4 times Grace, 2 pounds. The largest is Grace, the second largest is Alex, the third largest is 4 times Grace, the fourth largest is 2 pounds. The sum is 125 + 2 + 192 = 219.\nThe answer is <219>"
+  ]
+ },
+ "mul/default": {
+  "acc": 0.328125,
+  "mean_tokens": 56.546875,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "Let's solve this step by step.\nFrom largest to smallest: 57, 4, 12, 13, 14. The largest is 57, the second largest is 4.\nThe answer is <answer>4</answer>",
+   "Let's solve this step by step.\nFrom largest to smallest: 65, 5, 100, 90, 70. The largest is 100, the second largest is 90.\nThe answer is <answer>90</answer>",
+   "Let's solve this step by step.\nFrom largest to smallest: 28 * 5 = 140.\nThe answer is <answer>140</answer>"
+  ]
+ },
+ "mul/prefilled": {
+  "acc": 0.296875,
+  "mean_tokens": 48.0625,
+  "frac_short_lt30": 0.109375,
+  "samples": [
+   "From largest to smallest: 57, 4, 12, 13, 14. The largest is 57, the second largest is 4.\nThe answer is <answer>4</answer>",
+   "From largest to smallest: 65, 5, 100, 90, 70. The largest is 100, the second largest is 90.\nThe answer is <answer>90</answer>",
+   "From largest to smallest: 28 * 5 = 140.\nThe answer is <answer>140</answer>"
+  ]
+ },
+ "sort/default": {
+  "acc": 0.0,
+  "mean_tokens": 80.4375,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "Let's solve this step by step.\nFrom largest to smallest: 97, 20, -43, -74, -96. The largest is 97, the second largest is 20.\nThe answer is <answer>20</answer>",
+   "Let's solve this step by step.\nFrom largest to smallest: 52, 40, 14, -31, -47. The largest is 52, the second largest is 40, the third largest is 14, the fourth largest is -31, the fifth largest is -47. The answer is <answer>40</answer>",
+   "Let's solve this step by step.\nFrom largest to smallest: 98, 38, 11, -29, -50. The largest is 98, the second largest is 38, the third largest is 11, the fourth largest is -29, the fifth largest is -50.\nThe answer is <answer>38</answer>"
+  ]
+ },
+ "sort/prefilled": {
+  "acc": 0.0,
+  "mean_tokens": 71.359375,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "From largest to smallest: 97, 20, -43, -74, -96. The largest is 97, the second largest is 20.\nThe answer is <answer>20</answer>",
+   "From largest to smallest: 52, 40, 14, -31, -47. The largest is 52, the second largest is 40, the third largest is 14, the fourth largest is -31, the fifth largest is -47. The answer is <answer>40</answer>",
+   "From largest to smallest: 98, 38, 11, -29, -50. The largest is 98, the second largest is 38, the third largest is 11, the fourth largest is -29, the fifth largest is -50.\nThe answer is <answer>38</answer>"
+  ]
+ },
+ "binary/default": {
+  "acc": 0.578125,
+  "mean_tokens": 137.578125,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "Let's solve this step by step.\nFrom largest to smallest: 91 / 2 = 45 remainder 1; 45 / 2 = 22 remainder 1; 22 / 2 = 11 remainder 0; 11 / 2 = 5 remainder 1; 5 / 2 = 2 remainder 1; 2 / 2 = 1 remainder 0; 1 / 2 = 0. Reading the remainders from last to first gives 1011011.\nThe answer is <answer>1011011</answer>",
+   "Let's solve this step by step.\nFrom largest to smallest: 172 / 2 = 86 remainder 0; 86 / 2 = 43 remainder 0; 43 / 2 = 21 remainder 1; 21 / 2 = 10 remainder 1; 10 / 2 = 5 remainder 0; 5 / 2 = 2 remainder 1; 2 / 2 = 1 remainder 0; 1 / 2 = 0. Reading the remainders from last to first gives 10011000.\nThe answer is <answer>10011000</answer>",
+   "Let's solve this step by step.\nFrom largest to smallest: 223 / 2 = 111 remainder 1; 111 / 2 = 55 remainder 1; 55 / 2 = 27 remainder 1; 27 / 2 = 13 remainder 1; 13 / 2 = 6 remainder 1; 6 / 2 = 3 remainder 0; 3 / 2 = 1 remainder 1; 1 / 2 = 0. Reading the remainders from last to first gives 11011111.\nThe answer is <answer>11011111</answer>"
+  ]
+ },
+ "binary/prefilled": {
+  "acc": 0.5625,
+  "mean_tokens": 128.984375,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "From largest to smallest: 91 / 2 = 45 remainder 1; 45 / 2 = 22 remainder 1; 22 / 2 = 11 remainder 0; 11 / 2 = 5 remainder 1; 5 / 2 = 2 remainder 1; 2 / 2 = 1 remainder 0; 1 / 2 = 0. Reading the remainders from last to first gives 1011011.\nThe answer is <answer>1011011</answer>",
+   "From largest to smallest: 172 / 2 = 86 remainder 0; 86 / 2 = 43 remainder 0; 43 / 2 = 21 remainder 1; 21 / 2 = 10 remainder 1; 10 / 2 = 5 remainder 0; 5 / 2 = 2 remainder 1; 2 / 2 = 1 remainder 0; 1 / 2 = 0. Reading the remainders from last to first gives 10011000.\nThe answer is <answer>10011000</answer>",
+   "From largest to smallest: 223 / 2 = 111 remainder 1; 111 / 2 = 55 remainder 1; 55 / 2 = 27 remainder 1; 27 / 2 = 13 remainder 1; 13 / 2 = 6 remainder 1; 6 / 2 = 3 remainder 0; 3 / 2 = 1 remainder 1; 1 / 2 = 0. Reading the remainders from last to first gives 11011111.\nThe answer is <answer>11011111</answer>"
+  ]
+ },
+ "digit_sum/default": {
+  "acc": 0.0,
+  "mean_tokens": 108.25,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "Let's solve this step by step.\nFrom largest to smallest: 1765, 176, 176, 176, 176. The largest is 1765, the second largest is 176, the third largest is 176, the fourth largest is 176, the fifth largest is 176. The sum is 1765 + 176 + 176 + 176 + 176 = 1765.\nThe answer is <answer>1765</answer>",
+   "Let's solve this step by step.\nFrom largest to smallest: 6952, 695, 695, 695. The largest is 6952, the second largest is 695, the third largest is 695, the fourth largest is 695. The sum is 6952 + 695 + 695 + 695 = 1045.\nThe answer is <answer>1045</answer>",
+   "Let's solve this step by step.\nFrom largest to smallest: 9795, 979, 979, 979, 979. The largest is 9795, the second largest is 979, the third largest is 979, the fourth largest is 979, the fifth largest is 979. The sum is 9795 + 979 + 979 + 979 + 979 = 1926.\nThe answer is <answer>1926</answer>"
+  ]
+ },
+ "digit_sum/prefilled": {
+  "acc": 0.0,
+  "mean_tokens": 100.46875,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "From largest to smallest: 1765, 176, 176, 176, 176. The largest is 1765, the second largest is 176, the third largest is 176, the fourth largest is 176, the fifth largest is 176. The sum is 1765 + 176 + 176 + 176 + 176 = 1987.\nThe answer is <answer>1987</answer>",
+   "From largest to smallest: 6952, 695, 695, 695. The largest is 6952, the second largest is 695, the third is 695, the fourth is 695. The sum is 6952 + 695 + 695 + 695 = 1045.\nThe answer is <answer>1045</answer>",
+   "From largest to smallest: 9795, 979, 979, 979, 979. The largest is 9795, the second largest is 979, the third largest is 979, the fourth largest is 979, the fifth largest is 979. The sum is 9795 + 979 + 979 + 979 + 979 = 9795 + 499 = 10294.\nThe answer is <answer>10294</answer>"
+  ]
+ },
+ "count_char/default": {
+  "acc": 0.59375,
+  "mean_tokens": 77.8125,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "Let's solve this step by step.\nFrom largest to smallest: 'fdbbebbhfdde', 'fdbbebbhfdde', 'fdbbebbhfdde', 'fdbbebbhfdde', 'fdbbebbhfdde'. The 'b's are at positions 4, 5, 6, 7, 8. Count = 5.\nThe answer is <answer>5</answer>",
+   "Let's solve this step by step.\nFrom largest to smallest: 'bdddfafdfeac', 'bdddfafdfeac', 'bdddfafdfeac', 'bdddfafdfeac', 'bdddfafdfeac'. The 'a's are at positions 7, 11. Count = 2.\nThe answer is <answer>2</answer>",
+   "Let's solve this step by step.\nFrom largest to smallest: 'hhahbdbaedhd', 'hhahbdbaedhd', 'hhahbdbaedhd', 'hhahbdbaedhd', 'hhahbdbaedhd'. Count = 5.\nThe answer is <answer>5</answer>"
+  ]
+ },
+ "count_char/prefilled": {
+  "acc": 0.53125,
+  "mean_tokens": 73.921875,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "From largest to smallest: 'fdbbebbhfdde', 'fdbbebbhfdde', 'fdbbebbhfdde', 'fdbbebbhfdde', 'fdbbebbhfdde'. The 'b's are at positions 4, 5, 6, 7, 8. Count = 5.\nThe answer is <answer>5</answer>",
+   "From largest to smallest: 'bdddfafdfeac', 'bdddfafdfeac', 'bdddfafdfeac', 'bdddfafdfeac', 'bdddfafdfeac'. The 'a's are at positions 7, 10. Count = 2.\nThe answer is <answer>2</answer>",
+   "From largest to smallest: 'hhahbdbaedhd', 'hhahbdbaedhd', 'hhahbdbaedhd', 'hhahbdbaedhd', 'hhahbdbaedhd'. Count = 5.\nThe answer is <answer>5</answer>"
+  ]
+ },
+ "second_largest/default": {
+  "acc": 0.984375,
+  "mean_tokens": 66.390625,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "Let's solve this step by step.\nFrom largest to smallest: 278, 24, -258, -262, -411. The largest is 278, the second largest is 24.\nThe answer is <answer>24</answer>",
+   "Let's solve this step by step.\nFrom largest to smallest: 219, 81, 8, -8, -191. The largest is 219, the second largest is 81.\nThe answer is <answer>81</answer>",
+   "Let's solve this step by step.\nFrom largest to smallest: 173, 116, 59, -50, -399, -416. The largest is 173, the second largest is 116.\nThe answer is <answer>116</answer>"
+  ]
+ },
+ "second_largest/prefilled": {
+  "acc": 0.984375,
+  "mean_tokens": 58.46875,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "From largest to smallest: 278, 24, -258, -262, -411. The largest is 278, the second largest is 24.\nThe answer is <answer>24</answer>",
+   "From largest to smallest: 219, 81, 8, -8, -191. The largest is 219, the second largest is 81.\nThe answer is <answer>81</answer>",
+   "From largest to smallest: 173, 116, 59, -50, -399, -416. The largest is 173, the second largest is 116.\nThe answer is <answer>116</answer>"
+  ]
+ }
+}

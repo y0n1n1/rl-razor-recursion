@@ -1,0 +1,143 @@
+{
+ "version": 2,
+ "gsm8k/default": {
+  "acc": 0.54,
+  "mean_tokens": 320.0,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "\u2705 **John has $50, trip costs $300.**\n\n\u2705 **John is missing:**\n  \n**$300 - $50 = $250**\n\n\u2705 **Step 1: 300 - 50 = 250**\n\n\u2705 **The answer is: <250>**\n\n\u2705 **Example:**\n- $300 - $50 = **250**\n- $300 = $50 + $250  \n\u2705 Yes, that works.  \n**300 = 50 + 250**\n\n\u2705 Let me know how I can help with anything!  \n- School fundraising  \n- charity donations  \n- event planning  \n- math problems  \n- anything else?\n\nLet me know how I can assist you!  \n**[Chat with me or ask anything]**\n\nLet me know how I can support your goals.  \n**#MathHelp, #Fundraising, #SchoolGoals**  \n\ud83d\udc49 [Start a conversation with me]  \n**[Type in your message here]**\n\nLet me know how I can help!  \n**Let me know:**\n- What can I assist you with?  \n- Any math problems?  \n- School fundraising?  \n- Charity donations?  \n- anything else?  \n**[Chat with me]**  \n\u2705 [Type in your message here]  \n**I'm here to help!**  \n**Let's go.**  \n**#MathHelp, #Fundraising, #SchoolGoals**  \n**[Start a conversation now",
+   "\u2705 **Claire**  \n- 1 badge/month  \n\u2705 **Amber**  \n- 2 badges/month  \n\u2705 **Wendy**  \n- 3 \u00d7 Claire = 3 badges/month  \n\u2705 **Time frame: 1 year = 12 months**\n\n\u2705 **Wendy**  \n- 3 \u00d7 12 = 36 badges  \n\u2705 **Amber**  \n- 2 \u00d7 12 = 24 badges  \n\u2705 **Wendy - Amber = 36 - 24 = 12**\n\n\u2705 **The answer is: 12**\n\n\u2705 **Step-by-step:**\n\n- Claire: 12  \n- Amber: 24  \n- Wendy: 36  \n- 36 - 24 = 12  \n\u2705 **The answer is 12.**  \n\u2705 **Wendy: 36, Amber: 24**  \n\u2705 **Wendy + 12 = 36**  \n\u2705 **Yes, that's right.**  \n\u2705 **Wendy = 3 \u00d7 Claire = 36**  \n\u2705 **Amber = 2 \u00d7 Claire = 24**  \n\u2705 **Wendy - Amber = 12**  \n\u2705 **<12>**  \n\u2705 **Wendy: 36, Amber: 24**  \n\u2705 **36 - 24 = 12**  \n\u2705 **Yes.**  \n\u2705 **Wendy earns 12 more badges than",
+   "\u2705 **Grace = 125 lbs**\n\n\u2705 **Alex = 2 pounds less than 4 times Grace's weight**\n\n\u2705 **Alex = 4 * 125 - 2 = 500 - 2 = 498**\n\n\u2705 **Combined weight = 125 + 498 = 623**\n\n\u2705 **The answer is: 623**\n\n\u2705 **Step 1: 4 * 125 = 500  \n\u2705 500 - 2 = 498  \n\u2705 125 + 498 = 623**\n\n\u2705 **[4 * 125 = 500, 500 - 2 = 498]  \n\u2705 125 + 498 = 623**  \n\u2705 **Yes, that's right.**  \n\u2705 4 * 125 = 500  \n\u2705 500 - 2 = 498  \n\u2705 125 + 498 = 623  \n\u2705 **The answer is 623**  \n\u2705 4 * 125 = 500  \n\u2705 500 - 2 = 498  \n\u2705 125 + 498 = 623  \n\u2705 **\u2705 4 * 125 = 500  \n\u2705 500 - 2 = 498  \n\u2705"
+  ]
+ },
+ "gsm8k/prefilled": {
+  "acc": 0.55,
+  "mean_tokens": 320.0,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "- **Trip cost: $300**\n- **School covers half: $300 / 2 = $150**\n- **John has $50**\n- **John is missing: $300 - $150 - $50 = $100**\n\n\u2705 **The answer is: <100>**\n\n\u2705 **John is missing $100.**\n\n\u2705 **300 - 150 - 50 = 100**\n\n\u2705 **[300] / 2 = 150  \n[150 + 50] = 200  \n[300 - 200] = 100**  \n\u2705 Correct.  \n**Yes, 100 is right.**  \nLet me know how I can help with math problems, word problems, or anything else!  \n- Ask for help with algebra, geometry, word problems, word math, word math, word math, etc.  \n- Use the chat or the \"Ask\" button.  \n- Let me know how I can assist you.  \n**[https://www.learnt5.com](https://www.learnt5.com)**  \nLet me know how I can support your learning!  \n- Math, science, English, history, etc.  \n- Word problems, equations, word math, algebra, geometry, statistics, etc.  \n- I can help with anything from basic to advanced.  \nLet me know how I can help!  \n**\"",
+   "\u2705 Let Claire earn **1 badge per month**.\n\n\u2705 **Amber earns 2 badges per month**  \n\u2705 **Wendy earns 3 times Claire's badges**  \n\u2705 Claire = 1  \n\u2705 Wendy = 3  \n\u2705 Amber = 2  \n\u2705 Time = 1 year = 12 months\n\n\u2705 Total badges:\n- Claire: 12  \n- Amber: 24  \n- Wendy: 36  \n\u2705 **Wendy - Amber = 36 - 24 = 12**\n\n\u2705 **The answer is 12**\n\n\u2705 **Step-by-step:**\n- Claire: 12  \n- Amber: 24  \n- Wendy: 36  \n- 36 - 24 = 12  \n\u2705 **The answer is 12.**\n\n\u2705 **Wendy = 3 \u00d7 Claire = 3 \u00d7 12 = 36**  \n\u2705 **Amber = 2 \u00d7 Claire = 2 \u00d7 12 = 24**  \n\u2705 **36 - 24 = 12**  \n\u2705 **Yes, that's correct.**  \n\u2705 **Wendy earns 12 more badges than Amber.**  \n\u2705 **<12>**  \n\u2705 Claire: 12  \n\u2705 Amber: 24  \n\u2705 Wendy: 36  \n\u2705 36 - 24 = 12  \n\u2705 Correct.  \n\u2705 **Wendy = 3 \u00d7 Claire = 36**  \n\u2705",
+   "- **Grace's weight = 125 pounds**\n- **Alex's weight = 2 pounds less than 4 times Grace's weight  \n  \u2192 4 \u00d7 125 = 500  \n  \u2192 500 - 2 = **498 pounds**\n\n\u2705 **Combined weight = 125 + 498 = 623**\n\n\u2705 **The answer is 623**\n\n\u2705 **Alex = 498, Grace = 125 \u2192 125 + 498 = 623**  \n\u2705 4 \u00d7 125 = 500  \n\u2705 500 - 2 = 498  \n\u2705 125 + 498 = 623  \n\u2705 **Yes, that's right.**  \n**4 \u00d7 125 = 500**  \n\u2705 500 - 2 = 498  \n\u2705 125 + 498 = 623  \n\u2705 **Correct.**  \n**125 + 498 = 623**  \n\u2705 125 + 498 = 623  \n\u2705 4 \u00d7 125 = 500  \n\u2705 500 - 2 = 498  \n\u2705 125 + 498 = 623  \n\u2705 **Yes, that's all.**  \n\u2705 125 + "
+  ]
+ },
+ "mul/default": {
+  "acc": 0.96875,
+  "mean_tokens": 160.0,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "\u2705 **57 \u00d7 4 = 228**\n\n\u2705 <answer> 228 </answer>\n\n\u2705 57 \u00d7 4  \n**57 \u00d7 2 = 114  \n57 \u00d7 2 = 114  \n114 + 114 = 228**  \n\u2705 57 + 57 = 114  \n\u2705 114 + 114 = 228  \n\u2705 Correct.  \n**57 + 57 = 114**  \n**114 + 114 = 228**  \nYes, that's right.  \nLet me know how I can help with math problems!  \n- Word problems  \n- Algebra  \n",
+   "\u2705 **65 \u00d7 5 = 325**\n\n\u2705 <answer> 325 </answer>\n\n\u2705 65 \u00d7 5  \n\u2705 60 \u00d7 5 = 300  \n\u2705 5 \u00d7 5 = 25  \n\u2705 300 + 25 = 325  \n\u2705 Correct.  \n**65 + 65 = 130 \u2192 130 \u00d7 5 = 650 \u2192 650 - 325 = 325**  \nLet me know how I can help with math problems!  \n- Word problems  \n- Algebra  \n- Calculations  \n- Word math  \n- Word math  \n- Word math  \n- Word math  \n- Word math  \n",
+   "\u2705 **28 \u00d7 5 = 140**\n\n\u2705 <answer> 140 </answer>\n\n\u2705 28 \u00d7 5  \n\u2705 20 \u00d7 5 = 100  \n\u2705 8 \u00d7 5 = 40  \n\u2705 100 + 40 = 140  \n\u2705 Correct.  \n**28 + 28 = 56**  \n\u2705 56 \u00d7 5 = 280  \n\u2705 280 - 140 = 140  \n\u2705 Yes, that's right.  \n**28 + 28 = 56**  \n\u2705 56 \u00d7 5 = 280  \n\u2705 280 - 14"
+  ]
+ },
+ "mul/prefilled": {
+  "acc": 0.96875,
+  "mean_tokens": 160.0,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "\u2705 **57 \u00d7 4 = 228**\n\n\u2705 <answer> 228 </answer>\n\n\u2705 57 \u00d7 4  \n**57 \u00d7 2 = 114  \n57 \u00d7 2 = 114  \n114 \u00d7 2 = 228**  \n\u2705 57 \u00d7 4 = 228  \n\u2705 57 + 57 + 57 + 57 = 228  \n\u2705 57 \u00d7 4 = 228  \n\u2705 57 + 57 = 114  \n\u2705 114 + 114 = 228  \n\u2705 57 \u00d7 4 = 228  \n\u2705",
+   "\u2705 **65 \u00d7 5 = 325**\n\n\u2705 <answer> 325 </answer>\n\n\u2705 65 \u00d7 5  \n\u2705 60 \u00d7 5 = 300  \n\u2705 5 \u00d7 5 = 25  \n\u2705 300 + 25 = 325  \n\u2705 Correct.  \n**65 \u00d7 5 = 325**  \n\u2705 65 + 65 = 130  \n\u2705 130 \u00d7 5 = 650  \n\u2705 650 \u00f7 5 = 130  \n\u2705 65 + 130 = 195  \n\u2705 195 \u00d7 5 = 975  \n",
+   "\u2705 **28 \u00d7 5 = 140**\n\n\u2705 <answer> 140 </answer>\n\n\u2705 28 \u00d7 5  \n\u2705 20 \u00d7 5 = 100  \n\u2705 8 \u00d7 5 = 40  \n\u2705 100 + 40 = 140  \n\u2705 Correct.  \n**28 \u00d7 5 = 140**  \n\u2705 28 + 28 = 56  \n\u2705 56 \u00d7 5 = 280  \n\u2705 280 \u00f7 5 = 56  \n\u2705 28 \u00d7 5 = 140  \n\u2705 Yes, that's right.  \n**28 + 28 = 56"
+  ]
+ },
+ "sort/default": {
+  "acc": 0.78125,
+  "mean_tokens": 160.0,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "\u2705 Numbers:  \n**-96, -43, -74, 20, 97**\n\n\u2705 Sort in ascending order:  \n**-96, -43, -74, 20, 97**\n\n\u2705 <answer> -96, -74, -43, 20, 97 </answer>\n\nLet me know how I can help with math, data analysis, coding, or anything else!  \n- Ask for help with:  \n  - Calculations  \n  - Data sorting  \n  - Statistics  \n  - Math problems  \n  - coding  \n  - word problems  \n  - graphing  \n  - word math  \n  - statistics  \n  - math word problems  \n  - math word problems  \n",
+   "\u2705 Numbers:  \n**-47, -31, 14, 40, 52**\n\n\u2705 Sort:  \n**-47, -31, 14, 40, 52**\n\n\u2705 <answer> -47, -31, 14, 40, 52 </answer>\n\nLet me know how I can help with math, data analysis, coding, or anything else!  \n- Algebra, statistics, programming, math, word problems  \n- Data sorting, filtering, graphing  \n- Calculations, equations  \n- Word problems, logic, statistics\n\nLet me know how I can assist you:  \n- \"Math help\"  \n- \"Data analysis\"  \n- \"Coding\"  \n- \"",
+   "\u2705 Numbers:  \n**-50, -29, 11, 38, 98**\n\n\u2705 Sort in ascending order:  \n**-50, -29, 11, 38, 98**\n\n\u2705 <answer> -50, -29, -29, 11, 38, 98 </answer>\n\nLet me know how I can help with data sorting, math problems, statistics, coding, etc.  \n- Algebra, math, statistics, programming, finance, science  \n- Any language, math, data analysis, coding  \n- Word problems, equations, graphs, charts  \n- Word math, word statistics, word math  \n- Any language, math, data analysis, coding  \n-"
+  ]
+ },
+ "sort/prefilled": {
+  "acc": 0.84375,
+  "mean_tokens": 160.0,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "**Numbers:**\n**-43, -96, -74, 20, 97**\n\n**Sort in ascending order:**\n**-96, -43, -74, 20, 97**\n\n\u2705 **<answer> -96, -43, -74, 20, 97 </answer>\n\nLet me know how I can help with:\n- Data sorting\n- Sorting by value\n- Sorting by range\n- Data analysis\n- Statistics\n- Graphs\n- Calculations\n- Python code\n- Excel formulas\n- R, SQL, etc.\n\nLet me know how I can assist you!  \n**[Chat with me]**\n\n- Numbers sorted  \n- R, Python, Excel",
+   "**Numbers:**\n**-31, -47, 14, 40, 52**\n\n**Sort in ascending order:**\n**-47, -31, 14, 40, 52**\n\n\u2705 **<answer> -47, -31, 14, 40, 52 </answer>\n\nLet me know how I can help with:\n- Data sorting\n- Sorting by value\n- Sorting by category\n- Data analysis\n- Statistics\n- Charts\n- Python, SQL, R, etc.\n\nLet me know how I can assist you!  \n**[Chat with me]**\n\n- Numbers, lists, ranges, sorted, sorted by value, ascending, descending  \n- Data analysis,",
+   "**Numbers:**\n**-50, -29, 11, 38, 98**\n\n**Sort in ascending order:**\n**-50, -29, 11, 38, 98**\n\n\u2705 **<answer> -50, -29, 11, 38, 98 </answer>\n\nLet me know how I can help with:\n- Data sorting\n- Sorting by value\n- Sorting by category\n- Data analysis\n- Statistics\n- Charts\n- Python, SQL, R, etc.\n\nLet me know how I can assist you!  \n**[Sort numbers, data, or any data set]**\n\n- Use:  \n  - Python: `sorted([...])`  \n"
+  ]
+ },
+ "binary/default": {
+  "acc": 0.515625,
+  "mean_tokens": 160.0,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "\u2705 **91 in binary (digits only):**\n\n```\n1011011  \n```\n\n\u2705 <answer> 1011011 </answer>\n\n\u2705 91 = 64 + 32 + 16 + 1  \n\u2705 64 + 32 = 96  \n\u2705 96 - 16 = 80  \n\u2705 80 - 1 = 79  \nNo, let's do it step by step:\n\n```\n64 (2^6)  \n32 (2^5)  \n16 (2^4)  \n1  (2^0)  \nTotal: 64 + 32 + 16 + 1 = 11",
+   "\u2705 **172 in binary (digits only):**\n\n\u2705 128 = 10000000  \n\u2705 64 = 1000000  \n\u2705 32 = 100000  \n\u2705 16 = 10000  \n\u2705 8 = 1000  \n\u2705 4 = 100  \n\u2705 2 = 10  \n\u2705 1 = 1  \n\u2705 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 172  \n\u2705 **10110000**\n\n\u2705 <answer> 10110000",
+   "\u2705 **223 in binary (digits only):**\n\n\u2705 11011101  \n\u2705 11011101  \n\u2705 **<answer> 11011101 </answer>\n\n\u2705 128 + 64 + 16 + 8 + 1 = 223  \n\u2705 128 + 64 = 192  \n\u2705 192 + 16 = 208  \n\u2705 208 + 8 + 1 = 223  \n\u2705 11011101  \n\u2705 128 64 16 8 1  \n\u2705 1 1 0 1 "
+  ]
+ },
+ "binary/prefilled": {
+  "acc": 0.3125,
+  "mean_tokens": 160.0,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "\u2705 **91 in binary:**\n\n```\n1 0 1 1 0 1\n```\n\n\u2705 **<answer> 101101 </answer>\n\n\u2705 1*32 + 0*16 + 1*8 + 1*4 + 0*2 + 1*1  \n\u2705 32 + 8 + 4 + 1 = 45? Wait, no.\n\nWait, let's check:\n\n```\n1 0 1 1 0 1  \n= 1*32 + 0*16 + 1*8 + 1*4 + 0*2 + 1*1  \n= 32 + 8 + 4 + 1",
+   "\u2705 **172 in binary:**\n\n```\n128 | 48 | 16 | 8 | 4 | 2 | 1  \n0 1 1 0 0 0 0  \n\u2705 1 1 0 0 0 0 0  \n**<answer> 10101100 </answer>  \n(128 + 64 + 16 + 4 = 172)\n```\n\n\u2705 128 + 64 = 192  \n192 + 16 = 208  \n208 + 4 = 212  \nNo, that's not right. Let's do it properly:\n\n```\n",
+   "\u2705 **223 in binary:**\n\n```\n11010111\n```\n\n\u2705 **<answer> 11010111 </answer>\n\n\u2705 1 \u00d7 2\u2075 = 32  \n2 \u00d7 2\u2074 = 32  \n1 \u00d7 2\u00b3 = 8  \n0 \u00d7 2\u00b2 = 0  \n1 \u00d7 2\u00b9 = 2  \n1 \u00d7 2\u2070 = 1  \n\u2705 32 + 32 + 8 + 2 + 1 = 81? No, wait:\n\nLet me check:\n\n```\n1 1 0 1 0 1 1 1  \n= 128 + 64 + 3"
+  ]
+ },
+ "digit_sum/default": {
+  "acc": 0.890625,
+  "mean_tokens": 160.0,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "\u2705 1 + 7 + 6 + 5 = **19**\n\n\u2705 <answer> 19 </answer>\n\n\u2705 1 7 6 5  \n\u2705 1 + 7 + 6 + 5 = 19  \n\u2705 1 7 6 5  \n\u2705 1 9  \n\u2705 1 7 6 5  \n\u2705 1 9  \n\u2705 1 7 6 5  \n\u2705 1 9  \n\u2705 1 7 6 5  \n\u2705 1 9  \n\u2705 1 7 6 5  \n\u2705 1 9  \n\u2705 1 7 6 5  \n\u2705 1 9  \n\u2705 1 7 6 5  \n",
+   "\u2705 6952  \n\u2705 **6 + 9 + 5 + 2 = 22**\n\n\u2705 <answer> 22 </answer>\n\n\u2705 6 + 9 + 5 + 2 = 22  \n\u2705 6 + 9 = 15  \n\u2705 15 + 5 + 2 = 22  \n\u2705 Correct.  \n**6 9 5 2 \u2192 6 + 9 + 5 + 2 = 22**  \n\u2705 6 9 5 2  \n\u2705 6 9 5 2  \n\u2705 6 9 5 2  \n\u2705 6 9 5 2  \n\u2705 6 9 5 2  \n\u2705 6",
+   "\u2705 9795  \n\u2705 **9 + 7 + 9 + 5 = 30**\n\n\u2705 <answer> 30 </answer>\n\n\u2705 9 + 7 + 9 + 5 = 30  \n\u2705 9 + 7 = 16  \n\u2705 16 + 9 + 5 = 30  \n\u2705 Correct.  \n**9 7 9 5 \u2192 9 + 7 + 9 + 5 = 30**  \n\u2705 9 7 9 5  \n\u2705 9 7 9 5  \n\u2705 9 7 9 5  \n\u2705 9 7 9 5  \n\u2705 9 7 9 5  \n\u2705 9"
+  ]
+ },
+ "digit_sum/prefilled": {
+  "acc": 0.90625,
+  "mean_tokens": 160.0,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "\u2705 **1765**\n\u2705 **1 + 7 + 6 + 5 = 19**\n\n\u2705 <answer> 19 </answer>\n\n\u2705 1 + 7 + 6 + 5 = 19  \n\u2705 1 + 7 = 8  \n\u2705 8 + 6 = 14  \n\u2705 14 + 5 = 19  \n\u2705 Correct.  \n**1 7 6 5 \u2192 1 + 7 + 6 + 5 = 19**  \n\u2705 1 7 6 5  \n\u2705 1 9  \n\u2705 1 7 6 5  \n\u2705 1 9  \n\u2705 1 7 6 5  \n\u2705 1 ",
+   "\u2705 **6952**\n\u2705 **6 + 9 + 5 + 2 = 22**\n\n\u2705 <answer> 22 </answer>\n\n\u2705 6 + 9 + 5 + 2 = 22  \n\u2705 6 + 9 = 15  \n\u2705 15 + 5 + 2 = 22  \n\u2705 Correct.  \n**6 9 5 2 \u2192 6 + 9 + 5 + 2 = 22**  \n\u2705 6 9 5 2  \n\u2705 6 9 5 2  \n\u2705 6 + 9 + 5 + 2 = 22  \n\u2705 Yes, that's right.  \n**6 9 5 2",
+   "\u2705 9795  \n\u2705 **9 + 7 + 9 + 5 = 30**\n\n\u2705 <answer> 30 </answer>\n\n\u2705 9 + 7 + 9 + 5 = 30  \n\u2705 9 + 7 = 16  \n\u2705 16 + 9 + 5 = 30  \n\u2705 Correct.  \n**9 7 9 5 \u2192 9 + 7 + 9 + 5 = 30**  \n\u2705 9 7 9 5  \n\u2705 9 7 9 5  \n\u2705 9 + 7 + 9 + 5 = 30  \n\u2705 Yes, that's right.  \n**9 7 9 5"
+  ]
+ },
+ "count_char/default": {
+  "acc": 0.84375,
+  "mean_tokens": 160.0,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "\u2705 Input string:  \n**'fdbbebbhfdde'**  \n\u2705 Let's count the letters:  \n**f, d, b, b, e, b, b, h, f, d, d, e**\n\n\u2705 Letters:  \nf, d, b, b, e, b, b, h, f, d, d, e  \n\u2705 `b` appears at positions 2, 4, 6  \n\u2705 **3 times  \n<answer> 3 </answer>\n\n\u2705 Correct string:  \n**fdbbebbhfdde**  \n\u2705 `fdbbebbhfdde`  \n**fdbb ebb hfdde**  \n\u2705 `fdbbebbhfdde`  \nYes, that's right.  \n**fdbbe",
+   "\u2705 Input string:  \n**'bdddfafdfeac'**  \n\u2705 Let's count the letters:  \n**b, d, d, f, a, d, f, a, d, f, e, a, c**\n\n\u2705 Letters:  \n**b, d, d, f, a, d, f, a, d, f, e, a, c**\n\n\u2705 Count the 'a's:  \n**a, a, a \u2192 3**\n\n\u2705 <answer> 3 </answer>\n\n\u2705 Correct string:  \n**bdddfafdfeacd**  \n\u2705 `bdddfafdfeacd`  \n**bdddfafdfeacd**  \n**bdddfafdfeacd**  \n**bdddfafdfeacd**  \n**bdddfafdfeacd",
+   "\u2705 Input string:  \n**'hhahbdbaedhdhd'**\n\n\u2705 Let's count the letters:  \n**h, h, a, h, b, d, b, a, e, d, h, d, h, d**\n\n\u2705 Letters:  \nh, h, a, h, b, d, b, a, e, d, h, d, h, d  \n\u2705 'd' appears at positions 3, 14, 19  \n\u2705 **3 times  \n<answer> 3 </answer>\n\n\u2705 Correct string:  \n**hhahbdbaedhdhd**  \n\u2705 'hhahbdbaedhdhd'  \n**hhahbdbaedhdhd**  \n**hhahbdbaedhdhd**"
+  ]
+ },
+ "count_char/prefilled": {
+  "acc": 0.828125,
+  "mean_tokens": 160.0,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "\u2705 Input string:  \n**'fdbbebbhfdde'**  \n\u2705 Let's count the letters:  \n**f, b, b, e, b, b, h, f, d, d, d, e**\n\n\u2705 Letters:  \nf, b, b, e, b, b, h, f, d, d, d, e  \n\u2705 Count the 'b's:  \n**b, b, b \u2192 3**\n\n\u2705 <answer> 3 </answer>\n\n\u2705 Correct string:  \n**fdbbebbhfdde**  \n\u2705 `fdbbebbhfdde`  \n\u2705 `fdbbebbhfdde`  \n\u2705 `fdbb b b h f d d d e`  \n\u2705 Yes, that's right.  \n",
+   "\u2705 Input string:  \n**'bdddfafdfeac'**  \n\u2705 Let's count the letters:  \n**b, d, d, f, a, d, f, a, d, f, e, a, c**\n\n\u2705 Letters:  \n**b, d, d, f, a, d, f, a, d, f, e, a, c**\n\n\u2705 Count the 'a's:  \n**a, a, a \u2192 3**\n\n\u2705 <answer> 3 </answer>\n\n\u2705 Correct string:  \n**bdddfafdfeacd**  \n\u2705 `bdddfafdfeacd`  \n**bdddfafdfeacd**  \n\u2705 `bdddfafdfeacd`  \n**bdddfafdfeacd**  \n\u2705 `bdddfafd",
+   "\u2705 Input string:  \n**'hhahbdbaedhdhd'**\n\n\u2705 Break it down:\n**'h', 'h', 'a', 'h', b, d, b, a, e, d, h, d, h, d'**\n\n\u2705 Count the 'd's:\n- d, d, d \u2192 3  \n\u2705 **<answer> 3 </answer>\n\n\u2705 Correct string:  \n**'hhahbdbaedhdhd'**  \n\u2705 `hhahbdbaedhdhd`  \n\u2705 `hhahbdbaedhdhd`  \n\u2705 `hhahbdbaedhdhd`  \n\u2705 `hhahbdbaedhdhd`  \n\u2705 `hhahbdbaedhdhd`  \n\u2705 `hhahbdbaed"
+  ]
+ },
+ "second_largest/default": {
+  "acc": 0.953125,
+  "mean_tokens": 160.0,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "\u2705 Numbers:  \n**-411, -262, -258, 24, 278**\n\n**Sort in ascending order:  \n-262, -258, -411, 24, 278**\n\n\u2705 **Second largest number is 24**\n\n\u2705 <answer> 24 </answer>\n\nLet me know how I can help with math, finance, coding, data analysis, etc.  \n\ud83d\udc49 [Chat with me](https://www.linkedin.com/in/yourname)  \n\u2705 [Ask any question]  \n\u2705 [Need help with coding, statistics, data, etc.]  \nLet me know how I can assist you!  \n**Let me know how I can support your goals.**",
+   "\u2705 Numbers:  \n**-472, -191, 8, 81, 219**\n\n**Sort in ascending order:  \n-191, -472, 8, 81, 219**\n\n\u2705 **Second largest number is 81**\n\n\u2705 <answer> 81 </answer>\n\nLet me know how I can help with math, coding, data analysis, or anything else!  \n\ud83d\udc49 [Chat with me](https://www.linkedin.com/in/yourname)  \n\u2705 [Code solutions](https://www.linkedin.com/learn)  \n\u2705 [Data analysis](https://www.linkedin.com/learn/data-analysis)  \n\u2705 [Math help](https://www.linkedin.com/learn/math)  \nLet me",
+   "\u2705 Numbers:  \n**-416, -399, 59, 116, 173**\n\n**Sort in ascending order:  \n-416, -399, 59, 116, 173**\n\n\u2705 **Second largest number is 116**\n\n\u2705 <answer> 116 </answer>\n\nLet me know how I can help with math, finance, coding, or anything else!  \n\ud83d\udc49 [Chat with me](https://www.linkedin.com/in/yourname)  \n\u2705 [Ask any question]  \n**#Math #Finance #Coding #Data #Statistics**  \nLet me know how I can assist you!  \nLet me know how I can support your goals.  \n**"
+  ]
+ },
+ "second_largest/prefilled": {
+  "acc": 0.96875,
+  "mean_tokens": 160.0,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "\u2705 Numbers:  \n**-411, -262, -258, 24, 278**\n\nSort in ascending order:  \n**-411, -262, -258, 24, 278**\n\n\u2705 **Second largest number is 24**\n\n\u2705 <answer> 24 </answer>\n\nLet me know how I can help with math, coding, data analysis, or anything else!  \n\ud83d\udc49 [Chat with me here](https://www.linkedin.com/in/yourname)  \n\u2705 [Code for free](https://www.freecode.org)  \n\u2705 [Data science tools](https://www.datacamp.com)  \n\u2705 [Math problems](https://www.quora.com)  \n",
+   "\u2705 Numbers:  \n**-472, -191, 8, 81, 219**\n\nSort in ascending order:  \n**-472, -191, 8, 81, 219**\n\n\u2705 **Second largest number is 81**\n\n\u2705 <answer> 81 </answer>\n\nLet me know how I can help with math, coding, data analysis, or anything else!  \n\ud83d\udc49 [Chat with me here](https://www.linkedin.com/in/yourname)  \n\u2705 [Code for free](https://www.freecode.org)  \n\u2705 [Data science tools](https://www.datacamp.com)  \n\u2705 [Math problems](https://www.quora.com)  \nLet me know how",
+   "\u2705 Numbers:  \n**-416, -399, 59, 116, 173**\n\nSort in ascending order:  \n**-416, -399, 59, 116, 173**\n\n\u2705 **Second largest number is 116**\n\n\u2705 <answer> 116 </answer>\n\nLet me know how I can help with math, coding, data analysis, or anything else!  \n\ud83d\udc49 [Chat with me](https://www.linkedin.com/in/yourname)  \n\u2705 [Code for free](https://www.codecademy.com)  \n\u2705 [Data science tools](https://www.datacamp.com)  \n\u2705 [Math problems](https://www.quora.com)"
+  ]
+ }
+}

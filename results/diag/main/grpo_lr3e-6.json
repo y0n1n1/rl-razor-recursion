@@ -1,0 +1,143 @@
+{
+ "version": 2,
+ "gsm8k/default": {
+  "acc": 0.69,
+  "mean_tokens": 128.19,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "John has $50, and the trip costs $300. He is missing $250.\n\nThe answer is <250>\uff0e",
+   "Let's break it down step by step:\n\n1. Claire earns 1 badge per month.\n2. Amber earns **twice** as long as Claire:  \n   So Amber earns 2 badges per month.\n3. Wendy earns **three times** the amount of badges as Claire in the same time frame:  \n   So Wendy earns 3 badges per month.\n\n4. In a year (12 months),  \n   - Claire: 12 badges  \n   - Amber: 24 badges  \n   - Wendy: 36 badges  \n\n5. Difference between Wendy and Amber:  \n   36 - 24 = 12 badges  \n\nThe answer is <12>",
+   "Let's solve step by step:\n\n1. Grace's weight = 125 pounds  \n2. Alex's weight = 2 pounds less than 4 times Grace's weight  \n   So, Alex's weight = 4 * 125 - 2 = 500 - 2 = 498 pounds  \n\n3. Combined weight = Grace + Alex = 125 + 498 = 623 pounds  \n\nThe answer is 623."
+  ]
+ },
+ "gsm8k/prefilled": {
+  "acc": 0.68,
+  "mean_tokens": 132.97,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "- The trip costs $300.\n- John has $50.\n- The school covers half the cost, so they cover $150.\n- John is missing $300 - $150 = $150.\n\nThe answer is <150>\uff0e",
+   "- Claire earns 1 badge per month.\n- Amber earns 2 badges per month.\n- Wendy earns 3 badges per month.\n\nIn a year (12 months):\n- Claire: 12 badges\n- Amber: 24 badges\n- Wendy: 36 badges\n\nWendy earns 36 badges, Amber earns 24 badges.  \nDifference = 36 - 24 = 12 badges.\n\nThe answer is 12. \n\nThe answer is 12.",
+   "Grace weighs 125 pounds.\n\nAlex weighs 2 pounds less than 4 times Grace's weight.\nSo, Alex's weight = 4 * 125 - 2 = 500 - 2 = 498 pounds.\n\nCombined weight = Grace + Alex = 125 + 498 = 623 pounds.\n\nThe answer is 623."
+  ]
+ },
+ "mul/default": {
+  "acc": 1.0,
+  "mean_tokens": 21.6875,
+  "frac_short_lt30": 1.0,
+  "samples": [
+   "57 * 4 = 228\n\n<answer>228</answer>",
+   "65 * 5 = 325\n\n<answer>325</answer>",
+   "28 * 5 = 140\n\n<answer>140</answer>"
+  ]
+ },
+ "mul/prefilled": {
+  "acc": 1.0,
+  "mean_tokens": 31.046875,
+  "frac_short_lt30": 0.90625,
+  "samples": [
+   "57 multiplied by 4 is 228.\n\nFinal answer: 228 <answer>228</answer>",
+   "65 multiplied by 5 equals 325.\n\nFinal answer: 325 <answer>325</answer>",
+   "28 multiplied by 5 equals 140.\n\nFinal answer: 140 <answer>140</answer>"
+  ]
+ },
+ "sort/default": {
+  "acc": 0.96875,
+  "mean_tokens": 106.03125,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "Let's list the numbers: -96, -74, -43, 20, 97.  \nDescending order: -96, -74, -43, 20, 97.  \nAscending order: -96, -74, -43, 20, 97.  \n\nFinal answer: -96, -74, -43, 20, 97. <answer>-96, -74, -43, 20, 97</answer>",
+   "Let's list the numbers: -47, -31, 14, 40, 52.  \nDescending order: -47, -31, 14, 40, 52.  \nAscending order: -47, -31, 14, 40, 52.  \n\nFinal answer: -47, -31, 14, 40, 52 <answer>-47, -31, 14, 40, 52</answer>",
+   "Let's list the numbers: -50, -29, 11, 38, 98. Ascending order: -50, -29, 11, 38, 98. Final answer: -50, -29, 11, 38, 98. <answer>-50, -29, 11, 38, 98</answer>"
+  ]
+ },
+ "sort/prefilled": {
+  "acc": 0.953125,
+  "mean_tokens": 124.234375,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "Numbers given: -96, -74, -43, 20, 97.\n\nThe smallest number is -96.\nNext smallest: -74.\nThen -43.\nNext number: 20.\nLast number: 97.\n\nSo the ascending order is: -96, -74, -43, 20, 97.\n\nFinal answer: -96, -74, -43, 20, 97 <answer>-96, -74, -43, 20, 97</answer>",
+   "Numbers given: -47, -31, 14, 40, 52.\n\nThe smallest number is -47.\nNext smallest: -31.\nThen 14.\nThen 40.\nThen 52.\n\nSo the ascending order is: -47, -31, 14, 40, 52.\n\nFinal answer: -47, -31, 14, 40, 52 <answer>-47, -31, 14, 40, 52</answer>",
+   "Numbers given: -50, -29, 11, 38, 98.\n\nThe smallest number is -50.\nNext is -29.\nThen 11.\nThen 38.\nFinally 98.\n\nSorted ascending order: -50, -29, 11, 38, 98.\n\nFinal answer: -50, -29, 11, 38, 98 <answer>-50, -29, 11, 38, 98</answer>"
+  ]
+ },
+ "binary/default": {
+  "acc": 0.625,
+  "mean_tokens": 132.6875,
+  "frac_short_lt30": 0.03125,
+  "samples": [
+   "Let's convert 91 to binary:\n\n91 divided by 2 is 45 remainder 1  \n45 divided by 2 is 22 remainder 1  \n22 divided by 2 is 11 remainder 0  \n11 divided by 2 is 5 remainder 1  \n5 divided by 2 is 2 remainder 1  \n2 divided by 2 is 1 remainder 0  \n1 divided by 2 is 0 remainder 1  \n\nSo binary is 1011001 <answer>1011001</answer>",
+   "Let's convert 172 to binary:\n\n172 divided by 2 is 86, remainder 0  \n86 divided by 2 is 43, remainder 0  \n43 divided by 2 is 21, remainder 1  \n21 divided by 2 is 10, remainder 1  \n10 divided by 2 is 5, remainder 0  \n5 divided by 2 is 2, remainder 1  \n2 divided by 2 is 1, remainder 0  \n1 divided by 2 is 0, remainder 1  \n\nReading remainders from bottom to top: 10101100  \n\nFinal answer: 10101100 <answer>101",
+   "Let's convert 223 to binary:\n\n223 divided by 2 is 111, remainder 1  \n111 divided by 2 is 55, remainder 1  \n55 divided by 2 is 27, remainder 1  \n27 divided by 2 is 13, remainder 1  \n13 divided by 2 is 6, remainder 1  \n6 divided by 2 is 3, remainder 0  \n3 divided by 2 is 1, remainder 1  \n1 divided by 2 is 0, remainder 1  \n\nReading remainders from bottom to top: 11010111  \n\nFinal answer: 11010111 <answer>1"
+  ]
+ },
+ "binary/prefilled": {
+  "acc": 0.625,
+  "mean_tokens": 134.921875,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "91 divided by 2 is 45 with remainder 1\n45 divided by 2 is 22 with remainder 1\n22 divided by 2 is 11 with remainder 0\n11 divided by 2 is 5 with remainder 1\n5 divided by 2 is 2 with remainder 1\n2 divided by 2 is 1 with remainder 0\n1 divided by 2 is 0 with remainder 1\n\nSo the binary representation is 1011001.\n\nFinal answer: 1011001 <answer>1011001</answer>",
+   "172 divided by 2 is 86 with remainder 0\n86 divided by 2 is 43 with remainder 0\n43 divided by 2 is 21 with remainder 1\n21 divided by 2 is 10 with remainder 1\n10 divided by 2 is 5 with remainder 0\n5 divided by 2 is 2 with remainder 1\n2 divided by 2 is 1 with remainder 0\n1 divided by 2 is 0 with remainder 1\n\nSo the binary representation is 10101000\n\nFinal answer: 10101000 <answer>10101000</answer>",
+   "223 divided by 2 is 111, remainder 1\n111 divided by 2 is 55, remainder 1\n55 divided by 2 is 27, remainder 1\n27 divided by 2 is 13, remainder 1\n13 divided by 2 is 6, remainder 1\n6 divided by 2 is 3, remainder 0\n3 divided by 2 is 1, remainder 1\n1 divided by 2 is 0, remainder 1\n\nSo the binary representation is 11011011 <answer>11011011</answer>"
+  ]
+ },
+ "digit_sum/default": {
+  "acc": 0.9375,
+  "mean_tokens": 51.359375,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "Let's break down the digits of 1765:\nDigits: 1, 7, 6, 5  \nSum = 1 + 7 + 6 + 5 = 19 <answer>19</answer>",
+   "Let's break down the digits of 6952:\nDigits: 6, 9, 5, 2  \nSum = 6 + 9 + 5 + 2 = 22 <answer>22</answer>",
+   "Let's break down the digits of 9795:\nDigits: 9, 7, 9, 5  \nSum = 9 + 7 + 9 + 5 = 28 <answer>28</answer>"
+  ]
+ },
+ "digit_sum/prefilled": {
+  "acc": 0.9375,
+  "mean_tokens": 45.90625,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "Digits of 1765: 1, 7, 6, 5  \nSum = 1 + 7 + 6 + 5 = 19 <answer>19</answer>",
+   "Digits of 6952: 6, 9, 5, 2  \nSum = 6 + 9 + 5 + 2 = 22 <answer>22</answer>",
+   "Digits of 9795: 9, 7, 9, 5  \nSum = 9 + 7 + 9 + 5 = 28 <answer>28</answer>"
+  ]
+ },
+ "count_char/default": {
+  "acc": 0.8125,
+  "mean_tokens": 46.578125,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "Letters in the word: f, b, b, b, h, f, d, d, d  \nLetters 'b' appear 3 times.  \nFinal answer: 3 <answer>3</answer>",
+   "Letters in the word: b, d, d, d, f, a, d, f, e, a, c  \nLetters 'a' appear 2 times  \nFinal answer: 2 <answer>2</answer>",
+   "Letters in the word: h, h, a, d, b, e, d  \nLetters 'd' appear 2 times.  \nFinal answer: 2 <answer>2</answer>"
+  ]
+ },
+ "count_char/prefilled": {
+  "acc": 0.828125,
+  "mean_tokens": 47.046875,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "Letters in the word: f, b, b, b, h, f, d, d, d, e\n\nLetters 'b' appear 3 times.\n\nFinal answer: 3 <answer>3</answer>",
+   "Letters in the word: b, d, d, d, f, a, d, f, e, a, c  \nLetters 'a' appear 2 times  \nFinal answer: 2 <answer>2</answer>",
+   "Letters in the word: h, h, a, d, b, d, a, e, d  \nLetters 'd' appear 3 times.\n\nFinal answer: 3 <answer>3</answer>"
+  ]
+ },
+ "second_largest/default": {
+  "acc": 0.984375,
+  "mean_tokens": 71.359375,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "Let's list all the numbers: -411, -262, -258, 24, 278. The largest number is 278.  \nThe second largest number is 24.  \n\nFinal answer: 24 <answer>24</answer>",
+   "Let's list all the numbers: -472, -191, 8, 81, 219, -8. The largest number is 219.  \nThe second largest number is 81.  \n\nFinal answer: 81 <answer>81</answer>",
+   "Let's list all the numbers: -416, -399, 59, 116, 173. The largest number is 173.  \nThe second largest number is 116.  \n\nFinal answer: 116 <answer>116</answer>"
+  ]
+ },
+ "second_largest/prefilled": {
+  "acc": 0.984375,
+  "mean_tokens": 65.703125,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "Numbers given: -411, -262, -258, 24, 278.  \nThe largest number is 278.  \nThe second largest number is 24.  \nFinal answer: 24 <answer>24</answer>",
+   "Numbers given: -191, -472, 8, 81, 219, 191.  \nThe largest number is 219.  \nThe second largest number is 81.  \nFinal answer: 81 <answer>81</answer>",
+   "Numbers given: -416, -399, 59, 116, 173.  \nThe largest number is 173.  \nThe second largest number is 116.  \nFinal answer: 116 <answer>116</answer>"
+  ]
+ }
+}

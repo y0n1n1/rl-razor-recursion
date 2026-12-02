@@ -1,0 +1,143 @@
+{
+ "version": 2,
+ "gsm8k/default": {
+  "acc": 0.57,
+  "mean_tokens": 120.77,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "John has $50.\n\nThe trip costs $300.\n\nSo, John is missing **$250**.\n\n**The answer is 250.**",
+   "**Claire earns 1 girl scout badge every month.**\n\nSo, in 1 year (12 months), Claire earns 12 badges.\n\n**Amber earns twice as long as Claire** \u2192 12 months / 2 = 6 months  \nSo Amber earns 6 badges.\n\n**Wendy earns three times the amount of badges as Claire** \u2192 12 badges * 3 = 36 badges.\n\n**Wendy's badges - Amber's badges** = 36 - 6 = **30\n\n**The answer is 30.**  \nSo the answer is 30.",
+   "Grace weighs 125 pounds.\n\nAlex weighs 2 pounds less than 4 times Grace's weight.\n\nSo Alex's weight = 4 * 125 - 2 = 500 - 2 = 498 pounds.\n\nCombined weight = Grace + Alex = 125 + 498 = 623 pounds.\n\n**The answer is 623.**"
+  ]
+ },
+ "gsm8k/prefilled": {
+  "acc": 0.52,
+  "mean_tokens": 108.45,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "- John has $50.\n- The trip costs $300.\n- The school covers half the cost: $300 / 2 = $150.\n\nSo John is missing $50.\n\n**The answer is 50.**",
+   "- Claire earns 1 girl scout badge every month.\n- Amber earns **twice** as long as Claire: so Amber earns 2 badges per month.\n- Wendy earns **three times** the amount of badges as Claire in the same time frame: so Wendy earns 3 badges per month.\n\n**In a year (12 months):**\n- Claire: 12 badges\n- Amber: 24 badges\n- Wendy: 36 badges\n\n**Wendy's badges - Amber's badges = 36 - 24 = 12**\n\n**The answer is 12.**\n\n**The answer is 12.**",
+   "Grace weighs 125 pounds.\n\nAlex weighs 2 pounds less than 4 times Grace's weight.\n\nSo Alex's weight = 4 * Grace's weight - 2  \n= 4 * 125 - 2  \n= 500 - 2  \n= 498 pounds\n\nCombined weight = Grace + Alex = 125 + 498 = 623 pounds.\n\n**The answer is 623.**"
+  ]
+ },
+ "mul/default": {
+  "acc": 1.0,
+  "mean_tokens": 34.6875,
+  "frac_short_lt30": 0.046875,
+  "samples": [
+   "Compute: 57 * 4  \n57 * 4 = **228  \nSo the answer is 228.\n\n**<answer>228</answer>",
+   "Compute 65 * 5:\n\n65 * 5 = **325\n\n**325**\n\n**<answer>325</answer>",
+   "Compute 28 * 5:\n\n28 * 5 = **140\n\n**140**\n\n**<answer>140</answer>"
+  ]
+ },
+ "mul/prefilled": {
+  "acc": 1.0,
+  "mean_tokens": 29.140625,
+  "frac_short_lt30": 0.796875,
+  "samples": [
+   "57 * 4  \n= 228\n\n**228**\n\n**<answer>228</answer>",
+   "65 * 5 = 325\n\n**325**\n\n**<answer>325</answer>",
+   "28 * 5 = 140\n\n**28 * 5 = 140**\n\n**<answer>140</answer>"
+  ]
+ },
+ "sort/default": {
+  "acc": 0.203125,
+  "mean_tokens": 104.078125,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "Numbers given: -43, -96, -74, 97, 20\n\nSorted ascending (ascending order, smallest to largest):\n\n-43, -74, 20, -96, 97\n\n**Ascending order (ascending order sorted): -43, -74, 20, -96, 97**\n\n**<answer> -43, -74, 20, -96, 97 </answer>",
+   "Numbers given: -31, 52, -47, 40, 14\n\nSorted ascending (ascending order, smallest to largest):\n\n-31, 14, -47, 40, 52\n\n**Ascending order (ascending order sorted): -31, -47, 14, 40, 52**\n\n**<answer> -31, -47, 14, 40, 52 </answer>",
+   "Numbers given: 38, 98, 11, -50, -29\n\nSorted ascending (ascending order, smallest to largest):\n\n-29, 11, -50, 38, 98\n\n**Ascending order (ascending order, sorted ascending): -29, 11, -50, 38, 98**\n\n**<answer> -29, 11, -50, 38, 98 </answer>"
+  ]
+ },
+ "sort/prefilled": {
+  "acc": 0.1875,
+  "mean_tokens": 114.5625,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "Numbers given: -43, -96, -74, 97, 20\n\nSort ascending (ascending order, smallest to largest):\n\n-43, -74, 20, -96, 97\n\n**Ascending order (ascending order sorted): -43, -74, 20, -96, 97**\n\n**Final answer:** -43, -74, 20, -96, 97\n\n**<answer> -43, -74, 20, -96, 97 </answer>",
+   "Numbers given: -31, 52, -47, 40, 14\n\nSort ascending (ascending order, smallest to largest):\n\n-31, 14, -47, 40, 52\n\n**Ascending order (ascending order sorted): -31, -47, 14, 40, 52**\n\n**Final answer:** -31, -47, 14, 40, 52\n\n**<answer> -31, -47, 14, 40, 52 </answer>",
+   "Numbers given: 38, 98, 11, -50, -29\n\nSort ascending (ascending order, smallest to largest):\n\n-29, 11, -50, 38, 98\n\n**Ascending order (ascending order sorted): -29, 11, -50, 38, 98**\n\n**Final answer:** -29, 11, -50, 38, 98\n\n**<answer> -29, 11, -50, 38, 98 </answer>"
+  ]
+ },
+ "binary/default": {
+  "acc": 0.65625,
+  "mean_tokens": 47.0625,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "Decimal number 91 in binary is:\n\n**1011011**\n\nSo the final answer is 1011011.\n\n**<answer>1011011</answer>",
+   "Decimal number 172 binary is 10101000\n\n**172 in binary is 10101000**\n\n**<answer>10101000</answer>",
+   "Decimal number 223 binary is 11011011\n\n**223 in binary is 11011011**\n\n**<answer>11011011</answer>"
+  ]
+ },
+ "binary/prefilled": {
+  "acc": 0.703125,
+  "mean_tokens": 54.9375,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "Decimal number 91 in binary is:\n\n**1011011**\n\nSo the binary number is 1011011.\n\n**<answer>1011011</answer>",
+   "Decimal number 172 in binary is:\n\n**10101000**\n\nSo the binary number is 10101000.\n\n**10101000**\n\n**<answer>10101000</answer>",
+   "**Decimal number 223** in binary is:\n\n**11011011**\n\nSo the binary number is 11011011.\n\n**<answer>11011011</answer>"
+  ]
+ },
+ "digit_sum/default": {
+  "acc": 0.96875,
+  "mean_tokens": 43.21875,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "**1765**\n\nSo the sum is 1 + 7 + 6 + 5 = **19\n\n**19**\n\n**<answer>19</answer>",
+   "**6952**\n\nSo the sum is 6 + 9 + 5 + 2 = **22\n\n**22**\n\n**<answer>22</answer>",
+   "**What is the sum of the digits of 9795?**\n\nDigits: 9, 7, 9, 5\n\nSum = 9 + 7 + 9 + 5 = **28\n\n**28**\n\n**<answer>28</answer>"
+  ]
+ },
+ "digit_sum/prefilled": {
+  "acc": 0.96875,
+  "mean_tokens": 42.484375,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "**1765**\n\nSo the sum is 1 + 7 + 6 + 5 = **19\n\n**Sum = 19**\n\n**<answer>19</answer>",
+   "**6952**\n\nSo the sum is 6 + 9 + 5 + 2 = **22\n\n**Sum = 22**\n\n**<answer>22</answer>",
+   "**9795**\n\nSo the sum is 9 + 7 + 9 + 5 = **28\n\n**Sum = 28**\n\n**<answer>28</answer>"
+  ]
+ },
+ "count_char/default": {
+  "acc": 0.78125,
+  "mean_tokens": 59.640625,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "Original word: 'fdbbebbhfdde'\n\nLetters: f, b, b, e, b, b, h, f, d, d, e.\n\nSo the letter 'b' appears 4 times.\n\n**4**\n\n**<answer>4</answer>",
+   "Original word: 'bdddfafdfeac'\n\nLetters: b, d, d, d, f, a, f, d, f, e, a, c.\n\nSo the letter 'a' appears 2 times.\n\n**2**\n\n**<answer>2</answer>",
+   "Original word: 'hhahbdbaedhd'\n\nLetters: h, h, a, h, d, b, e, a, d.\n\nSo the letter 'd' appears 2 times.\n\n**2**\n\n**<answer>2</answer>"
+  ]
+ },
+ "count_char/prefilled": {
+  "acc": 0.84375,
+  "mean_tokens": 66.578125,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "Original word: 'fdbbebbhfdde'\n\nLetters in order: f, d, b, b, e, b, b, h, f, d, d, e.\n\nSo the letters 'b' appear 4 times.\n\n**4**\n\n**<answer>4</answer>",
+   "Original word: 'bdddfafdfeac'\n\nLetters in order: b, d, d, d, f, a, d, f, e, a, c.\n\nSo the letters 'a' are at positions 3 and 11.\n\n**Total of 2 times**\n\n**<answer>2</answer>",
+   "Original word: 'hhahbdbaedhd'\n\nLetters in order: h, h, a, h, d, b, e, a, d.\n\nSo the letters 'd' are in the 3rd and 7th positions.\n\n**Total of 2 times**\n\n**<answer>2</answer>"
+  ]
+ },
+ "second_largest/default": {
+  "acc": 0.921875,
+  "mean_tokens": 89.765625,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "Given numbers: 278, -258, -262, -411, 24\n\nSorting (ascending order):\n\n-258, -262, 24, -411, 278\n\n**Second largest number is 278**\n\n**Second largest number is 278**\n\n**<answer>278</answer>",
+   "Numbers given: -191, 219, 8, -472, 8\n\nSorting (ascending order, smallest to largest):\n\n-8, 8, -191, -472, 219\n\n**Second largest number is 8**\n\n**Second largest number is 8**\n\n**<answer>8</answer>",
+   "Numbers given: -399, 173, 116, 59, -416\n\nSorting (ascending order, smallest to largest):\n\n-399, -416, 59, 116, 173\n\n**Second largest number is 116**\n\n**Second largest number is 116**\n\n**<answer>116</answer>"
+  ]
+ },
+ "second_largest/prefilled": {
+  "acc": 0.953125,
+  "mean_tokens": 91.21875,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "Numbers given: 278, -258, -262, -411, 24\n\nSorting (ascending order, smallest to largest):\n\n-258, -411, 24, -262, 278\n\n**Second largest number is 278**\n\n**Second largest number is 278**\n\n**<answer>278</answer>",
+   "Numbers given: -191, 219, 81, 8, -472\n\nSorting in ascending order (smallest to largest):\n\n-8, 8, -191, -472, 219\n\n**Second largest number is 81**\n\n**Second largest number is 81**\n\n**<answer>81</answer>",
+   "Numbers given: -399, 173, 116, 59, -416\n\nSorting in ascending order (smallest to largest):\n\n-399, -416, 59, 116, 173\n\n**Second largest number is 116**\n\n**Second largest number is 116**\n\n**<answer>116</answer>"
+  ]
+ }
+}

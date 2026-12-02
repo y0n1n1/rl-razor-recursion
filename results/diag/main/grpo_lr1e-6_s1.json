@@ -1,0 +1,143 @@
+{
+ "version": 2,
+ "gsm8k/default": {
+  "acc": 0.57,
+  "mean_tokens": 148.53,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "Step 1: The school covers half of the trip cost, so the remaining cost is $300 - $150 = $150.\n\nStep 2: John has $50, so he is missing $150.\n\nThe answer is <150>.",
+   "Let's solve this step by step:\n\n1. Claire earns **1** girl scout badge every month.\n2. Amber earns **twice as long** as Claire, so she earns **2 badges per month**.\n3. Wendy earns **three times** the amount of badges as Claire in the same time frame, so she earns **3 badges per month**.\n\nNow, we need to find how many more badges **Wendy earns** compared to **Amber** in a **1-year time frame**.\n\n- In 1 year (12 months), Claire earns:  \n  $ 12 \\times 1 = 12 $ badges  \n- In 1 year, Amber earns:  \n  $ 12 \\times 2 = 24 $ badges  \n- In 1 year, Wendy earns:  \n  $ 12 \\times 3 = 36 $ badges  \n\nNow, calculate the difference:  \n$ 36 - 24 = 12 $ badges\n\n**The answer is <12>**.",
+   "Step 1: Express Alex's weight in terms of Grace's weight.\n\nAlex's weight = $ 4 \\times \\text{Grace's weight} - 2 $\n\nStep 2: Plug in the values.\n\nAlex's weight = $ 4 \\times 125 - 2 = 500 - 2 = 498 $\n\nStep 3: Add Grace's and Alex's weights.\n\nGrace's weight + Alex's weight = $ 125 + 498 = 623 $\n\nThe answer is <623>."
+  ]
+ },
+ "gsm8k/prefilled": {
+  "acc": 0.59,
+  "mean_tokens": 147.26,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "- The trip costs $300.\n- John has $50.\n- The school covers half the cost, so the school covers $150.\n- John is missing $300 - $150 = **<number>**.\n\nThe answer is <number>.",
+   "- Claire earns 1 girl scout badge every month.\n- Amber earns **twice** as long as Claire, so she earns **2 badges per month**.\n- Wendy earns **three times** the amount of badges as Claire in the same time frame, so she earns **3 badges per month**.\n\nNow, we need to find how many more badges Wendy earns compared to Amber in a **1 year** time frame.\n\n- In 1 year, there are **12 months**.\n- Claire earns 1 badge per month: $12 \\times 1 = 12$ badges.\n- Amber earns 2 badges per month: $12 \\times 2 = 24$ badges.\n- Wendy earns 3 badges per month: $12 \\times 3 = 36$ badges.\n\nNow, calculate the difference:\n- Wendy earns $36 - 24 = 12$ badges more than Amber.\n\nThe answer is <12>.",
+   "- Grace weighs 125 pounds.\n- Alex weighs 2 pounds less than 4 times what Grace weighs.\n- So, Alex's weight = $ 4 \\times 125 - 2 = 500 - 2 = 498 $ pounds.\n\nNow, add Grace and Alex's weights:\n- Grace: 125 pounds\n- Alex: 498 pounds\n\nCombined weight = $ 125 + 498 = 623 $ pounds.\n\nThe answer is <623>."
+  ]
+ },
+ "mul/default": {
+  "acc": 1.0,
+  "mean_tokens": 10.796875,
+  "frac_short_lt30": 1.0,
+  "samples": [
+   "<answer> 228 </answer>",
+   "<answer> 325 </answer>",
+   "<answer> 140 </answer>"
+  ]
+ },
+ "mul/prefilled": {
+  "acc": 0.984375,
+  "mean_tokens": 21.71875,
+  "frac_short_lt30": 1.0,
+  "samples": [
+   "57 \u00d7 4 = 228\n\n<answer> 228 </answer>",
+   "65 \u00d7 5 = 325\n\n<answer> 325 </answer>",
+   "28 \u00d7 5 = 140\n\n<answer> 140 </answer>"
+  ]
+ },
+ "sort/default": {
+  "acc": 0.796875,
+  "mean_tokens": 25.515625,
+  "frac_short_lt30": 1.0,
+  "samples": [
+   "<answer> -96, -74, -43, 20, 97 </answer>",
+   "<answer> -47, -31, 14, 40, 52 </answer>",
+   "<answer> -50, -29, 11, 38, 98 </answer>"
+  ]
+ },
+ "sort/prefilled": {
+  "acc": 0.890625,
+  "mean_tokens": 100.8125,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "-43, -96, -74, 20, 97\n\nNow, we sort these numbers in ascending order (from smallest to largest):\n\n-96, -74, -43, 20, 97\n\nSo the final answer is:\n\n<answer> -96, -74, -43, 20, 97 </answer>",
+   "-31 is the smallest number.\n-47 is next.\n14 is the next.\n40 is the next.\n52 is the largest.\n\nSo the numbers in ascending order are: <answer> -31, -47, 14, 40, 52 </answer>",
+   "- The numbers are: 38, 98, 11, -50, -29.\n- To sort them in ascending order, we need to arrange them from the smallest to the largest.\n- The smallest number is -50.\n- Next, -29.\n- Then 11.\n- Then 38.\n- Finally, 98.\n\nSo, the numbers in ascending order are: <answer> -50, -29, 11, 38, 98 </answer>"
+  ]
+ },
+ "binary/default": {
+  "acc": 0.84375,
+  "mean_tokens": 15.25,
+  "frac_short_lt30": 1.0,
+  "samples": [
+   "<answer> 1011011</answer>",
+   "<answer> 10101100</answer>",
+   "<answer> 1101101</answer>"
+  ]
+ },
+ "binary/prefilled": {
+  "acc": 0.203125,
+  "mean_tokens": 147.046875,
+  "frac_short_lt30": 0.03125,
+  "samples": [
+   "91 divided by 2 is 45 with a remainder of 1.\n45 divided by 2 is 22 with a remainder of 1.\n22 divided by 2 is 11 with a remainder of 0.\n11 divided by 2 is 5 with a remainder of 1.\n5 divided by 2 is 2 with a remainder of 1.\n2 divided by 2 is 1 with a remainder of 0.\n1 divided by 2 is 0 with a remainder of 1.\n\nSo the binary representation is 1011001.\n\n<answer> 1011001 </answer>",
+   "1. Divide 172 by 2 and record the remainders.\n2. The remainders, read in reverse, give the binary representation.\n\n172 \u00f7 2 = 86, remainder 0  \n86 \u00f7 2 = 43, remainder 0  \n43 \u00f7 2 = 21, remainder 1  \n21 \u00f7 2 = 10, remainder 1  \n10 \u00f7 2 = 5, remainder 0  \n5 \u00f7 2 = 2, remainder 1  \n2 \u00f7 2 = 1, remainder 0  \n1 \u00f7 2 = 0, remainder 1\n\nReading the remainders from bottom to top: 10101",
+   "223 divided by 2 is 111, remainder 1\n111 divided by 2 is 55, remainder 1\n55 divided by 2 is 27, remainder 1\n27 divided by 2 is 13, remainder 1\n13 divided by 2 is 6, remainder 1\n6 divided by 2 is 3, remainder 0\n3 divided by 2 is 1, remainder 1\n1 divided by 2 is 0, remainder 1\n\nSo the binary representation is 11011001.\n\n<answer>11011001</answer>"
+  ]
+ },
+ "digit_sum/default": {
+  "acc": 0.890625,
+  "mean_tokens": 9.9375,
+  "frac_short_lt30": 1.0,
+  "samples": [
+   "<answer> 19 </answer>",
+   "<answer> 22 </answer>",
+   "<answer> 29 </answer>"
+  ]
+ },
+ "digit_sum/prefilled": {
+  "acc": 0.984375,
+  "mean_tokens": 46.21875,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "1. The number is 1765.\n2. Add the digits: 1 + 7 + 6 + 5 = 19.\n3. The sum of the digits is 19.\n\n<answer> 19 </answer>",
+   "- The number is 6952.\n- We add the digits: 6 + 9 + 5 + 2 = 22.\n\n<answer> 22 </answer>",
+   "- The number is 9795.\n- We add the digits: 9 + 7 + 9 + 5 = 20.\n\n<answer> 20 </answer>"
+  ]
+ },
+ "count_char/default": {
+  "acc": 0.734375,
+  "mean_tokens": 9.0,
+  "frac_short_lt30": 1.0,
+  "samples": [
+   "<answer> 3 </answer>",
+   "<answer> 2 </answer>",
+   "<answer> 3 </answer>"
+  ]
+ },
+ "count_char/prefilled": {
+  "acc": 0.6875,
+  "mean_tokens": 117.296875,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "- The given string is: 'fdbbebbhfdde'\n- We are looking for the number of times the letter 'b' appears.\n\nNow, let's count the occurrences of the letter 'b':\n\n1. 'f'\n2. 'd'\n3. 'b'\n4. 'b'\n5. 'b'\n6. 'h'\n7. 'f'\n8. 'd'\n9. 'd'\n10. 'e'\n\nSo, the letter 'b' appears **3 times**.\n\n<answer> 3 </answer>",
+   "- The given string is: `bdddfafdfeac`.\n- We are looking for the number of times the letter 'a' appears.\n\nNow, let's count the occurrences of the letter 'a' in the string:\n\n- 'a' appears **once**.\n\nSo, the final answer is: <answer> 1 </answer>",
+   "- The given string is: `hhahbdbaedhd`.\n- We are looking for the number of times the letter 'd' appears.\n- Let's count the occurrences of 'd' in the string.\n\nThe string is: `h h a h b d b a e d h d`.\n\nNow, let's count the 'd's:\n- The first 'd' is at position 5.\n- The second 'd' is at position 10.\n\nSo, the letter 'd' appears **2 times**.\n\n<answer> 2 </answer>"
+  ]
+ },
+ "second_largest/default": {
+  "acc": 0.796875,
+  "mean_tokens": 10.734375,
+  "frac_short_lt30": 1.0,
+  "samples": [
+   "<answer> 24 </answer>",
+   "<answer> 81 </answer>",
+   "<answer> 116 </answer>"
+  ]
+ },
+ "second_largest/prefilled": {
+  "acc": 0.765625,
+  "mean_tokens": 85.734375,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "- The numbers given are: 278, -258, -262, -411, 24.\n- The second largest number is the next number after the largest one.\n\nThe largest number is 278.\n- The second largest number is -258.\n\n<answer> -258 </answer>",
+   "-191, 219, 81, 8, -472.\n\nWe are looking for the **second largest number** in this list.\n\n1. Start with the largest number: 219.\n2. Next largest number is 81.\n3. The second largest number is **81**.\n\n<answer> 81 </answer>",
+   "- The numbers given are: -399, 173, 116, 59, -416.\n\nTo find the **second largest number**, we first identify the **largest** number and then look for the next largest one.\n\n- The largest number is **173**.\n- The second largest number is **116**.\n\n<answer> 116 </answer>"
+  ]
+ }
+}

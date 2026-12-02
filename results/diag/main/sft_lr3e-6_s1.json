@@ -1,0 +1,143 @@
+{
+ "version": 2,
+ "gsm8k/default": {
+  "acc": 0.04,
+  "mean_tokens": 10.76,
+  "frac_short_lt30": 0.93,
+  "samples": [
+   "The answer is <250>.'",
+   "The answer is 12.",
+   "The answer is 125."
+  ]
+ },
+ "gsm8k/prefilled": {
+  "acc": 0.48,
+  "mean_tokens": 111.48,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "1. The school is covering half the cost of the trip.\n2. The trip costs $300.\n3. Half of $300 is $150.\n4. John has $50.\n5. The answer is $150.\n\nThe answer is <150>",
+   "1. Claire earns 1 girl scout badge every month.\n2. Amber earns twice as long as Claire, so she earns 2 badges per month.\n3. Wendy earns three times the amount of badges as Claire in the same time frame, so she earns 3 badges per month.\n4. In a 1-year time frame, there are 12 months.\n5. Claire: 12 badges\n6. Amber: 24 badges\n7. Wendy: 36 badges\n8. The difference between Wendy and Amber is 36 - 24 = 12 badges.\n\nThe answer is <12>.",
+   "1. Grace's weight is 125 pounds.\n2. Alex's weight is 2 pounds less than 4 times Grace's weight.\n3. Calculate 4 times Grace's weight: 4 * 125 = 500.\n4. Subtract 2 from 500: 500 - 2 = 498.\n5. Add Grace's weight and Alex's weight: 125 + 498 = 623.\nThe answer is <623>."
+  ]
+ },
+ "mul/default": {
+  "acc": 0.921875,
+  "mean_tokens": 9.703125,
+  "frac_short_lt30": 1.0,
+  "samples": [
+   "<answer>228</answer>",
+   "<answer>325</answer>",
+   "<answer>140</answer>"
+  ]
+ },
+ "mul/prefilled": {
+  "acc": 0.90625,
+  "mean_tokens": 9.703125,
+  "frac_short_lt30": 1.0,
+  "samples": [
+   "<answer>228</answer>",
+   "<answer>325</answer>",
+   "<answer>140</answer>"
+  ]
+ },
+ "sort/default": {
+  "acc": 0.5,
+  "mean_tokens": 19.8125,
+  "frac_short_lt30": 1.0,
+  "samples": [
+   "<answer>-96,-74,-43,20,97</answer>",
+   "<answer>-47,-31,14,40,52</answer>",
+   "<answer>11,-50,-29,11,38,98</answer>"
+  ]
+ },
+ "sort/prefilled": {
+  "acc": 0.515625,
+  "mean_tokens": 19.8125,
+  "frac_short_lt30": 1.0,
+  "samples": [
+   "<answer>-96,-74,-43,20,97</answer>",
+   "<answer>-47,-31,14,40,52</answer>",
+   "<answer>11,-50,-29,11,38,98</answer>"
+  ]
+ },
+ "binary/default": {
+  "acc": 0.703125,
+  "mean_tokens": 14.21875,
+  "frac_short_lt30": 1.0,
+  "samples": [
+   "<answer>1011011</answer>",
+   "<answer>10101100</answer>",
+   "<answer>11010101</answer>"
+  ]
+ },
+ "binary/prefilled": {
+  "acc": 0.6875,
+  "mean_tokens": 14.21875,
+  "frac_short_lt30": 1.0,
+  "samples": [
+   "<answer>1011011</answer>",
+   "<answer>10101100</answer>",
+   "<answer>11010101</answer>"
+  ]
+ },
+ "digit_sum/default": {
+  "acc": 0.78125,
+  "mean_tokens": 8.9375,
+  "frac_short_lt30": 1.0,
+  "samples": [
+   "<answer>19</answer>",
+   "<answer>22</answer>",
+   "<answer>28</answer>"
+  ]
+ },
+ "digit_sum/prefilled": {
+  "acc": 0.65625,
+  "mean_tokens": 8.953125,
+  "frac_short_lt30": 1.0,
+  "samples": [
+   "<answer>13</answer>",
+   "<answer>22</answer>",
+   "<answer>21</answer>"
+  ]
+ },
+ "count_char/default": {
+  "acc": 0.8125,
+  "mean_tokens": 8.0,
+  "frac_short_lt30": 1.0,
+  "samples": [
+   "<answer>3</answer>",
+   "<answer>2</answer>",
+   "<answer>3</answer>"
+  ]
+ },
+ "count_char/prefilled": {
+  "acc": 0.8125,
+  "mean_tokens": 8.0,
+  "frac_short_lt30": 1.0,
+  "samples": [
+   "<answer>3</answer>",
+   "<answer>2</answer>",
+   "<answer>3</answer>"
+  ]
+ },
+ "second_largest/default": {
+  "acc": 0.890625,
+  "mean_tokens": 9.671875,
+  "frac_short_lt30": 1.0,
+  "samples": [
+   "<answer>24</answer>",
+   "<answer>8</answer>",
+   "<answer>116</answer>"
+  ]
+ },
+ "second_largest/prefilled": {
+  "acc": 0.90625,
+  "mean_tokens": 9.6875,
+  "frac_short_lt30": 1.0,
+  "samples": [
+   "<answer>24</answer>",
+   "<answer>8</answer>",
+   "<answer>116</answer>"
+  ]
+ }
+}

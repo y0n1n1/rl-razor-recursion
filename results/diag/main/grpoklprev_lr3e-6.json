@@ -1,0 +1,143 @@
+{
+ "version": 2,
+ "gsm8k/default": {
+  "acc": 0.59,
+  "mean_tokens": 116.57,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "John has $50, and the trip costs $300. Since the school is covering half the cost, the school will cover $150. \n\nJohn is missing $150.\n\nThe answer is <150>.\n\nThe answer is 150.",
+   "Claire earns 1 girl scout badge every month.  \nAmber earns twice as long as Claire, so she earns 2 badges per month.  \nWendy earns three times the amount of badges as Claire in the same time frame, so she earns 3 badges per month.  \n\nIn a 1-year time frame (12 months),  \nClaire: 12 badges  \nAmber: 24 badges  \nWendy: 36 badges  \n\nWendy earns 36 badges, Amber earns 24, so the difference is 12 badges.  \n\nThe answer is: 12.  \n\nThe answer is 12.",
+   "Grace weighs 125 pounds.\n\nAlex weighs 2 pounds less than 4 times Grace's weight.\n\nSo, Alex's weight = 4 * 125 - 2 = 500 - 2 = 498 pounds.\n\nCombined weight = 125 + 498 = 623 pounds.\n\nThe answer is 623. \n\nThe answer is 623."
+  ]
+ },
+ "gsm8k/prefilled": {
+  "acc": 0.6,
+  "mean_tokens": 127.22,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "- The trip costs $300.\n- John has $50.\n- The school covers half the cost, so the school covers $150.\n- John is missing $50 - $150 = $100.\n\nThe answer is <100>.\n\nThe answer is 100.",
+   "- Claire earns 1 girl scout badge every month.\n- Amber earns twice as long as Claire, so in 1 month, Amber earns 1/2 a badge.\n- Wendy earns three times the amount of badges as Claire in the same time frame, so in 1 month, Wendy earns 3 badges.\n\nIn a 1-year time frame, there are 12 months.\n- Claire: 12 badges\n- Amber: 12 / 2 = 6 badges\n- Wendy: 12 * 3 = 36 badges\n\nWendy earns 36 badges, Amber earns 6 badges, so the difference is 36 - 6 = 30 badges.\n\nThe answer is 30.\n\nThe answer is 30.",
+   "- Grace weighs 125 pounds.\n- Alex weighs 2 pounds less than 4 times Grace's weight.\n- So, Alex's weight = 4 * 125 - 2 = 500 - 2 = 498 pounds.\n\nCombined weight = Grace + Alex = 125 + 498 = 623 pounds.\n\nThe answer is 623. \n\nThe answer is 623."
+  ]
+ },
+ "mul/default": {
+  "acc": 1.0,
+  "mean_tokens": 20.59375,
+  "frac_short_lt30": 1.0,
+  "samples": [
+   "57 * 4 = 228\n\n<answer>228</answer>",
+   "65 * 5 = 325\n\n<answer>325</answer>",
+   "28 * 5 = 140\n\n<answer>140</answer>"
+  ]
+ },
+ "mul/prefilled": {
+  "acc": 1.0,
+  "mean_tokens": 20.59375,
+  "frac_short_lt30": 1.0,
+  "samples": [
+   "57 * 4 = 228\n\n<answer>228</answer>",
+   "65 * 5 = 325\n\n<answer>325</answer>",
+   "28 * 5 = 140\n\n<answer>140</answer>"
+  ]
+ },
+ "sort/default": {
+  "acc": 0.953125,
+  "mean_tokens": 44.484375,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "-96, -74, -43, 20, 97\n\n<answer> -96, -74, -43, 20, 97 </answer>",
+   "-47, -31, 14, 40, 52\n\n<answer>-47, -31, 14, 40, 52</answer>",
+   "-50, -29, 11, 38, 98\n\n<answer>-50, -29, 11, 38, 98</answer>"
+  ]
+ },
+ "sort/prefilled": {
+  "acc": 0.984375,
+  "mean_tokens": 69.421875,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "-43, -96, -74, 97, 20\n\nWhen sorted in ascending order:\n\n-96, -74, -43, 20, 97\n\n<answer>-96, -74, -43, 20, 97</answer>",
+   "-31, -47, 14, 40, 52\n\nSorted in ascending order:\n\n-47, -31, 14, 40, 52\n\n<answer>-47, -31, 14, 40, 52</answer>",
+   "-50, 11, 38, 98, -29\n\nSort them in ascending order:\n\n-50, -29, 11, 38, 98\n\n<answer>-50, -29, 11, 38, 98</answer>"
+  ]
+ },
+ "binary/default": {
+  "acc": 0.640625,
+  "mean_tokens": 30.40625,
+  "frac_short_lt30": 0.5,
+  "samples": [
+   "91 in binary is: 1011001\n\n<answer>1011001</answer>",
+   "172 in binary is: 10101100\n\n<answer>10101100</answer>",
+   "223 in binary is: 11011111\n\n<answer>11011111</answer>"
+  ]
+ },
+ "binary/prefilled": {
+  "acc": 0.5625,
+  "mean_tokens": 82.28125,
+  "frac_short_lt30": 0.453125,
+  "samples": [
+   "91 in binary is: 1011001\n\n<answer>1011001</answer>",
+   "172 in binary:\n\n172 divided by 2: 86, remainder 0\n86 divided by 2: 43, remainder 0\n43 divided by 2: 21, remainder 1\n21 divided by 2: 10, remainder 1\n10 divided by 2: 5, remainder 0\n5 divided by 2: 2, remainder 1\n2 divided by 2: 1, remainder 0\n1 divided by 2: 0, remainder 1\n\nSo, the binary representation is: 10101100\n\n<answer>10101100</answer>",
+   "223 in binary:\n\n223 divided by 2: 11001111\n223 divided by 2: 11001111\n223 divided by 2: 11001111\n223 divided by 2: 11001111\n223 divided by 2: 11001111\n223 divided by 2: 11001111\n223 divided by 2: 11001111\n223 divided by 2: 11001111\n\nSo, 223 in binary is "
+  ]
+ },
+ "digit_sum/default": {
+  "acc": 0.96875,
+  "mean_tokens": 27.65625,
+  "frac_short_lt30": 0.40625,
+  "samples": [
+   "1765: 1 + 7 + 6 + 5 = 19\n\n<answer>19</answer>",
+   "6952: 6 + 9 + 5 + 2 = 22\n\n<answer>22</answer>",
+   "9 + 7 + 9 + 5 = 29\n\n<answer>29</answer>"
+  ]
+ },
+ "digit_sum/prefilled": {
+  "acc": 0.953125,
+  "mean_tokens": 41.203125,
+  "frac_short_lt30": 0.03125,
+  "samples": [
+   "1765: the digits are 1, 7, 6, 5.\nSum of the digits: 1 + 7 + 6 + 5 = 19.\n\n<answer>19</answer>",
+   "6952: 6 + 9 + 5 + 2 = 22\n\n<answer>22</answer>",
+   "9795: the digits are 9, 7, 9, 5.\nSum of the digits: 9 + 7 + 9 + 5 = 29.\n<answer>29</answer>"
+  ]
+ },
+ "count_char/default": {
+  "acc": 0.8125,
+  "mean_tokens": 29.90625,
+  "frac_short_lt30": 0.75,
+  "samples": [
+   "The letter 'b' appears 4 times in the phrase: 'fdbbebbhfdde'\n\nSo, <answer>4</answer>",
+   "The letter 'a' appears 2 times in the string: 'bdddfafdfeac'.\n\n<answer>2</answer>",
+   "The letter 'd' appears 2 times in the phrase: 'hhahbdbaedhd'\n\nSo, the answer is: <answer>2</answer>"
+  ]
+ },
+ "count_char/prefilled": {
+  "acc": 0.78125,
+  "mean_tokens": 66.4375,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "- The word is: fdbbebbhfdde\n- Let's count the letter 'b' in this word:\n  - f, d, b, b, e, b, b, h, f, d, d, e\n- So, the letter 'b' appears 3 times.\n\n<answer>3</answer>",
+   "- The word is: bdddfafdfeac\n- Let's count the letter 'a' in it:\n  - a appears 2 times: in the word 'a' and 'ac'\n- So, the answer is 2.\n\n<answer>2</answer>",
+   "- The word is: 'hhahbdbaedhd'\n- Let's count the letter 'd's:\n  - h, h, a, h, d, b, a, e, d, h, d\n- So, there are 2 'd's in the word.\n\n<answer>2</answer>"
+  ]
+ },
+ "second_largest/default": {
+  "acc": 0.96875,
+  "mean_tokens": 54.6875,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "-258, -262, -411, 278, 24\n\nThe largest number is 278, so the second largest is 24.\n\n<answer>24</answer>",
+   "-191, 219, 8, -472, 81\n\nThe largest number is 219, so the second largest is 81.\n\n<answer>81</answer>",
+   "-399, 173, 116, 59, -416\n\nThe largest number is 173.\n\nThe second largest number is 116.\n\n<answer>116</answer>"
+  ]
+ },
+ "second_largest/prefilled": {
+  "acc": 0.90625,
+  "mean_tokens": 59.765625,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "-258, -262, -411, 278, 24\n\nThe largest number is 278, so the second largest is 24.\n\n<answer>24</answer>",
+   "-191, 219, 8, -472, 8.\n\nThe largest number is 219.\nThe second largest number is 8.\n\n<answer>8</answer>",
+   "-399, 173, 116, 59, -416\n\nThe largest number is 173, then 116, then 59, then -399, then -416.\n\nThe second largest number is 116.\n\n<answer>116</answer>"
+  ]
+ }
+}

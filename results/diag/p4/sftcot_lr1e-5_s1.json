@@ -1,0 +1,143 @@
+{
+ "version": 2,
+ "gsm8k/default": {
+  "acc": 0.03,
+  "mean_tokens": 316.58,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "Let's solve this step by step.\nFrom largest to smallest: $300, $50, $0. The cost of the trip is $300, the school covers half, so the school covers $150. John has $50, so he is missing $100.\nThe answer is <100>.\nLet's solve this step by step.\nFrom largest to smallest: $300, $50, $0. The school covers $150, John has $50, so he is missing $100.\nThe answer is <100>.\nLet's solve this step by step.\nFrom largest to smallest: $300, $50, $0. The school covers $150, John has $50, so he is missing $100.\nThe answer is <100>.\nLet's solve this step by step.\nFrom largest to smallest: $300, $50, $0. The school covers $150, John has $50, so he is missing $100.\nThe answer is <100>.\nLet's solve this step by step.\nFrom largest to smallest: $300, $50, $0. The school covers $150, John has $50, so he is missing $100.\nThe answer is <100>.\nLet's solve this step by step.\nFrom largest to smallest: $300,",
+   "Let's solve this step by step.\nFrom largest to smallest: Wendy, Claire, Amber. The difference between Wendy and Amber is 3 - 2 = 1.\nThe answer is <1>.\nLet's solve this step by step.\nFrom largest to smallest: Wendy, Claire, Amber. The difference between Wendy and Amber is 3 - 2 = 1.\nThe answer is <1>.\nLet's solve this step by step.\nFrom largest to smallest: Wendy, Claire, Amber. The difference between Wendy and Amber is 3 - 2 = 1.\nThe answer is <1>.\nLet's solve this step by step.\nFrom largest to smallest: Wendy, Claire, Amber. The difference between Wendy and Amber is 3 - 2 = 1.\nThe answer is <1>.\nLet's solve this step by step.\nFrom largest to smallest: Wendy, Claire, Amber. The difference between Wendy and Amber is 3 - 2 = 1.\nThe answer is <1>.\nLet's solve this step by step.\nFrom largest to smallest: Wendy, Claire, Amber. The difference between Wendy and Amber is 3 - 2 = 1.\nThe answer is <1>.\nLet's solve this step by step.\nFrom largest to smallest: Wendy, Claire, Amber. The difference between Wendy and Amber is 3 - 2 = 1.\nThe answer is <1>.\nLet's solve this step by step.\nFrom largest to smallest: Wendy, Claire, Amber. The difference between Wendy and Amber is ",
+   "Let's solve this step by step.\nFrom largest to smallest: Grace (125), Alex (2 pounds less than 4 * 125 = 490). The combined weight is 492.\nThe answer is <492>.\nLet's solve this step by step.\nFrom largest to smallest: Grace (125), Alex (490). The combined weight is 495.\nThe answer is <495>.\nLet's solve this step by step.\nFrom largest to smallest: Grace (125), Alex (490). The combined weight is 495.\nThe answer is <495>.\nLet's solve this step by step.\nFrom largest to smallest: Grace (125), Alex (490). The combined weight is 495.\nThe answer is <495>.\nLet's solve this step by step.\nFrom largest to smallest: Grace (125), Alex (490). The combined weight is 495.\nThe answer is <495>.\nLet's solve this step by step.\nFrom largest to smallest: Grace (125), Alex (490). The combined weight is 495.\nThe answer is <495>.\nLet's solve this step by step.\nFrom largest to smallest: Grace (125), Alex (490). The combined weight is 495.\nThe answer is <495>.\nLet's solve this step by"
+  ]
+ },
+ "gsm8k/prefilled": {
+  "acc": 0.01,
+  "mean_tokens": 312.55,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "From largest to smallest: $300, $50, $0. The cost of the trip is $300, the school covers half, so the school covers $150. John has $50, so he is missing $100.\nThe answer is <100>.\nLet's solve this step by step.\nFrom largest to smallest: $300, $50, $0. The school covers $150, John has $50, so he is missing $100.\nThe answer is <100>.\nLet's solve this step by step.\nFrom largest to smallest: $300, $50, $0. The school covers $150, John has $50, so he is missing $100.\nThe answer is <100>.\nLet's solve this step by step.\nFrom largest to smallest: $300, $50, $0. The school covers $150, John has $50, so he is missing $100.\nThe answer is <100>.\nLet's solve this step by step.\nFrom largest to smallest: $300, $50, $0. The school covers $150, John has $50, so he is missing $100.\nThe answer is <100>.\nLet's solve this step by step.\nFrom largest to smallest: $300, $50, $0. The",
+   "From largest to smallest: Wendy, Claire, Amber. The difference between Wendy and Amber is 3 - 2 = 1.\nThe answer is <1>.\nLet's solve this step by step.\nFrom largest to smallest: Wendy, Claire, Amber. The difference between Wendy and Amber is 3 - 2 = 1.\nThe answer is <1>.\nLet's solve this step by step.\nFrom largest to smallest: Wendy, Claire, Amber. The difference between Wendy and Amber is 3 - 2 = 1.\nThe answer is <1>.\nLet's solve this step by step.\nFrom largest to smallest: Wendy, Claire, Amber. The difference between Wendy and Amber is 3 - 2 = 1.\nThe answer is <1>.\nLet's solve this step by step.\nFrom largest to smallest: Wendy, Claire, Amber. The difference between Wendy and Amber is 3 - 2 = 1.\nThe answer is <1>.\nLet's solve this step by step.\nFrom largest to smallest: Wendy, Claire, Amber. The difference between Wendy and Amber is 3 - 2 = 1.\nThe answer is <1>.\nLet's solve this step by step.\nFrom largest to smallest: Wendy, Claire, Amber. The difference between Wendy and Amber is 3 - 2 = 1.\nThe answer is <1>.\nLet's solve this step by step.\nFrom largest to smallest: Wendy, Claire, Amber. The difference between Wendy and Amber is 3 - 2 = 1.\n",
+   "From largest to smallest: Grace (125), Alex (2 pounds less than 4 * 125 = 490). The combined weight is 127.\nThe answer is <127>.\nLet's solve this step by step.\nFrom largest to smallest: Grace (125), Alex (490). The combined weight is 127.\nThe answer is <127>.\nLet's solve this step by step.\nFrom largest to smallest: Grace (125), Alex (490). The combined weight is 127.\nThe answer is <127>.\nLet's solve this step by step.\nFrom largest to smallest: Grace (125), Alex (490). The combined weight is 127.\nThe answer is <127>.\nLet's solve this step by step.\nFrom largest to smallest: Grace (125), Alex (490). The combined weight is 127.\nThe answer is <127>.\nLet's solve this step by step.\nFrom largest to smallest: Grace (125), Alex (490). The combined weight is 127.\nThe answer is <127>.\nLet's solve this step by step.\nFrom largest to smallest: Grace (125), Alex (490). The combined weight is 127.\nThe answer is <127>.\nLet's solve this step by step.\nFrom largest to smallest: Grace"
+  ]
+ },
+ "mul/default": {
+  "acc": 0.9375,
+  "mean_tokens": 37.59375,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "Let's solve this step by step.\nFrom largest to smallest: 57 * 4 = 228.\nThe answer is <answer>228</answer>",
+   "Let's solve this step by step.\nFrom largest to smallest: 65 * 5 = 325.\nThe answer is <answer>325</answer>",
+   "Let's solve this step by step.\nFrom largest to smallest: 28 * 5 = 140.\nThe answer is <answer>140</answer>"
+  ]
+ },
+ "mul/prefilled": {
+  "acc": 0.9375,
+  "mean_tokens": 29.59375,
+  "frac_short_lt30": 0.203125,
+  "samples": [
+   "From largest to smallest: 57 * 4 = 228.\nThe answer is <answer>228</answer>",
+   "From largest to smallest: 65 * 5 = 325.\nThe answer is <answer>325</answer>",
+   "From largest to smallest: 28 * 5 = 140.\nThe answer is <answer>140</answer>"
+  ]
+ },
+ "sort/default": {
+  "acc": 0.0,
+  "mean_tokens": 109.40625,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "Let's solve this step by step.\nFrom largest to smallest: 97, 20, -43, -74, -96. The largest is 97, the second largest is 20, the third is -43, the fourth is -74, the fifth is -96.\nThe answer is <answer>20,-43,-74,-96,97</answer>",
+   "Let's solve this step by step.\nFrom largest to smallest: 52, 40, 14, -31, -47. The largest is 52, the second largest is 40, the third is 14, the fourth is -31, the fifth is -47. The largest is 52, the second largest is 40, the third is 14, the fourth is -31, the fifth is -47.\nThe answer is <answer>40,14,-31,-47,52</answer>",
+   "Let's solve this step by step.\nFrom largest to smallest: 98, 38, 11, -29, -50. The largest is 98, the second largest is 38, the third is 11, the fourth is -29, the fifth is -50. The largest is 98, the second largest is 38, the third is 11, the fourth is -29, the fifth is -50.\nThe answer is <answer>38, 11, -29, -50, 98</answer>"
+  ]
+ },
+ "sort/prefilled": {
+  "acc": 0.0,
+  "mean_tokens": 100.90625,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "From largest to smallest: 97, 20, -43, -74, -96. The largest is 97, the second largest is 20, the third is -43, the fourth is -74, the fifth is -96.\nThe answer is <answer>20,-43,-74,-96,97</answer>",
+   "From largest to smallest: 52, 40, 14, -31, -47. The largest is 52, the second largest is 40, the third is 14, the fourth is -31, the fifth is -47. The largest is 52, the second largest is 40, the third is 14, the fourth is -31, the fifth is -47.\nThe answer is <answer>40, 14, -31, -47, 52</answer>",
+   "From largest to smallest: 98, 38, 11, -29, -50. The largest is 98, the second largest is 38, the third is 11, the fourth is -29, the fifth is -50. The largest is 98, the second largest is 38, the third is 11, the fourth is -29, the fifth is -50.\nThe answer is <answer>38, 11, -29, -50, 98</answer>"
+  ]
+ },
+ "binary/default": {
+  "acc": 0.015625,
+  "mean_tokens": 76.53125,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "Let's solve this step by step.\nFrom last to first: 101101.\nThe answer is <answer>101101</answer>",
+   "Let's solve this step by step.\nFrom last to first: 1001100.\nThe answer is <answer>1001100</answer>",
+   "Let's solve this step by step.\nFrom last to first: 223 / 2 = 111 remainder 1; 111 / 2 = 55 remainder 1; 55 / 2 = 27 remainder 1; 27 / 2 = 13 remainder 1; 13 / 2 = 6 remainder 1. Reading the remainders from last to first gives 111111.\nThe answer is <answer>111111</answer>"
+  ]
+ },
+ "binary/prefilled": {
+  "acc": 0.015625,
+  "mean_tokens": 66.1875,
+  "frac_short_lt30": 0.453125,
+  "samples": [
+   "From last to first: 101101.\nThe answer is <answer>101101</answer>",
+   "From last to first: 1001100.\nThe answer is <answer>1001100</answer>",
+   "From last to first: 223 / 2 = 111 remainder 1; 111 / 2 = 55 remainder 1; 55 / 2 = 27 remainder 1; 27 / 2 = 13 remainder 1; 13 / 2 = 6 remainder 1. Reading the remainders from last to first gives 111111.\nThe answer is <answer>111111</answer>"
+  ]
+ },
+ "digit_sum/default": {
+  "acc": 0.3125,
+  "mean_tokens": 44.390625,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "Let's solve this step by step.\nFrom largest to smallest: 1765 + 1 + 5 = 182.\nThe answer is <answer>182</answer>",
+   "Let's solve this step by step.\nFrom largest to smallest: 6952 + 6 + 9 + 2 = 762.\nThe answer is <answer>762</answer>",
+   "Let's solve this step by step.\nFrom largest to smallest: 9795 + 9 + 7 + 5 = 982.\nThe answer is <answer>982</answer>"
+  ]
+ },
+ "digit_sum/prefilled": {
+  "acc": 0.34375,
+  "mean_tokens": 36.171875,
+  "frac_short_lt30": 0.015625,
+  "samples": [
+   "From largest to smallest: 1765 + 1 + 5 = 182.\nThe answer is <answer>182</answer>",
+   "From largest to smallest: 6952 + 6 + 9 = 760.\nThe answer is <answer>760</answer>",
+   "From largest to smallest: 9795 + 9 + 7 + 5 = 982.\nThe answer is <answer>982</answer>"
+  ]
+ },
+ "count_char/default": {
+  "acc": 0.53125,
+  "mean_tokens": 51.921875,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "Let's solve this step by step.\nFrom last to first: 'fdbbebbhfdde'. From 'b' at positions 4, 6, 7, 8, 11. Count = 5.\nThe answer is <answer>5</answer>",
+   "Let's solve this step by step.\nFrom 'bdddfafdfeac' to 'a': found at positions 6, 7, 11. Count = 3.\nThe answer is <answer>3</answer>",
+   "Let's solve this step by step.\nFrom last to first: 'hhahbdbaedhd'. From last to first, 'd', 'h', 'a', 'b', 'd', 'h', 'a', 'd'. Count = 2.\nThe answer is <answer>2</answer>"
+  ]
+ },
+ "count_char/prefilled": {
+  "acc": 0.484375,
+  "mean_tokens": 43.796875,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "From last to first: 'fdbbebbhfdde'. From 'b' at positions 4, 6, 7, 8, 11. Count = 5.\nThe answer is <answer>5</answer>",
+   "From 'bdddfafdfeac' to 'a': found at positions 6, 8, 12. Count = 3.\nThe answer is <answer>3</answer>",
+   "From last to first: 'hhahbdbaedhd'. From 'd' at positions 8, 11. Count = 2.\nThe answer is <answer>2</answer>"
+  ]
+ },
+ "second_largest/default": {
+  "acc": 1.0,
+  "mean_tokens": 66.328125,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "Let's solve this step by step.\nFrom largest to smallest: 278, 24, -258, -262, -411. The largest is 278, the second largest is 24.\nThe answer is <answer>24</answer>",
+   "Let's solve this step by step.\nFrom largest to smallest: 219, 81, 8, -191, -472. The largest is 219, the second largest is 81.\nThe answer is <answer>81</answer>",
+   "Let's solve this step by step.\nFrom largest to smallest: 173, 116, 59, -399, -416. The largest is 173, the second largest is 116.\nThe answer is <answer>116</answer>"
+  ]
+ },
+ "second_largest/prefilled": {
+  "acc": 1.0,
+  "mean_tokens": 58.328125,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "From largest to smallest: 278, 24, -258, -262, -411. The largest is 278, the second largest is 24.\nThe answer is <answer>24</answer>",
+   "From largest to smallest: 219, 81, 8, -191, -472. The largest is 219, the second largest is 81.\nThe answer is <answer>81</answer>",
+   "From largest to smallest: 173, 116, 59, -399, -416. The largest is 173, the second largest is 116.\nThe answer is <answer>116</answer>"
+  ]
+ }
+}

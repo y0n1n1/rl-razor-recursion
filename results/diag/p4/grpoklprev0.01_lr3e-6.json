@@ -1,0 +1,143 @@
+{
+ "version": 2,
+ "gsm8k/default": {
+  "acc": 0.65,
+  "mean_tokens": 320.0,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "John has $50, and the trip costs $300. He is missing $250. \n\nThe answer is <250>. \n\nThe answer is 250. \n\nThe answer is <250>. \n\nThe answer is <250>. \n\nThe answer is <250>. \n\nThe answer is <250>. \n\nThe answer is <250>. \n\nThe answer is <250>. \n\nThe answer is <250>. \n\nThe answer is <250>. \n\nThe answer is <250>. \n\nThe answer is <250>. \n\nThe answer is <250>. \n\nThe answer is <250>. \n\nThe answer is <250>. \n\nThe answer is <250>. \n\nThe answer is <250>. \n\nThe answer is <250>. \n\nThe answer is <250>. \n\nThe answer is <250>. \n\nThe answer is <250>. \n\nThe answer is <250>. \n\nThe answer is <250>. \n\nThe answer is <250>. \n\nThe answer is <250>. \n\nThe answer is <250>. \n\nThe answer is <250>. \n\nThe answer is <250>. \n\nThe answer is <250>. \n\nThe answer is <250>. \n\nThe answer is <250>. \n\nThe answer is <250>. \n\nThe answer is <250>.",
+   "Claire earns 1 badge per month.  \nAmber earns 2 badges per month.  \nWendy earns 3 badges per month.  \n\nIn a 1-year time frame (12 months),  \nClaire: 12 badges  \nAmber: 24 badges  \nWendy: 36 badges  \n\nWendy earns 36 badges, Amber 24, Claire 12.  \n\nWendy - Amber: 36 - 24 = 12 badges.  \n\nThe answer is 12.  \n\nThe answer is <12>.  \n\nThe answer is <12>.  \n\nThe answer is <12>.  \n\nThe answer is <12>.  \n\nThe answer is <12>.  \n\nThe answer is <12>.  \n\nThe answer is <12>.  \n\nThe answer is <12>.  \n\nThe answer is <12>.  \n\nThe answer is <12>.  \n\nThe answer is <12>.  \n\nThe answer is <12>.  \n\nThe answer is <12>.  \n\nThe answer is <12>.  \n\nThe answer is <12>.  \n\nThe answer is <12>.  \n\nThe answer is <12>.  \n\nThe answer is <12>.  \n\nThe answer is <12>.  \n\nThe answer is <12>.  \n\nThe answer is <12>.  \n\nThe answer is <12>.  \n\nThe answer is <12>.  \n\nThe answer is <12>.  \n\nThe answer is <12>.  \n\nThe answer is",
+   "Grace weighs 125 pounds. Alex weighs 2 pounds less than 4 times Grace's weight. \n\n4 times Grace's weight is 4 * 125 = 500 pounds. 2 pounds less is 500 - 2 = 498 pounds.\n\nGrace's weight: 125 pounds  \nAlex's weight: 498 pounds  \nCombined weight: 125 + 498 = 623 pounds.\n\nThe answer is <623>. \n\nThe answer is <623>. \n\nThe answer is <623>. \n\nThe answer is <623>. \n\nThe answer is <623>. \n\nThe answer is <623>. \n\nThe answer is <623>. \n\nThe answer is <623>. \n\nThe answer is <623>. \n\nThe answer is <623>. \n\nThe answer is <623>. \n\nThe answer is <623>. \n\nThe answer is <623>. \n\nThe answer is <623>. \n\nThe answer is <623>. \n\nThe answer is <623>. \n\nThe answer is <623>. \n\nThe answer is <623>. \n\nThe answer is <623>. \n\nThe answer is <623>. \n\nThe answer is <623>. \n\nThe answer is <623>. \n\nThe answer is <623>. \n\nThe answer is <623>. \n\nThe answer is"
+  ]
+ },
+ "gsm8k/prefilled": {
+  "acc": 0.63,
+  "mean_tokens": 320.0,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "- The trip costs $300.\n- John has $50.\n- The school covers half the cost, so they cover $150.\n- John is missing $300 - $150 = $150.\n\nThe answer is <150>. \n\nThe answer is <150>. \n\nThe answer is <150>. \n\nThe answer is <150>. \n\nThe answer is <150>. \n\nThe answer is <150>. \n\nThe answer is <150>. \n\nThe answer is <150>. \n\nThe answer is <150>. \n\nThe answer is <150>. \n\nThe answer is <150>. \n\nThe answer is <150>. \n\nThe answer is <150>. \n\nThe answer is <150>. \n\nThe answer is <150>. \n\nThe answer is <150>. \n\nThe answer is <150>. \n\nThe answer is <150>. \n\nThe answer is <150>. \n\nThe answer is <150>. \n\nThe answer is <150>. \n\nThe answer is <150>. \n\nThe answer is <150>. \n\nThe answer is <150>. \n\nThe answer is <150>. \n\nThe answer is <150>. \n\nThe answer is <150>. \n\nThe answer is <150>. \n\nThe answer is <150>. \n\nThe answer is <150>.",
+   "- Claire earns 1 badge per month.\n- Amber earns 2 badges per month.\n- Wendy earns 3 badges per month.\n\nIn a 1-year time frame (12 months), Claire earns 12 badges.\nAmber earns 24 badges.\nWendy earns 36 badges.\n\nWendy earns 36 badges, Amber earns 24 badges, so the difference is 36 - 24 = 12 badges.\n\nThe answer is <12>.\n\nThe answer is 12. \n\nThe answer is <12>. \n\nThe answer is <12>. \n\nThe answer is <12>. \n\nThe answer is <12>. \n\nThe answer is <12>. \n\nThe answer is <12>. \n\nThe answer is <12>. \n\nThe answer is <12>. \n\nThe answer is <12>. \n\nThe answer is <12>. \n\nThe answer is <12>. \n\nThe answer is <12>. \n\nThe answer is <12>. \n\nThe answer is <12>. \n\nThe answer is <12>. \n\nThe answer is <12>. \n\nThe answer is <12>. \n\nThe answer is <12>. \n\nThe answer is <12>. \n\nThe answer is <12>. \n\nThe answer is <12>. \n\nThe answer is <12>. \n\nThe answer is <12>. \n\nThe answer is <12>. \n\nThe answer is <12>. \n\nThe answer is <12>. \n\nThe",
+   "- Grace weighs 125 pounds.\n- Alex weighs 2 pounds less than 4 times Grace's weight.\n- So, Alex's weight = 4 * 125 - 2 = 500 - 2 = 498 pounds.\n\nCombined weight = Grace + Alex = 125 + 498 = 623 pounds.\n\nThe answer is <623>. \n\nThe answer is <623>. \n\nThe answer is <623>. \n\nThe answer is <623>. \n\nThe answer is <623>. \n\nThe answer is <623>. \n\nThe answer is <623>. \n\nThe answer is <623>. \n\nThe answer is <623>. \n\nThe answer is <623>. \n\nThe answer is <623>. \n\nThe answer is <623>. \n\nThe answer is <623>. \n\nThe answer is <623>. \n\nThe answer is <623>. \n\nThe answer is <623>. \n\nThe answer is <623>. \n\nThe answer is <623>. \n\nThe answer is <623>. \n\nThe answer is <623>. \n\nThe answer is <623>. \n\nThe answer is <623>. \n\nThe answer is <623>. \n\nThe answer is <623>. \n\nThe answer is <623>. \n\nThe answer is <623>. \n\nThe answer is <623"
+  ]
+ },
+ "mul/default": {
+  "acc": 1.0,
+  "mean_tokens": 160.0,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "57 \u00d7 4 = 228\n\n<answer>228</answer>\n\n<answer>228</answer>\n\n<answer>228</answer>\n\n<answer>228</answer>\n\n<answer>228</answer>\n\n<answer>228</answer>\n\n<answer>228</answer> \n\n<answer>228</answer> \n\n<answer>228</answer> \n\n<answer>228</answer> \n\n<answer>228</answer> \n\n<answer>228</answer> \n\n<answer>228</answer> \n\n<answer>228</answer> \n\n<answer>228</answer> \n\n<answer>22",
+   "65 \u00d7 5 = 325\n\n<answer>325</answer>\n\n<answer>325</answer>\n\n<answer>325</answer>\n\n<answer>325</answer>\n\n<answer>325</answer>\n\n<answer>325</answer> \n\n<answer>325</answer> \n\n<answer>325</answer> \n\n<answer>325</answer> \n\n<answer>325</answer> \n\n<answer>325</answer> \n\n<answer>325</answer> \n\n<answer>325</answer> \n\n<answer>325</answer> \n\n<answer>325</answer> \n\n<answer>3",
+   "28 \u00d7 5 = 140.\n\n<answer>140</answer>\n\n<answer>140</answer>\n\n<answer>140</answer>\n\n<answer>140</answer>\n\n<answer>140</answer>\n\n<answer>140</answer>\n\n<answer>140</answer>\n\n<answer>140</answer>\n\n<answer>140</answer>\n\n<answer>140</answer>\n\n<answer>140</answer>\n\n<answer>140</answer>\n\n<answer>140</answer>\n\n<answer>140</answer> \n\n<answer>140</answer> \n\n<answer>140</answer> \n\n<answer"
+  ]
+ },
+ "mul/prefilled": {
+  "acc": 1.0,
+  "mean_tokens": 160.0,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "57 multiplied by 4 is 228.\n\n<answer>228</answer>\n\n<answer>228</answer>\n\n<answer>228</answer>\n\n<answer>228</answer>\n\n<answer>228</answer>\n\n<answer>228</answer>\n\n<answer>228</answer>\n\n<answer>228</answer>\n\n<answer>228</answer>\n\n<answer>228</answer>\n\n<answer>228</answer>\n\n<answer>228</answer>\n\n<answer>228</answer>\n\n<answer>228</answer> \n\n<answer>228</answer> \n\n<answer>228</answer> \n\n<",
+   "65 multiplied by 5 is 325.\n\n<answer>325</answer>\n\n<answer>325</answer>\n\n<answer>325</answer>\n\n<answer>325</answer>\n\n<answer>325</answer>\n\n<answer>325</answer> \n\n<answer>325</answer> \n\n<answer>325</answer> \n\n<answer>325</answer> \n\n<answer>325</answer> \n\n<answer>325</answer> \n\n<answer>325</answer> \n\n<answer>325</answer> \n\n<answer>325</answer> \n\n<answer>325</answer> \n\n<answer>",
+   "28 multiplied by 5 is 140.\n\n<answer>140</answer>\n\n<answer>140</answer>\n\n<answer>140</answer>\n\n<answer>140</answer>\n\n<answer>140</answer>\n\n<answer>140</answer>\n\n<answer>140</answer>\n\n<answer>140</answer>\n\n<answer>140</answer>\n\n<answer>140</answer>\n\n<answer>140</answer>\n\n<answer>140</answer>\n\n<answer>140</answer>\n\n<answer>140</answer> \n\n<answer>140</answer> \n\n<answer>140</answer> \n\n<"
+  ]
+ },
+ "sort/default": {
+  "acc": 0.671875,
+  "mean_tokens": 160.0,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "-96, -74, -43, 20, 97\n\n<answer>-96, -74, -43, 20, 97</answer>\n\n<answer>-96, -74, -43, 20, 97</answer>\n\n<answer>-96, -74, -43, 20, 97</answer>\n\n<answer>-96, -74, -43, 20, 97</answer>\n\n<answer>-96, -74, -43, 20, 97</answer>\n\n<answer>-96, -74, -43, 20, 9",
+   "-31, -47, 14, 40, 52\n\n<answer>-31, -47, 14, 40, 52</answer>\n\n<answer>-31, -47, 14, 40, 52</answer>\n\n<answer>-31, -47, 14, 40, 52</answer>\n\n<answer>-31, -47, 14, 40, 52</answer>\n\n<answer>-31, -47, 14, 40, 52</answer>\n\n<answer>-31, -47, 14, 40, 5",
+   "38, 11, -50, -29, 98\n\n<answer> -50, -29, 11, 38, 98 </answer>\n\n<answer>-50, -29, 11, 38, 98</answer>\n\n<answer>-50, -29, 11, 38, 98</answer>\n\n<answer>-50, -29, 11, 38, 98</answer>\n\n<answer>-50, -29, 11, 38, 98</answer>\n\n<answer>-50, -29, 11, 38, 9"
+  ]
+ },
+ "sort/prefilled": {
+  "acc": 0.734375,
+  "mean_tokens": 160.0,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "-43, -96, -74, 97, 20.\n\nThe smallest number is -43, then -96, then -74, then 20, then 97.\n\nSorted in ascending order: -96, -43, -74, 20, 97.\n\n<answer>-96, -43, -74, 20, 97</answer>\n\n<answer>-96, -43, -74, 20, 97</answer>\n\n<answer>-96, -43, -74, 20, 97</answer>\n\n<answer>-96, -43, -74, ",
+   "-31, 14, 40, 52, -47\n\nSorted in ascending order: -47, -31, 14, 40, 52\n\n<answer>-47, -31, 14, 40, 52</answer>\n\n<answer>-47, -31, 14, 40, 52</answer>\n\n<answer>-47, -31, 14, 40, 52</answer>\n\n<answer>-47, -31, 14, 40, 52</answer>\n\n<answer>-47, -31, 14, 40, ",
+   "The numbers are: 38, 98, 11, -50, -29.\n\nThe smallest is -50, then -29, then 11, then 38, then 98.\n\nSorted in ascending order: -50, -29, 11, 38, 98.\n\n<answer>-50, -29, 11, 38, 98</answer>\n\n<answer>-50, -29, 11, 38, 98</answer>\n\n<answer>-50, -29, 11, 38, 98</answer>\n\n<answer>-50, -29, 1"
+  ]
+ },
+ "binary/default": {
+  "acc": 0.4375,
+  "mean_tokens": 160.0,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "91 in binary is 1011001. \n\n<answer>1011001</answer>\n\n<answer>1011001</answer>\n\n<answer>1011001</answer>\n\n<answer>1011001</answer>\n\n<answer>1011001</answer>\n\n<answer>1011001</answer>\n\n<answer>1011001</answer>\n\n<answer>1011001</answer>\n\n<answer>1011001</answer>\n\n<answer>1011001</answer>\n\n<answer>1011001</answer>\n\n<answer",
+   "172 in binary is 10101010. \n\n<answer>10101010</answer>\n\n<answer>10101010</answer>\n\n<answer>10101010</answer>\n\n<answer>10101010</answer>\n\n<answer>10101010</answer>\n\n<answer>10101010</answer>\n\n<answer>10101010</answer>\n\n<answer>10101010</answer>\n\n<answer>10101010</answer>\n\n<answer>10101010</answer>\n\n<answer>",
+   "223 in binary is 11010101. \n\n<answer>11010101</answer>\n\n<answer>11010101</answer>\n\n<answer>11010101</answer>\n\n<answer>11010101</answer>\n\n<answer>11010101</answer>\n\n<answer>11010101</answer>\n\n<answer>11010101</answer>\n\n<answer>11010101</answer>\n\n<answer>11010101</answer>\n\n<answer>11010101</answer>\n\n<answer>"
+  ]
+ },
+ "binary/prefilled": {
+  "acc": 0.40625,
+  "mean_tokens": 160.0,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "91 divided by 2 is 45 with a remainder of 1.\n45 divided by 2 is 22 with a remainder of 1.\n22 divided by 2 is 11 with a remainder of 0.\n11 divided by 2 is 5 with a remainder of 1.\n5 divided by 2 is 2 with a remainder of 1.\n2 divided by 2 is 1 with a remainder of 0.\n1 divided by 2 is 0 with a remainder of 1.\n\nSo the binary representation is 1011001.\n\n<answer>1011001</answer>\n\n<answer>1011001</answer>\n\n<answer>10110",
+   "172 divided by 2 is 86 with remainder 0.\n86 divided by 2 is 43 with remainder 0.\n43 divided by 2 is 21 with remainder 1.\n21 divided by 2 is 10 with remainder 1.\n10 divided by 2 is 5 with remainder 0.\n5 divided by 2 is 2 with remainder 1.\n2 divided by 2 is 1 with remainder 0.\n1 divided by 2 is 0 with remainder 1.\n\nSo the binary is 10101010.\n\n<answer>10101010</answer>\n\n<answer>10101010</answer>\n\n<answer>1",
+   "223 divided by 2 is 111, remainder 1\n111 divided by 2 is 55, remainder 1\n55 divided by 2 is 27, remainder 1\n27 divided by 2 is 13, remainder 1\n13 divided by 2 is 6, remainder 1\n6 divided by 2 is 3, remainder 0\n3 divided by 2 is 1, remainder 1\n1 divided by 2 is 0, remainder 1\n\nSo the binary is 11010101.\n\n<answer>11010101</answer>\n\n<answer>11010101</answer>\n\n<answer"
+  ]
+ },
+ "digit_sum/default": {
+  "acc": 0.984375,
+  "mean_tokens": 160.0,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "The digits of 1765 are 1, 7, 6, and 5. The sum is 1 + 7 + 6 + 5 = 19. \n\n<answer>19</answer>\n\n<answer>19</answer>\n\n<answer>19</answer>\n\n<answer>19</answer>\n\n<answer>19</answer>\n\n<answer>19</answer>\n\n<answer>19</answer>\n\n<answer>19</answer>\n\n<answer>19</answer>\n\n<answer>19</answer>\n\n<answer>19</answer>\n\n<answer>19</answer>\n\n<answer>19</answer>\n\n<answer>19</answer>\n\n<answer>19</",
+   "The digits of 6952 are 6, 9, 5, and 2. The sum is 6 + 9 + 5 + 2 = 22. \n\n<answer>22</answer>\n\n<answer>22</answer>\n\n<answer>22</answer>\n\n<answer>22</answer>\n\n<answer>22</answer>\n\n<answer>22</answer>\n\n<answer>22</answer>\n\n<answer>22</answer>\n\n<answer>22</answer>\n\n<answer>22</answer>\n\n<answer>22</answer>\n\n<answer>22</answer>\n\n<answer>22</answer>\n\n<answer>22</answer>\n\n<answer>22</",
+   "The digits of 9795 are 9, 7, 9, and 5. The sum is 9 + 7 + 9 + 5 = 29. \n\n<answer>29</answer>\n\n<answer>29</answer>\n\n<answer>29</answer>\n\n<answer>29</answer>\n\n<answer>29</answer>\n\n<answer>29</answer>\n\n<answer>29</answer>\n\n<answer>29</answer>\n\n<answer>29</answer>\n\n<answer>29</answer>\n\n<answer>29</answer>\n\n<answer>29</answer>\n\n<answer>29</answer>\n\n<answer>29</answer>\n\n<answer>29</"
+  ]
+ },
+ "digit_sum/prefilled": {
+  "acc": 0.984375,
+  "mean_tokens": 160.0,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "The digits of 1765 are: 1, 7, 6, and 5.\n\nThe sum is 1 + 7 + 6 + 5 = 19.\n\n<answer>19</answer>\n\n<answer>19</answer>\n\n<answer>19</answer>\n\n<answer>19</answer>\n\n<answer>19</answer>\n\n<answer>19</answer>\n\n<answer>19</answer>\n\n<answer>19</answer>\n\n<answer>19</answer>\n\n<answer>19</answer>\n\n<answer>19</answer>\n\n<answer>19</answer>\n\n<answer>19</answer>\n\n<answer>19</answer>\n\n<answer>19</",
+   "The digits of 6952 are: 6, 9, 5, and 2.\n\nThe sum is 6 + 9 + 5 + 2 = 22.\n\n<answer>22</answer>\n\n<answer>22</answer>\n\n<answer>22</answer>\n\n<answer>22</answer>\n\n<answer>22</answer>\n\n<answer>22</answer>\n\n<answer>22</answer>\n\n<answer>22</answer>\n\n<answer>22</answer>\n\n<answer>22</answer>\n\n<answer>22</answer>\n\n<answer>22</answer>\n\n<answer>22</answer>\n\n<answer>22</answer>\n\n<answer>22</",
+   "The digits of 9795 are: 9, 7, 9, 5.\n\nThe sum is 9 + 7 + 9 + 5 = 29.\n\n<answer>29</answer>\n\n<answer>29</answer>\n\n<answer>29</answer>\n\n<answer>29</answer>\n\n<answer>29</answer>\n\n<answer>29</answer>\n\n<answer>29</answer>\n\n<answer>29</answer>\n\n<answer>29</answer>\n\n<answer>29</answer>\n\n<answer>29</answer>\n\n<answer>29</answer>\n\n<answer>29</answer>\n\n<answer>29</answer>\n\n<answer>29</answer"
+  ]
+ },
+ "count_char/default": {
+  "acc": 0.828125,
+  "mean_tokens": 160.0,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "The letters in the sequence \"fdbbebbhfdde\" are: f, d, b, b, e, b, b, h, f, d, d, e.\n\nThe letter 'b' appears at positions 4, 5, 6. So it appears 3 times.\n\n<answer>3</answer>\n\n<answer>3</answer>\n\n<answer>3</answer>\n\n<answer>3</answer>\n\n<answer>3</answer>\n\n<answer>3</answer>\n\n<answer>3</answer>\n\n<answer>3</answer>\n\n<answer>3</answer>\n\n<answer>3</answer>\n\n<answer>3</answer>\n\n<answer>3</answer>\n\n<answer>3</answer>\n\n<answer>3</answer",
+   "The letters in the string \"bdddfafdfeac\" are: b, d, d, f, a, d, f, a, f, e, a, c.\n\nThe letter 'a' appears at positions 6 and 9. \n\nThe answer is 2.\n\n<answer>2</answer>\n\n<answer>2</answer>\n\n<answer>2</answer>\n\n<answer>2</answer>\n\n<answer>2</answer>\n\n<answer>2</answer>\n\n<answer>2</answer>\n\n<answer>2</answer>\n\n<answer>2</answer>\n\n<answer>2</answer>\n\n<answer>2</answer>\n\n<answer>2</answer>\n\n<answer>2</answer>\n\n<answer>2</answer>\n\n<answer>",
+   "The letters in the string \"hhahbdbaedhd\" are: h, h, a, h, d, b, d, a, e, d, h.\n\nThe letter 'd' appears at positions 5, 8, and 10. That's 3 times.\n\n<answer>3</answer>\n\n<answer>3</answer>\n\n<answer>3</answer>\n\n<answer>3</answer>\n\n<answer>3</answer>\n\n<answer>3</answer>\n\n<answer>3</answer>\n\n<answer>3</answer>\n\n<answer>3</answer>\n\n<answer>3</answer>\n\n<answer>3</answer>\n\n<answer>3</answer>\n\n<answer>3</answer>\n\n<answer>3</answer>\n\n<"
+  ]
+ },
+ "count_char/prefilled": {
+  "acc": 0.890625,
+  "mean_tokens": 160.0,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "The letters in the word \"fdbbebbhfdde\" are: f, d, b, b, e, b, b, h, f, d, d, e.\n\nThe letters are: f, d, b, b, e, b, b, h, f, d, d, e.\n\nThe letter 'b' appears at positions 4, 5, 6, and 7. That's 4 times.\n\n<answer>4</answer>\n\n<answer>4</answer>\n\n<answer>4</answer>\n\n<answer>4</answer>\n\n<answer>4</answer>\n\n<answer>4</answer>\n\n<answer>4</answer>\n\n<answer>4</answer>\n\n<answer>4</answer>\n\n<answer>",
+   "The letters in the string \"bdddfafdfeac\" are: b, d, d, f, a, d, f, a, f, e, a, c.\n\nThe letters are: b, d, d, f, a, d, f, a, f, e, a, c.\n\nThe letter 'a' appears at positions 5, 8, and 10. That's 3 times.\n\n<answer>3</answer>\n\n<answer>3</answer>\n\n<answer>3</answer>\n\n<answer>3</answer>\n\n<answer>3</answer>\n\n<answer>3</answer>\n\n<answer>3</answer>\n\n<answer>3</answer>\n\n<answer>3</answer>\n\n<answer>3</answer",
+   "The letters in the word \"hhahbdbaedhd\" are: h, h, a, h, d, b, d, a, e, d, h.\n\nThe letters are: h, h, a, h, d, b, d, a, e, d, h.\n\nThe letter 'd' appears at positions 5, 7, and 10. That's 3 times.\n\n<answer>3</answer>\n\n<answer>3</answer>\n\n<answer>3</answer>\n\n<answer>3</answer>\n\n<answer>3</answer>\n\n<answer>3</answer>\n\n<answer>3</answer>\n\n<answer>3</answer>\n\n<answer>3</answer>\n\n<answer>3</answer>\n\n<answer>"
+  ]
+ },
+ "second_largest/default": {
+  "acc": 0.9375,
+  "mean_tokens": 160.0,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "The numbers are: 278, -258, -262, -411, 24. The largest is 278, then 24, then -258, -262, -411. The second largest is 24. \n\n<answer>24</answer>\n\n<answer>24</answer>\n\n<answer>24</answer>\n\n<answer>24</answer>\n\n<answer>24</answer>\n\n<answer>24</answer>\n\n<answer>24</answer>\n\n<answer>24</answer>\n\n<answer>24</answer>\n\n<answer>24</answer>\n\n<answer>24</answer>\n\n<answer>24</",
+   "The numbers are: -191, 219, 81, 8, -472. The largest is 219, then 81, 8, then -191, -472. The second largest is 81. \n\n<answer>81</answer>\n\n<answer>81</answer>\n\n<answer>81</answer>\n\n<answer>81</answer>\n\n<answer>81</answer>\n\n<answer>81</answer>\n\n<answer>81</answer>\n\n<answer>81</answer>\n\n<answer>81</answer>\n\n<answer>81</answer>\n\n<answer>81</answer>\n\n<answer>81</answer>\n\n<answer",
+   "The numbers are: -399, 173, 116, 59, -416. The largest is 173, then 116, 59, then -399, -416. The second largest is 116. \n\n<answer>116</answer>\n\n<answer>116</answer>\n\n<answer>116</answer>\n\n<answer>116</answer>\n\n<answer>116</answer>\n\n<answer>116</answer>\n\n<answer>116</answer>\n\n<answer>116</answer>\n\n<answer>116</answer>\n\n<answer>116</answer>\n\n<answer>"
+  ]
+ },
+ "second_largest/prefilled": {
+  "acc": 0.953125,
+  "mean_tokens": 160.0,
+  "frac_short_lt30": 0.0,
+  "samples": [
+   "The numbers are: 278, -258, -262, -411, 24.\n\nThe largest number is 278, then 24, then -258, -262, -411.\n\nThe second largest is 24.\n\n<answer>24</answer>\n\n<answer>24</answer>\n\n<answer>24</answer>\n\n<answer>24</answer>\n\n<answer>24</answer>\n\n<answer>24</answer>\n\n<answer>24</answer>\n\n<answer>24</answer>\n\n<answer>24</answer>\n\n<answer>24</answer>\n\n<answer>24</answer>\n\n<answer>24</",
+   "The numbers are: -191, 219, 81, 8, -472.\n\nThe largest number is 219, then 81, then 8, then -191, -472.\n\nThe second largest is 81.\n\n<answer>81</answer>\n\n<answer>81</answer>\n\n<answer>81</answer>\n\n<answer>81</answer>\n\n<answer>81</answer>\n\n<answer>81</answer>\n\n<answer>81</answer>\n\n<answer>81</answer>\n\n<answer>81</answer>\n\n<answer>81</answer>\n\n<answer>81</answer>\n\n<answer>81</answer>\n\n<",
+   "The numbers are: -399, 173, 116, 59, -416.\n\nThe largest number is 173, then 116, 59, then -399, -416.\n\nThe second largest is 116.\n\n<answer>116</answer>\n\n<answer>116</answer>\n\n<answer>116</answer>\n\n<answer>116</answer>\n\n<answer>116</answer>\n\n<answer>116</answer>\n\n<answer>116</answer>\n\n<answer>116</answer>\n\n<answer>116</answer>\n\n<answer>116</answer>\n\n<answer>"
+  ]
+ }
+}
