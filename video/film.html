@@ -1,0 +1,433 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Does RL's Razor survive recursion?</title>
+<style>
+@font-face { font-family: Inter; src: url(fonts/Inter.woff2); font-weight: 100 900; }
+@font-face { font-family: Mono; src: url(fonts/Mono.woff2); }
+:root { --bg:#F5F3EE; --ink:#0A0A0A; --muted:#6B6860; --rule:#D9D5CC; --sft:#FF4F00; --rl:#1F5FBF; --worked:#B8860B; --anchor:#0E8F6E; }
+html, body { margin:0; background:var(--bg); }
+#stage { position:relative; width:1920px; height:1080px; overflow:hidden; background:var(--bg); color:var(--ink);
+  font-family:Inter, sans-serif; font-feature-settings:"tnum"; }
+#stage * { box-sizing:border-box; }
+.scene { position:absolute; inset:0; }
+.abs { position:absolute; }
+.card { position:absolute; background:#fff; border:1.5px solid var(--rule); border-radius:16px; padding:30px 36px; }
+.label { font-size:22px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-bottom:16px; }
+.mono { font-family:Mono, monospace; white-space:pre-wrap; }
+.head { position:absolute; font-size:54px; font-weight:700; letter-spacing:-.02em; line-height:1.15; }
+.name { position:absolute; font-size:60px; font-weight:800; letter-spacing:-.02em; padding-bottom:10px; white-space:nowrap; }
+.name i { position:absolute; left:0; bottom:0; height:6px; width:100%; background:currentColor; transform-origin:left; }
+.note { position:absolute; font-size:28px; color:var(--muted); line-height:1.35; }
+.bar { position:absolute; border-radius:6px 6px 0 0; transform-origin:bottom; }
+.hbar { position:absolute; height:54px; border-radius:0 6px 6px 0; transform-origin:left; }
+.num { position:absolute; font-size:44px; font-weight:700; white-space:nowrap; }
+.chip { position:absolute; border:1.5px solid var(--rule); background:#fff; border-radius:999px; padding:12px 28px; font-size:30px; font-weight:600; white-space:nowrap; }
+.dot { position:absolute; width:28px; height:28px; border-radius:50%; margin:-14px 0 0 -14px; }
+svg { position:absolute; inset:0; overflow:visible; }
+#caption { position:absolute; left:0; right:0; bottom:54px; text-align:center; font-size:36px; font-weight:500; color:var(--ink); }
+</style>
+<div id="stage"><div id="caption"></div></div>
+<script src="build/timing.js"></script>
+<script src="build/data.js"></script>
+<script>
+// The whole film is a pure function of time: seek(t) lays out the frame for second t and
+// keeps no state between calls, so frames can be rendered in any order.
+const D = window.DATA, stage = document.getElementById("stage");
+const clamp = x => Math.max(0, Math.min(1, x));
+const settle = x => 1 - Math.pow(1 - clamp(x), 4);            // fast start, no overshoot: for things people read
+const smooth = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const after = (t, t0, d = .7) => settle((t - t0) / d);        // 0 before t0, 1 once the move has settled
+const lerp = (a, b, p) => a + (b - a) * p;
+const pct = x => Math.round(x * 100 - 1e-6) + "%";   // 5.5% reads as 5%, as in the paper
+
+function el(parent, cls, style = {}, html = "") {
+  const e = document.createElement("div");
+  e.className = cls; e.innerHTML = html; Object.assign(e.style, px(style)); parent.appendChild(e); return e;
+}
+const LENGTHS = new Set(["left", "top", "right", "bottom", "width", "height", "fontSize", "marginBottom"]);
+function px(style) {
+  const out = {};
+  for (const [k, v] of Object.entries(style)) out[k] = LENGTHS.has(k) && typeof v === "number" ? v + "px" : v;
+  return out;
+}
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+function rise(e, p, dy = 26) { e.style.opacity = p; e.style.transform = `translateY(${(1 - p) * dy}px)`; }
+function type(e, text, t, t0, charsPerSec) { e.textContent = text.slice(0, Math.max(0, Math.floor((t - t0) * charsPerSec))); }
+function card(root, x, y, w, h, label, bodyStyle = {}) {
+  const c = el(root, "card", {left: x, top: y, width: w, height: h});
+  el(c, "label", {}, label);
+  c.body = el(c, "mono", {fontSize: 30, lineHeight: 1.4, ...bodyStyle});
+  return c;
+}
+function name(root, x, y, text, color) {
+  const n = el(root, "name", {left: x, top: y, color}, esc(text) + "<i></i>");
+  n.show = p => { rise(n, p); n.lastChild.style.transform = `scaleX(${p})`; };
+  return n;
+}
+function svg(root) {
+  const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  s.setAttribute("viewBox", "0 0 1920 1080"); root.appendChild(s);
+  s.line = (color, width = 4, dash = "") => {
+    const l = document.createElementNS(s.namespaceURI, "path");
+    l.setAttribute("stroke", color); l.setAttribute("stroke-width", width); l.setAttribute("fill", "none");
+    l.setAttribute("stroke-linecap", "round"); l.setAttribute("stroke-linejoin", "round");
+    if (dash) l.setAttribute("stroke-dasharray", dash);
+    s.appendChild(l);
+    // draw the first fraction p of the polyline through pts
+    l.draw = (pts, p) => {
+      const total = pts.slice(1).reduce((sum, q, i) => sum + Math.hypot(q[0] - pts[i][0], q[1] - pts[i][1]), 0);
+      let left = total * clamp(p), d = `M${pts[0]}`;
+      for (let i = 1; i < pts.length && left > 0; i++) {
+        const seg = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]), f = Math.min(1, left / seg);
+        d += ` L${lerp(pts[i - 1][0], pts[i][0], f)},${lerp(pts[i - 1][1], pts[i][1], f)}`; left -= seg;
+      }
+      l.setAttribute("d", d); l.style.opacity = p > 0 ? 1 : 0;
+    };
+    return l;
+  };
+  return s;
+}
+function dot(root, color, label, labelDx = 24, labelDy = -18) {
+  const d = el(root, "dot", {background: color});
+  d.tag = el(root, "note", {color, fontWeight: 600, whiteSpace: "nowrap"}, label);
+  d.at = (x, y, p = 1) => {
+    Object.assign(d.style, {left: x + "px", top: y + "px", opacity: p, transform: `scale(${p})`});
+    Object.assign(d.tag.style, {left: x + labelDx + "px", top: y + labelDy + "px", opacity: p});
+  };
+  return d;
+}
+function skillCards(root, y, h, withQuestion) {
+  return D.skills.map((s, i) => {
+    const c = el(root, "card", {left: 140 + i * 278, top: y, width: 254, height: h, padding: "22px 22px"});
+    el(c, "label", {fontSize: 18, marginBottom: 6}, "Round " + (i + 1));
+    el(c, "", {fontSize: 30, fontWeight: 700, marginBottom: 14}, s.title);
+    if (withQuestion) {
+      el(c, "mono", {fontSize: 20, lineHeight: 1.4, color: "var(--ink)", height: 172}, esc(s.question));
+      el(c, "mono", {fontSize: 21, lineHeight: 1.3}, "→ " + esc(s.answer));
+      el(c, "", {position: "absolute", left: 22, bottom: 20, fontSize: 22, fontWeight: 600, color: "var(--rl)"},
+         `${pct(s.before)} → ${pct(s.after)} correct`);
+    }
+    return c;
+  });
+}
+
+// Each scene builds its elements once and returns draw(t, cue), where cue maps cue names to absolute seconds.
+const SCENES = {
+  skill(root) {
+    const q = card(root, 140, 150, 720, 210, "Question", {fontSize: 54});
+    q.body.textContent = D.mul.question;
+    const r = card(root, 140, 400, 720, 480, "Model's reply · before training", {fontSize: 26, lineHeight: 1.3});
+    return (t, cue) => {
+      rise(q, after(t, cue.question));
+      rise(r, after(t, cue.reply - .3));
+      type(r.body, D.mul.baseReply, t, cue.reply, 160);
+    };
+  },
+  sft(root) {
+    const q = card(root, 140, 150, 720, 210, "Question", {fontSize: 54});
+    q.body.textContent = D.mul.question;
+    const r = card(root, 140, 400, 720, 480, "Model's reply", {fontSize: 26, lineHeight: 1.3});
+    const target = card(root, 1060, 400, 720, 210, "Correct answer", {fontSize: 44, color: "var(--sft)"});
+    target.body.textContent = D.mul.target;
+    const arrow = svg(root).line("var(--sft)", 6);
+    const nudge = el(root, "note", {left: 880, top: 440, width: 160, textAlign: "center", color: "var(--sft)", fontWeight: 600}, "nudge the weights");
+    const meter = el(root, "abs", {left: 1060, top: 660, width: 720});
+    el(meter, "label", {}, "Correct on new questions of this kind");
+    const track = el(meter, "abs", {left: 0, top: 44, width: 560, height: 54, background: "var(--rule)", borderRadius: 6});
+    const fill = el(track, "hbar", {left: 0, top: 0, width: 560, background: "var(--sft)", borderRadius: 6});
+    const value = el(meter, "num", {left: 590, top: 42});
+    const tag = name(root, 1060, 170, "Supervised fine-tuning (SFT)", "var(--sft)");
+    tag.style.fontSize = "50px";
+    return (t, cue) => {
+      const learned = smooth((t - cue.repeat) / (cue.learned - cue.repeat));
+      r.body.textContent = t < cue.learned ? D.mul.baseReply : D.mul.sftReply;
+      r.body.style.fontSize = t < cue.learned ? "26px" : "44px";
+      rise(target, after(t, cue.target));
+      arrow.draw([[1040, 520], [880, 520]], after(t, cue.nudge, .5));
+      nudge.style.opacity = after(t, cue.nudge);
+      rise(meter, after(t, cue.nudge + .6));
+      const acc = lerp(D.mul.before, D.mul.afterSft, learned);
+      fill.style.transform = `scaleX(${acc})`; value.textContent = pct(acc);
+      tag.show(after(t, cue.name));
+    };
+  },
+  six(root, scene) {
+    const head = el(root, "head", {left: 140, top: 130}, "Six skills, one after another");
+    const cards = skillCards(root, 270, 420, true);
+    const chain = svg(root).line("var(--ink)", 3);
+    const note = el(root, "note", {left: 140, top: 770}, "Each round starts from the model the last round produced.");
+    return (t, cue) => {
+      const starts = [scene.start + .2, cue.second, cue.third, cue.rest, cue.rest + .15, cue.rest + .3];
+      cards.forEach((c, i) => rise(c, after(t, starts[i])));
+      rise(head, after(t, scene.start + .1));
+      const shown = starts.filter(s => t > s).length;
+      chain.draw([[140, 730], [140 + 278 * 6 - 24, 730]], (shown - 1 + after(t, starts[Math.max(0, shown - 1)], .5)) / 6);
+      rise(note, after(t, cue.rest + .6));
+    };
+  },
+  forget(root, scene) {
+    const head = el(root, "head", {left: 140, top: 130}, "Then test something it was never trained on");
+    const q = card(root, 140, 270, 820, 330, "Maths word problem · GSM8K", {fontFamily: "Inter", fontSize: 36, lineHeight: 1.4});
+    q.body.textContent = D.gsm8k.question;
+    const base = 800, full = 620;   // bar baseline and the height of 100%
+    el(root, "abs", {left: 1100, top: base, width: 620, height: 2, background: "var(--ink)"});
+    const before = el(root, "bar", {left: 1160, top: base - full, width: 200, height: full, background: "#8A8578"});
+    const now = el(root, "bar", {left: 1460, top: base - full, width: 200, height: full, background: "var(--sft)"});
+    const beforeNum = el(root, "num", {left: 1160, width: 200, textAlign: "center"});
+    const nowNum = el(root, "num", {left: 1460, width: 200, textAlign: "center", color: "var(--sft)"});
+    const beforeLab = el(root, "note", {left: 1110, top: base + 14, width: 300, textAlign: "center"}, "Before");
+    const nowLab = el(root, "note", {left: 1410, top: base + 14, width: 300, textAlign: "center"}, "After six rounds");
+    const tag = name(root, 140, 680, "Catastrophic forgetting", "var(--ink)");
+    return (t, cue) => {
+      rise(head, after(t, scene.start + .1));
+      rise(q, after(t, cue.problem));
+      const grow = after(t, cue.before, .9), fall = smooth((t - cue.now) / .9);
+      const b = D.gsm8k.base * grow, n = lerp(D.gsm8k.base, D.gsm8k.sft[6], fall);
+      before.style.transform = `scaleY(${b})`; beforeNum.style.top = base - full * b - 62 + "px"; beforeNum.textContent = pct(b);
+      now.style.transform = `scaleY(${n})`; nowNum.style.top = base - full * n - 62 + "px"; nowNum.textContent = pct(n);
+      for (const e of [before, beforeNum, beforeLab]) e.style.opacity = after(t, cue.before, .3);
+      for (const e of [now, nowNum, nowLab]) e.style.opacity = after(t, cue.now - .5, .3);
+      tag.show(after(t, cue.name));
+    };
+  },
+  rl(root, scene) {
+    const q = card(root, 140, 150, 720, 210, "Question", {fontSize: 54});
+    q.body.textContent = D.mul.question;
+    const noAnswer = el(root, "note", {left: 140, top: 390, fontSize: 32}, "No answer shown. The model tries, eight times.");
+    // No per-attempt samples were logged during training, so these eight are illustrative.
+    const tries = ["57 * 4 = 228", "50*4 + 7*4 = 228", "57 * 4 = 218", "200 + 28 = 228", "57 * 4 = 238", "4 * 57 is 228", "about 230", "<answer>228</answer>"];
+    const chips = tries.map((text, i) => {
+      const c = el(root, "card", {left: 980 + (i % 2) * 410, top: 150 + (i >> 1) * 150, width: 390, height: 126, padding: "22px 26px"});
+      el(c, "mono", {fontSize: 27}, esc(text));
+      c.right = text.includes("228");
+      c.mark = el(c, "", {position: "absolute", right: 22, bottom: 14, fontSize: 24, fontWeight: 700, color: c.right ? "var(--rl)" : "var(--muted)"},
+                  c.right ? "reward 1" : "reward 0");
+      return c;
+    });
+    const caveat = el(root, "note", {left: 980, top: 756, fontSize: 22}, "Attempts shown are illustrative.");
+    const tag = name(root, 140, 680, "Reinforcement learning (RL)", "var(--rl)");
+    tag.style.fontSize = "50px";
+    return (t, cue) => {
+      rise(q, after(t, scene.start + .2));
+      rise(noAnswer, after(t, cue.question + 1.2));
+      chips.forEach((c, i) => {
+        rise(c, after(t, cue.tries + i * .09));
+        const r = after(t, cue.reward + i * .05);
+        c.mark.style.opacity = r;
+        c.style.borderColor = c.right && r > 0 ? "var(--rl)" : "var(--rule)";
+        c.style.borderWidth = c.right ? lerp(1.5, 4, r) + "px" : "1.5px";
+        if (!c.right) c.style.opacity = lerp(1, .45, r) * after(t, cue.tries + i * .09);
+      });
+      caveat.style.opacity = after(t, cue.tries + .8);
+      tag.show(after(t, cue.name));
+    };
+  },
+  razor(root) {
+    const paper = el(root, "card", {left: 140, top: 150, width: 800, height: 230});
+    el(paper, "", {fontSize: 36, fontWeight: 700, lineHeight: 1.25, marginBottom: 16}, "RL's Razor: Why Online Reinforcement Learning Forgets Less");
+    el(paper, "", {fontSize: 26, color: "var(--muted)"}, "Shenfeld, Pari &amp; Agrawal · ICLR 2026");
+    const quote = el(root, "abs", {left: 140, top: 430, width: 800, fontSize: 46, fontWeight: 600, lineHeight: 1.3},
+                     "“RL preserves prior knowledge and capabilities significantly better.”");
+    const tag = name(root, 140, 700, "RL's Razor", "var(--rl)");
+    const one = el(root, "chip", {left: 560, top: 706, borderColor: "var(--ink)"}, "tested: one round of training");
+    const map = el(root, "scene");
+    const lines = svg(map), toSft = lines.line("var(--sft)"), toRl = lines.line("var(--rl)");
+    const origin = [1120, 660], sftAt = [1700, 250], rlAt = [1330, 720];
+    const start = dot(map, "var(--ink)", "original model", -60, 26);
+    const sft = dot(map, "var(--sft)", "after SFT: far", -210, -62), rl = dot(map, "var(--rl)", "after RL: close", 26, -18);
+    const axis = el(map, "note", {left: 1060, top: 780, fontSize: 24}, "Distance = how differently the model now answers (KL divergence)");
+    return (t, cue) => {
+      rise(paper, after(t, cue.paper));
+      rise(quote, after(t, cue.quote + .5));
+      start.at(...origin, after(t, cue.map, .4));
+      const a = after(t, cue.map + .6, 1.0), b = after(t, cue.close - .6, .9);
+      toSft.draw([origin, sftAt], a); sft.at(lerp(origin[0], sftAt[0], a), lerp(origin[1], sftAt[1], a), a > 0 ? 1 : 0);
+      toRl.draw([origin, rlAt], b); rl.at(lerp(origin[0], rlAt[0], b), lerp(origin[1], rlAt[1], b), b > 0 ? 1 : 0);
+      sft.tag.style.opacity = after(t, cue.map + 1.4); rl.tag.style.opacity = after(t, cue.close);
+      axis.style.opacity = after(t, cue.map + .3);
+      tag.show(after(t, cue.name));
+      rise(one, after(t, cue.one));
+    };
+  },
+  loop(root, scene) {
+    const head = el(root, "head", {left: 140, top: 130}, "In a loop, every round starts from the last model");
+    const lines = svg(root), path = lines.line("var(--rl)"), far = lines.line("var(--ink)", 3, "4 14");
+    const pts = [[240, 760], [440, 640], [650, 720], [840, 560], [1070, 620], [1260, 440], [1500, 400]];
+    const start = dot(root, "var(--ink)", "original model", -60, 26);
+    const steps = pts.slice(1).map((_, i) => dot(root, "var(--rl)", "round " + (i + 1), -48, pts[i + 1][1] > pts[i][1] ? 24 : -58));   // label under a dip, over a rise
+    const farNote = el(root, "note", {left: 420, top: 400, fontSize: 32, color: "var(--ink)", fontWeight: 600}, "each step is short, but the total is not");
+    const ask = el(root, "head", {left: 140, top: 130, color: "var(--rl)"}, "Does RL's advantage wear off?");
+    return (t, cue) => {
+      const stepDur = (cue.far - cue.steps - .4) / 6, asking = after(t, cue.ask);
+      rise(head, after(t, scene.start + .1) * (1 - asking)); rise(ask, asking);
+      start.at(...pts[0], after(t, scene.start + .3, .4));
+      const done = clamp((t - cue.steps) / (stepDur * 6)) * 6;
+      path.draw(pts, (Math.floor(done) + settle(done % 1 * 1.6)) / 6);
+      steps.forEach((s, i) => s.at(...pts[i + 1], after(t, cue.steps + (i + .55) * stepDur, .3)));
+      far.draw([pts[0], pts[6]], after(t, cue.far, .9));
+      farNote.style.opacity = after(t, cue.far + .4);
+    };
+  },
+  ran(root, scene) {
+    const head = el(root, "head", {left: 140, top: 110}, "We ran it");
+    const chips = ["Qwen3-0.6B", "6 skills in sequence", "SFT and RL", "3 repeats each"].map((text, i) =>
+      el(root, "chip", {left: 0, top: 124}, text));
+    const X = r => 240 + r * 190, Y = a => 840 - a * 800;      // rounds 0..6, accuracy 0..0.7
+    const axes = svg(root);
+    axes.line("var(--ink)", 2).draw([[240, 280], [240, 840], [1420, 840]], 1);
+    [0, .2, .4, .6].forEach(a => el(root, "note", {left: 150, top: Y(a) - 18, width: 70, textAlign: "right", fontSize: 24}, pct(a)));
+    for (let r = 0; r <= 6; r++) el(root, "note", {left: X(r) - 60, top: 852, width: 120, textAlign: "center", fontSize: 24}, r ? "round " + r : "original");
+    el(root, "note", {left: 240, top: 232, fontSize: 24}, "Maths word problems solved (GSM8K), mean of 3 repeats");
+    const rl = axes.line("var(--rl)", 7), sft = axes.line("var(--sft)", 7), gap = axes.line("var(--ink)", 3);
+    const rlNum = el(root, "num", {left: X(6) + 30, top: Y(D.gsm8k.rl[6]) - 28, color: "var(--rl)"}, "RL " + pct(D.gsm8k.rl[6]));
+    const sftNum = el(root, "num", {left: X(6) + 30, top: Y(D.gsm8k.sft[6]) - 28, color: "var(--sft)"}, "SFT " + pct(D.gsm8k.sft[6]));
+    const held = el(root, "note", {left: X(6) + 240, top: Y(.25) - 20, fontSize: 32, fontWeight: 700, color: "var(--ink)"}, "the gap held");
+    return (t, cue) => {
+      rise(head, after(t, scene.start + .1));
+      let x = 480;
+      chips.forEach((c, i) => { c.style.left = x + "px"; x += c.offsetWidth + 18; rise(c, after(t, cue.setup + i * 1.05)); });
+      const p = smooth((t - cue.lines) / 2.2);
+      rl.draw(D.gsm8k.rl.map((a, r) => [X(r), Y(a)]), p); sft.draw(D.gsm8k.sft.map((a, r) => [X(r), Y(a)]), p);
+      rise(rlNum, after(t, cue.rl)); rise(sftNum, after(t, cue.sft));
+      gap.draw([[X(6) + 210, Y(D.gsm8k.rl[6])], [X(6) + 210, Y(D.gsm8k.sft[6])]], after(t, cue.held, .5));
+      held.style.opacity = after(t, cue.held);
+    };
+  },
+  short(root, scene) {
+    const q = el(root, "note", {left: 140, top: 96, width: 1640, fontSize: 30, color: "var(--ink)"}, "<b>Question:</b> " + D.gsm8k.question);
+    const long = card(root, 140, 200, 800, 680, "Original model · about 225 tokens per answer", {fontSize: 19, lineHeight: 1.33, height: 580, overflow: "hidden"});
+    const brief = card(root, 980, 200, 800, 300, "After SFT · about 12 tokens per answer", {fontSize: 40, color: "var(--sft)"});
+    const truth = el(brief, "", {position: "absolute", left: 36, bottom: 26, fontSize: 26, color: "var(--muted)"}, "Correct answer: " + D.gsm8k.answer);
+    const why1 = el(root, "note", {left: 980, top: 560, fontSize: 40, color: "var(--ink)", fontWeight: 600}, "Every skill we taught had a short answer.");
+    const why2 = el(root, "note", {left: 980, top: 630, fontSize: 40, color: "var(--sft)", fontWeight: 700}, "It learned to always answer short.");
+    const reply = D.gsm8k.baseReply.replace(/\n\n/g, "\n");
+    return (t, cue) => {
+      rise(q, after(t, scene.start + .1)); rise(long, after(t, scene.start + .3)); rise(brief, after(t, scene.start + .5));
+      type(long.body, reply, t, cue.long, reply.length / 4.5);
+      type(brief.body, D.gsm8k.sftReply, t, cue.collapse - .6, 60);
+      truth.style.opacity = after(t, cue.collapse + .6);
+      rise(why1, after(t, cue.why)); rise(why2, after(t, cue.why + 2.3));
+    };
+  },
+  prefix(root, scene) {
+    const q = el(root, "note", {left: 140, top: 96, width: 1640, fontSize: 30, color: "var(--ink)"}, "<b>Question:</b> " + D.gsm8k.question);
+    const reply = card(root, 140, 200, 940, 680, "The SFT model's reply, started for it", {fontSize: 26, lineHeight: 1.45});
+    const start = el(reply.body, "", {display: "inline", background: "#FFE2D4", color: "var(--sft)", fontWeight: 700});
+    const rest = el(reply.body, "", {display: "inline"});
+    const prefix = "Let's solve this step by step.";
+    const base = 640, full = 560, bars = el(root, "scene");
+    el(bars, "abs", {left: 1180, top: base, width: 600, height: 2, background: "var(--ink)"});
+    el(bars, "bar", {left: 1230, top: base - full, width: 180, height: full, background: "var(--sft)", transform: "scaleY(.03)"});
+    el(bars, "num", {left: 1230, top: base - full * .03 - 62, width: 180, textAlign: "center", color: "var(--sft)"}, "3%");
+    const with7 = el(bars, "bar", {left: 1530, top: base - full, width: 180, height: full, background: "var(--sft)"});
+    const with7Num = el(bars, "num", {left: 1530, width: 180, textAlign: "center", color: "var(--sft)"});
+    el(bars, "note", {left: 1180, top: base + 12, width: 280, textAlign: "center", fontSize: 24}, "Default reply");
+    el(bars, "note", {left: 1480, top: base + 12, width: 280, textAlign: "center", fontSize: 24}, "With the 7-token start");
+    el(bars, "abs", {left: 1180, top: base - full * .63, width: 600, borderTop: "3px dashed var(--muted)"});
+    el(bars, "note", {left: 1180, top: base - full * .63 - 40, fontSize: 24}, "original model: 63% of these 100 problems");
+    const line1 = el(root, "note", {left: 1180, top: 740, fontSize: 38, color: "var(--ink)", fontWeight: 700}, "It hadn't forgotten maths.");
+    const line2 = el(root, "note", {left: 1180, top: 800, fontSize: 38, color: "var(--sft)", fontWeight: 700}, "It had stopped showing its work.");
+    return (t, cue) => {
+      rise(q, 1); rise(reply, after(t, scene.start + .2)); bars.style.opacity = after(t, scene.start + .4);
+      type(start, prefix, t, cue.prefix, 16);
+      type(rest, "\n" + D.gsm8k.sftPrefilledReply, t, cue.reply, 110);
+      const a = lerp(.03, .50, smooth((t - cue.bar + .9) / 1.2));
+      with7.style.transform = `scaleY(${a})`; with7Num.style.top = base - full * a - 62 + "px"; with7Num.textContent = pct(a);
+      rise(line1, after(t, cue.line1)); rise(line2, after(t, cue.line2));
+    };
+  },
+  worked(root, scene) {
+    const head = el(root, "head", {left: 140, top: 110}, "The test: teach SFT with the working shown");
+    const target = card(root, 140, 250, 760, 330, "SFT target · worked solution", {fontSize: 25, lineHeight: 1.5});
+    target.body.textContent = D.mul.worked;
+    const line = el(root, "head", {left: 140, top: 660, width: 760, fontSize: 46}, "Distance alone doesn't explain forgetting here.");
+    const F = D.final;
+    function group(y, title, rows, scale, digits) {
+      const g = el(root, "abs", {left: 980, top: y, width: 800});
+      el(g, "label", {}, title);
+      g.rows = rows.map(([label, value, color], i) => {
+        el(g, "note", {left: 0, top: 50 + i * 76, fontSize: 26, color: "var(--ink)", lineHeight: "54px", whiteSpace: "nowrap"}, label);
+        const bar = el(g, "hbar", {left: 300, top: 50 + i * 76, width: value * scale, background: color});
+        const num = el(g, "num", {left: 300 + value * scale + 16, top: 50 + i * 76, fontSize: 36, lineHeight: "54px", color}, (value + 1e-6).toFixed(digits));
+        return {bar, num};
+      });
+      g.show = (t, t0) => {
+        g.style.opacity = after(t, t0, .3);
+        g.rows.forEach((r, i) => { const p = after(t, t0 + .2 + i * .25, .8); r.bar.style.transform = `scaleX(${p})`; r.num.style.opacity = p; });
+      };
+      return g;
+    }
+    const drops = group(250, "Maths accuracy lost after six rounds", [
+      ["SFT, short answers", F.sft.gsm8kDrop, "var(--sft)"], ["SFT, worked solutions", F.sftcot.gsm8kDrop, "var(--worked)"], ["RL", F.grpo.gsm8kDrop, "var(--rl)"]], 640, 2);
+    const moved = group(590, "Distance moved from the original (KL, new skills)", [
+      ["SFT, worked solutions", F.sftcot.klNewTask, "var(--worked)"], ["RL", F.grpo.klNewTask, "var(--rl)"]], 290, 2);
+    return (t, cue) => {
+      rise(head, after(t, scene.start + .1)); rise(target, after(t, cue.target));
+      drops.show(t, cue.bars); moved.show(t, cue.distance - .5);
+      rise(line, after(t, cue.line));
+    };
+  },
+  anchor(root, scene) {
+    const head = el(root, "head", {left: 140, top: 110}, "Some forgetting was real");
+    const cards = skillCards(root, 240, 130, false);
+    const worse = el(root, "note", {left: 140, top: 390, fontSize: 30, color: "var(--ink)"}, "Accuracy on the skills taught earlier fell, for SFT and for RL.");
+    const lines = svg(root), links = cards.slice(1).map(() => lines.line("var(--anchor)", 5));
+    const how = el(root, "note", {left: 140, top: 520, fontSize: 30, color: "var(--anchor)", fontWeight: 700}, "Penalty for straying from the previous round's model");
+    const base = 640, scale = 4200;
+    el(root, "label", {position: "absolute", left: 140, top: base - 46}, "Accuracy lost on earlier skills, after six rounds");
+    const rows = [["RL", D.final.grpo.earlierDrop, "var(--rl)"], ["RL + previous-round penalty", D.final.grpoklprev.earlierDrop, "var(--anchor)"]].map(([label, v, color], i) => ({
+      label: el(root, "note", {left: 140, top: base + i * 80, fontSize: 28, color: "var(--ink)", lineHeight: "54px"}, label),
+      bar: el(root, "hbar", {left: 560, top: base + i * 80, width: v * scale, background: color}),
+      num: el(root, "num", {left: 560 + v * scale + 16, top: base + i * 80, lineHeight: "54px", color}, Math.round(v * 100) + " points")}));
+    return (t, cue) => {
+      rise(head, after(t, scene.start + .1));
+      const dim = after(t, cue.dim), lit = after(t, cue.anchor + .8, 1.2);
+      cards.forEach((c, i) => { rise(c, after(t, scene.start + .2 + i * .06)); if (i < 5) c.style.opacity = lerp(lerp(1, .35, dim), 1, lit) * after(t, scene.start + .2 + i * .06); });
+      worse.style.opacity = dim;
+      // the links sit in the gaps between cards, pointing from each round back to the one before
+      links.forEach((l, i) => { const x = 140 + (i + 1) * 278; l.draw([[x - 2, 305], [x - 22, 305]], after(t, cue.anchor + i * .18, .4)); });
+      rise(how, after(t, cue.anchor));
+      const when = [cue.bars - .4, cue.three - .3];
+      rows.forEach((r, i) => { const p = after(t, when[i], .7); r.label.style.opacity = p; r.bar.style.transform = `scaleX(${p})`; r.num.style.opacity = p; });
+    };
+  },
+  end(root, scene) {
+    const kicker = el(root, "label", {position: "absolute", left: 140, top: 190, fontSize: 26}, "Does RL's Razor survive recursion?");
+    const lead = el(root, "note", {left: 140, top: 270, fontSize: 40}, "In our setup, with short-answer training,");
+    const line = el(root, "head", {left: 140, top: 340, width: 1500, fontSize: 76},
+                    "most of RL's advantage was about <span style='color:var(--sft)'>answer format</span>, not memory.");
+    const scope = el(root, "note", {left: 140, top: 600, fontSize: 36}, "One small model · six rounds");
+    const link = el(root, "mono", {position: "absolute", left: 140, top: 700, fontSize: 38}, "github.com/y0n1n1/rl-razor-recursion");
+    return (t, cue) => {
+      rise(kicker, after(t, scene.start + .1)); rise(lead, after(t, scene.start + .8));
+      rise(line, after(t, cue.line)); rise(scope, after(t, cue.scope)); rise(link, after(t, cue.link));
+    };
+  },
+};
+
+const FADE = .3;
+// scenes whose first frame continues the previous scene's layout cut straight in
+const CONTINUES = new Set(["sft", "prefix"]);
+const scenes = TIMING.scenes.map((s, i) => {
+  const root = el(stage, "scene");
+  const next = TIMING.scenes[i + 1];
+  return {...s, root, draw: SCENES[s.id](root, s), fadeIn: !CONTINUES.has(s.id), fadeOut: !(next && CONTINUES.has(next.id))};
+});
+const captionBox = document.getElementById("caption");
+stage.appendChild(captionBox);
+const captions = scenes.flatMap(s => s.captions);
+
+window.seek = t => {
+  for (const s of scenes) {
+    const on = t >= s.start && t < s.end;
+    s.root.style.display = on ? "block" : "none";
+    if (!on) continue;
+    const fadeIn = s.fadeIn ? clamp((t - s.start) / FADE) : 1, fadeOut = s.fadeOut && s.end < TIMING.duration ? clamp((s.end - t) / FADE) : 1;
+    s.root.style.opacity = Math.min(fadeIn, fadeOut);
+    s.draw(t, s.cues);
+  }
+  const i = captions.findIndex((c, k) => t >= c.start - .1 && t < (captions[k + 1] ? Math.min(captions[k + 1].start - .1, c.end + .6) : c.end + .6));
+  captionBox.textContent = i < 0 ? "" : captions[i].text;
+};
+document.fonts.ready.then(() => { seek(+new URLSearchParams(location.search).get("t") || 0); window.__ready = true; });
+</script>

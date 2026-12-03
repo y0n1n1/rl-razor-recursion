@@ -1,5 +1,20 @@
 # Does RL's Razor survive recursion?
 
+**[Write-up page](https://y0n1n1.github.io/rl-razor-recursion/)** · **[Paper (PDF)](paper/main.pdf)** · **[3-minute video](https://y0n1n1.github.io/rl-razor-recursion/#video)**
+
+[![Watch the 3-minute explainer video](docs/img/video_poster.jpg)](https://y0n1n1.github.io/rl-razor-recursion/#video)
+
+*Click the image to watch the explainer video (3 minutes, with sound). The file is [`docs/video.mp4`](docs/video.mp4); `video/` holds the source that renders it.*
+
+**Result in one paragraph.** A 0.6B model taught six skills in a row forgets far more GSM8K with SFT on
+short answers (61% to 5%) than with RL (44%), and that gap does not close over six rounds. But most of it is
+answer format: a seven-token "Let's solve this step by step." prefix restores the SFT model to 50%, and SFT on
+worked solutions forgets about as little as RL (0.12 vs 0.17) while drifting further in KL from the original
+model. Forgetting of earlier skills is real, and a KL penalty to the previous round's model nearly removes
+it (0.03 vs 0.14). One small model, six rounds.
+
+## The experiment
+
 RL's Razor (arXiv 2509.04259): in a single fine-tuning round, on-policy RL forgets less than SFT,
 and forgetting is predicted by KL(new || base) measured on the new task. This repo tests whether that
 holds when training is recursive: 6 rounds, each learning a new task starting from the previous round's model.

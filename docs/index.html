@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does RL's Razor survive recursion?</title>
+<meta name="description" content="A 0.6B model taught six skills in a row with SFT and with RL. Most of RL's forgetting advantage over short-answer SFT turned out to be answer format.">
+<meta property="og:title" content="Does RL's Razor survive recursion?">
+<meta property="og:description" content="Six rounds of recursive fine-tuning on Qwen3-0.6B. Most of RL's forgetting advantage over short-answer SFT was answer format, not memory.">
+<meta property="og:image" content="https://y0n1n1.github.io/rl-razor-recursion/img/01_hook.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root { --ink:#1a1a1a; --muted:#5c5c5c; --bg:#fbfaf7; --rule:#e4e1da; --sft:#d94400; --rl:#1f5fbf; --worked:#96700a; --anchor:#0e7d61; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 28px 18px 64px; }
+  h1 { font-size: 1.9rem; line-height:1.2; margin: 8px 0 12px; letter-spacing:-0.01em; }
+  h2 { font-size: 1.25rem; margin: 44px 0 8px; padding-top: 20px; border-top: 1px solid var(--rule); }
+  p, li { margin: 0 0 12px; }
+  ul { padding-left: 20px; }
+  .lede { font-size: 1.1rem; color: var(--muted); }
+  .links { font-size: .95rem; }
+  .links a { margin-right: 14px; white-space: nowrap; }
+  .s { color: var(--sft); font-weight: 700; } .r { color: var(--rl); font-weight: 700; }
+  .w { color: var(--worked); font-weight: 700; } .a { color: var(--anchor); font-weight: 700; }
+  .stats { display:grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 24px 0; }
+  .stat { background:#fff; border:1px solid var(--rule); border-radius: 10px; padding: 12px; }
+  .stat b { display:block; font-size: 1.6rem; line-height:1.1; }
+  .stat em { font-style: normal; }
+  .stat span { font-size: .85rem; color: var(--muted); }
+  figure { margin: 18px -8px; }
+  figure a { display:block; }
+  figcaption { font-size: .85rem; color: var(--muted); margin: 6px 8px 0; }
+  img, video { width:100%; height:auto; display:block; border-radius: 8px; background:#fff; border:1px solid var(--rule); }
+  .scroll { overflow-x: auto; margin: 16px 0; }
+  table { border-collapse: collapse; width: 100%; font-size: .9rem; background:#fff; }
+  th, td { text-align: right; padding: 6px 10px; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  th { font-weight: 600; color: var(--muted); }
+  code { font-size:.9em; background:#efece5; padding:1px 5px; border-radius:4px; overflow-wrap:anywhere; }
+  footer { margin-top: 48px; font-size:.9rem; color:var(--muted); }
+  a { color: #1b63b5; }
+  @media (max-width: 480px) { body { font-size:16px; } h1 { font-size:1.6rem; } .stat b { font-size:1.3rem; } .stat { padding:10px; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Does RL's Razor survive recursion?</h1>
+<p class="lede">I taught a 0.6B model six new skills in a row, once with SFT and once with RL. SFT wrecked its maths and RL didn't. Then seven prefilled tokens brought most of the maths back.</p>
+<p class="links"><a href="paper.pdf">Paper (PDF)</a><a href="https://github.com/y0n1n1/rl-razor-recursion">Code and data</a><a href="#video">3-minute video</a></p>
+
+<div class="stats">
+  <div class="stat"><b class="s">61% → 5%</b><span>GSM8K after six rounds of short-answer SFT</span></div>
+  <div class="stat"><b class="s">3% → 50%</b><span>the same model when its reply starts "Let's solve this step by step."</span></div>
+  <div class="stat"><b><em class="w">0.12</em> vs <em class="r">0.17</em></b><span>GSM8K drop: SFT on worked solutions vs RL</span></div>
+</div>
+
+<figure><a href="img/01_hook.png"><img src="img/01_hook.png" alt="GSM8K accuracy with the default reply and with a step-by-step prefix, for the original model, RL and SFT"></a></figure>
+
+<h2>The short version</h2>
+<p><a href="https://arxiv.org/abs/2509.04259">RL's Razor</a> (Shenfeld, Pari and Agrawal, ICLR 2026) found that on-policy RL forgets less than SFT, and explained it by RL staying close, in KL divergence, to the model it started from. They tested one round of training. I wanted to know what happens in a loop, where every round starts from the last round's model, so "the model it started from" keeps moving.</p>
+<p>My prediction was that RL's advantage would shrink every round. It mostly didn't. But the reason <span class="s">SFT</span> looked so bad in my setup was not lost knowledge. Trained on short answers, the model learned to always answer short, and GSM8K needs it to reason out loud. Train <span class="w">SFT on worked solutions</span> and it forgets GSM8K about as little as <span class="r">RL</span>, while drifting further from the original model than any other method. So here, distance from the original doesn't decide how much is forgotten.</p>
+<p>One kind of forgetting was real: the skills taught in earlier rounds. A <span class="a">KL penalty to the previous round's model</span> nearly removed it.</p>
+<p>This is one small model, six rounds and a narrow family of tasks. It says nothing about why SFT forgot more in the original paper, whose SFT targets already contained reasoning.</p>
+
+<h2 id="video">Video</h2>
+<p>A three-minute walkthrough of the experiment, using real questions and replies from the runs.</p>
+<figure><video controls preload="metadata" poster="img/video_poster.jpg" src="video.mp4"></video></figure>
+
+<h2>Setup</h2>
+<p>The model is Qwen3-0.6B, fully fine-tuned (no LoRA). There are six rounds, and each round teaches one new procedural task, starting from the checkpoint the previous round produced. After every round I measure GSM8K, MMLU, every task taught so far, and the KL divergence both to the original model and to the previous round's model.</p>
+<figure><a href="img/03_setup.png"><img src="img/03_setup.png" alt="The six tasks with a real question and answer for each, and accuracy before and right after training"></a></figure>
+<p>Six ways of training, all on the same tasks in the same order:</p>
+<ul>
+  <li><span class="s">SFT, bare answers</span>: the target is only the answer, like <code>&lt;answer&gt;228&lt;/answer&gt;</code>.</li>
+  <li><span class="w">SFT, worked solutions</span>: a templated derivation, then the answer.</li>
+  <li>Self-SFT: SFT on the model's own correct samples (rejection-sampling fine-tuning).</li>
+  <li><span class="r">GRPO</span>: eight samples per question, reward 1 for a correct answer.</li>
+  <li>GRPO + KL to the original model.</li>
+  <li><span class="a">GRPO + KL to the previous round's model</span>.</li>
+</ul>
+<figure><a href="img/04_methods.png"><img src="img/04_methods.png" alt="What each method trains on and which model its KL penalty refers to"></a></figure>
+<p>The main comparison is at learning rate 3e-6 with three seeds per method. There are 32 runs in total, including a lower and a higher learning rate.</p>
+<figure><a href="img/02_one_round_vs_six.png"><img src="img/02_one_round_vs_six.png" alt="RL's Razor's setup compared with this one"></a></figure>
+
+<h2>The gap didn't close</h2>
+<p>After round 1, <span class="s">bare SFT</span> was already 0.46 behind <span class="r">GRPO</span> on GSM8K. After round 6 it was 0.38 behind. A straight-line fit says the gap shrinks by 0.024 per round, but the three seeds disagree (+0.007, −0.037, −0.042), and the dips come from one GRPO seed losing accuracy and partly regaining it. SFT does nearly all of its damage in round 1 and then sits near zero.</p>
+<figure><a href="img/05_gap_over_rounds.png"><img src="img/05_gap_over_rounds.png" alt="GSM8K accuracy per round for SFT and GRPO, per seed, and the gap between them"></a></figure>
+<p>So within six rounds, RL's advantage survives recursion. I can't rule out slow erosion over more rounds: GRPO's KL to the original rose from 0.59 to 0.89 while SFT's went from 1.12 to 1.38, so GRPO is drifting faster in relative terms.</p>
+<figure><a href="img/fig_rounds.png"><img src="img/fig_rounds.png" alt="GSM8K drop and earlier-task drop per round for all six methods"></a><figcaption>All six methods at learning rate 3e-6. Lines are seed means, bands are the range across seeds.</figcaption></figure>
+
+<h2>Then I read the answers</h2>
+<p>The original model writes about 225 tokens for a GSM8K problem. After six rounds of <span class="s">bare SFT</span> it writes about 12, and 94% of its replies are under 30 tokens. It states an answer with no working, and the answer is usually wrong.</p>
+<figure><a href="img/06_real_outputs.png"><img src="img/06_real_outputs.png" alt="Three real replies to one GSM8K question: original model, SFT model, SFT model with the prefix"></a></figure>
+<p>So I started its reply for it with seven tokens, "Let's solve this step by step.", and let it continue. Accuracy went from 3% to 50%. The same prefix moves GRPO from 50% to 59% and the original model from 63% to 66%. With the prefix, the SFT–GRPO difference shrinks by roughly 80%.</p>
+<p>The model hadn't forgotten how to do the maths. It had stopped showing its work, and for a 0.6B model that amounts to the same score.</p>
+<figure><a href="img/fig_diag.png"><img src="img/fig_diag.png" alt="GSM8K accuracy with and without the prefix for every method, and accuracy against response length"></a><figcaption>Left: default reply (solid) against prefixed reply (hatched), dots are seeds. Right: across all final checkpoints, response length explains 63% of the variance in default GSM8K accuracy.</figcaption></figure>
+<p>These numbers come from a separate diagnostic on 100 GSM8K problems, which is why the original model is at 63% here and 61% in the per-round evaluation (200 problems).</p>
+
+<h2>Testing it: SFT on worked solutions</h2>
+<p>If format is the cause, giving SFT targets that keep the reasoning format should fix it. I added an arm where each target is a short templated derivation followed by the answer.</p>
+<figure><a href="img/07_worked_solutions.png"><img src="img/07_worked_solutions.png" alt="The bare and worked SFT targets for one question, and GSM8K drop per seed"></a></figure>
+<p>GSM8K drop went from <span class="s">0.56</span> to <span class="w">0.12</span>. <span class="r">GRPO</span> is at 0.17. Worked-solution SFT scores the same with and without the prefix (54% and 55%), so it never switched its reasoning off.</p>
+<p>This arm was added after I saw the prefix result, so the finding is partly post hoc. It used seeds 0/1/2 where the other arms used 0/1/20.</p>
+
+<h2>KL doesn't decide forgetting here</h2>
+<p>RL's Razor's predictor is the KL divergence from the original model, measured on new-task prompts. At the same learning rate:</p>
+<div class="scroll"><table>
+<tr><th>Method</th><th>KL to original, new task</th><th>GSM8K drop</th><th>Earlier-task drop</th><th>New-task gain</th></tr>
+<tr><td><span class="s">SFT, bare answers</span></td><td>1.26</td><td>0.56</td><td>0.22</td><td>0.60</td></tr>
+<tr><td><span class="w">SFT, worked solutions</span></td><td>1.39</td><td>0.12</td><td>0.23</td><td>0.64</td></tr>
+<tr><td>Self-SFT</td><td>1.09</td><td>0.10</td><td>0.07</td><td>0.59</td></tr>
+<tr><td><span class="r">GRPO</span></td><td>1.21</td><td>0.17</td><td>0.14</td><td>0.48</td></tr>
+<tr><td>GRPO + KL to original</td><td>0.49</td><td>0.21</td><td>0.15</td><td>0.56</td></tr>
+<tr><td><span class="a">GRPO + KL to previous round</span></td><td>0.54</td><td>0.08</td><td>0.03</td><td>0.58</td></tr>
+</table></div>
+<p>Means over three seeds after round 6. New-task gain is averaged over the six rounds.</p>
+<p>The two SFT arms sit at about the same KL and differ by 0.44 in GSM8K drop. Worked-solution SFT has the largest KL of any method and forgets less than GRPO. Anchoring GRPO to the original model cuts its KL by more than half and doesn't reduce its GSM8K drop.</p>
+<figure><a href="img/08_kl_vs_forgetting.png"><img src="img/08_kl_vs_forgetting.png" alt="Every run as a dot: KL to the original model against GSM8K drop"></a></figure>
+<p>Pooled over all 192 run-rounds, new-task KL explains 19% of the variance in forgetting (95% bootstrap interval 8–33%). KL to the original averaged over all prompt types does better, about half. So KL is associated with forgetting, but it doesn't determine it.</p>
+
+<h2>What was really forgotten</h2>
+<p>The skills from earlier rounds. Both SFT variants lose about 0.22 on them and GRPO loses 0.14. Worked solutions don't help here, and neither does the prefix.</p>
+<p>One odd case: worked-solution SFT dropped multiplication from 99% to 14% while learning digit sums in round 4, then came back to 72% a round later without seeing multiplication again. So some of this forgetting is large and still reversible.</p>
+<figure><a href="img/09_reversible_forgetting.png"><img src="img/09_reversible_forgetting.png" alt="Multiplication accuracy per round, falling to 14% and recovering"></a></figure>
+<figure><a href="img/fig_tasks.png"><img src="img/fig_tasks.png" alt="Accuracy on each task over rounds for four methods"></a><figcaption>Per-task accuracy over rounds, seed means.</figcaption></figure>
+
+<h2>What fixed it: anchor to the previous round</h2>
+<p>Penalising each round for moving away from the <em>previous</em> round's model, not the original one, cut the earlier-task drop to <span class="a">0.03</span> (plain GRPO: 0.14). Its GSM8K drop is 0.08 with the tightest spread across seeds (0.05 to 0.09), and it learned the new tasks slightly better than plain GRPO (+0.58 against +0.48).</p>
+<figure><a href="img/10_previous_round_anchor.png"><img src="img/10_previous_round_anchor.png" alt="Earlier-task loss and new-task gain for the three RL variants, per seed"></a></figure>
+<figure><a href="img/fig_pareto.png"><img src="img/fig_pareto.png" alt="Earlier-task drop against new-task gain for every configuration" style="max-width:520px;margin:0 auto"></a><figcaption>Lower right is better: more learned, less forgotten.</figcaption></figure>
+<p>A fair warning: plain GRPO at a lower learning rate (1e-6) also forgets very little (GSM8K drop 0.03, earlier-task drop 0.02), so it is a strong baseline next to the anchor.</p>
+
+<h2>What didn't work</h2>
+<ul>
+  <li><b>Anchoring to the original model.</b> One seed fell to 16% on GSM8K. The prefix brought it back to 58%, so this was the same format problem.</li>
+  <li><b>Learning rate 1e-5.</b> It broke every SFT variant, worked solutions included (GSM8K drop about 0.56 to 0.60), and the prefix recovered nothing. That damage is real.</li>
+  <li><b>A dose-response for the anchor strength.</b> Coefficients 0.01 and 1.0 both forgot little, but each has one seed, so I can't claim a trend.</li>
+  <li><b>My original prediction.</b> The gap did not steadily shrink with each round.</li>
+</ul>
+<figure><a href="img/11_what_didnt_work.png"><img src="img/11_what_didnt_work.png" alt="Learning rate 1e-5 with and without the prefix, and the original-model anchor seed by seed"></a></figure>
+
+<h2>Caveats</h2>
+<ul>
+  <li>One 0.6B model, six procedural tasks, six rounds. Nothing here is tested on a larger model or a longer loop.</li>
+  <li>GSM8K carries most of the effect, with 200 problems per evaluation and 100 in the diagnostic. MMLU accuracy barely moved for any method.</li>
+  <li>At most three seeds per configuration, so I report means with min–max ranges, not significance tests.</li>
+  <li>The worked-solution arm was added after the prefix result, with a slightly different seed set.</li>
+  <li>This does not explain the gap in the RL's Razor paper. Their training was single-round, their maths and science SFT targets were reasoning chains, and most of their forgetting benchmarks are scored by option likelihood, which a short-answer habit can't lower.</li>
+</ul>
+
+<footer>
+<p>Full write-up with related work, all tables and the run inventory: <a href="paper.pdf">paper (PDF)</a>. Code, per-round metrics and diagnostic outputs: <a href="https://github.com/y0n1n1/rl-razor-recursion">github.com/y0n1n1/rl-razor-recursion</a>.</p>
+<p>Gabriel Tonini Lopes, December 2026.</p>
+</footer>
+</main>
+</body>
+</html>
